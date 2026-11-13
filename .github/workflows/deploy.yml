@@ -9,6 +9,9 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+
     steps:
     - uses: actions/checkout@v7
       with:
@@ -19,8 +22,8 @@ jobs:
         python-version: '3.14'
     - name: Setup Git & Install dependencies
       run: |
-        git config --global user.email "nipreps@gmail.com"
-        git config --global user.name "nipreps-bot"
+        git config --global user.email "dbp@gmail.com"
+        git config --global user.name "dbp-bot"
         python -m pip install --upgrade pip
         pip install -r mkdocs/requirements.txt
     - uses: actions/checkout@v7
