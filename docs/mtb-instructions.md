@@ -104,7 +104,7 @@ Settings in `constants.py`:
 - `ttl_key`: the key the scanner trigger arrives as (`'t'`, `'5'` and `'='` are already listed).
 - `screen`: resolution, width of the visible image in cm, eye to screen distance in cm.
 - `fullscr = True`, and `number` = the display the participant sees (0 main, 1 second).
-- `center_shift`: only if the image looks off-centre from the scanner bed; moves everything by [x, y] degrees.
+- `center_shift`: only if the image looks off-center from the scanner bed; moves everything by [x, y] degrees.
 
 ## Equipment and connections
 
@@ -350,7 +350,7 @@ is hard, so do not worry if you miss some.
 
 **Practice day instruction:** Number words will appear two at a time, in four steps. Remember
 all eight numbers in order. Then two sequences of digits appear, one on the left and one on
-the right. One matches what you saw; in the other, two neighbouring numbers are swapped.
+the right. One matches what you saw; in the other, two neighboring numbers are swapped.
 Press LEFT if the left one matches, RIGHT if the right one does. You have 3.5 seconds.
 
 - **Practice:** Yes
