@@ -1,0 +1,2 @@
+# MEG acquisition { #acquisition-meg }
+

@@ -2,20 +2,21 @@ site_name: "Digital Brain Project - (SOP) "
 site_description: Standard Operating Procedures for the Digital Brain Project
 site_author: The DBP team
 site_url: https://www.nipreps.org/sops-cookiecutter/
-google_analytics: ['UA-170131052-1', 'www.nipreps.org']
 
 # Copyright
-copyright: Copyright &copy; 2023
+copyright: Copyright &copy; 2026
 
 nav:
     - Home: index.md
     - Change History: changes.md     # [BASILE]
     - Recruitment and Screening: recruitment.md # [JULIE]
-    - Measurement: 
-      - MRI sequence: mri-sequence.md # [JOERN]
-      - MEG acquisition: meg-acquisition.md # [CHRISTOPH]
-      - iEEG acquisition: ieeg-acquisition.md # [?]
-    - Paradigms:
+    - Measurement and setup: 
+      - MRI sequence: acquisition-mri.md # [JOERN]
+      - MEG acquisition: acquisition-meg.md # [CHRISTOPH]
+      - iEEG acquisition: acquisition-ieeg.md # [?]
+      - Eye tracking:  acquisition-eye.md # [?]
+      - Screens, response devices, etc: acquisition-other.md
+    - Paradigms: 
       - Multi-task battery: mtb-instructions.md  # Joern and Bassel 
       - Common cognitive tasks: cognitive-tasks.md # Anya 
       - Common video games: games.md
