@@ -1,6 +1,6 @@
-site_name: "SOPs template (cookiecutter)"
-site_description: Templates and bootstrapping documentation for standard operating procedures (SOPs)
-site_author: The NiPreps developers
+site_name: "Digital Brain Project - (SOP) "
+site_description: Standard Operating Procedures for the Digital Brain Project
+site_author: The DBP team
 site_url: https://www.nipreps.org/sops-cookiecutter/
 google_analytics: ['UA-170131052-1', 'www.nipreps.org']
 
@@ -9,17 +9,22 @@ copyright: Copyright &copy; 2023
 
 nav:
     - Home: index.md
-    - Change History: changes.md
-    - Recruitment, Scheduling, and Screening:
-      - Introduction: recruitment-scheduling-screening/index.md
-      - Example 1: recruitment-scheduling-screening/example1.md
-      - Example 2: recruitment-scheduling-screening/example2.md
-    - Data collection: data-collection.md
-    - Data storage: data-storage.md
-    - After the session: post-session.md
-    - Quality Assessment and Control: qa-qc.md
-    - Preprocessing: preprocessing.md
-    - Release of data: release.md
+    - Change History: changes.md     # [BASILE]
+    - Recruitment and Screening: recruitment.md # [JULIE]
+    - Measurement: 
+      - MRI sequence: mri-sequence.md # [JOERN]
+      - MEG acquisition: meg-acquisition.md # [CHRISTOPH]
+      - iEEG acquisition: ieeg-acquisition.md # [?]
+    - Paradigms:
+      - Multi-task battery: mtb-instructions.md  # Joern and Bassel 
+      - Common cognitive tasks: cognitive-tasks.md # Anya 
+      - Common video games: games.md
+      - Retinotopic localizer: retinotopy.md
+    - Session design: session-design.md  
+    - Data management: # BASILE  
+      - Naming conventions: naming.md  # BASILE - URGENT subj-W01    
+      - Quality Assessment and Control: qa-qc.md
+      - Preprocessing: preprocessing.md
 theme:
   name: material
   features:
