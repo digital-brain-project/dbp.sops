@@ -409,16 +409,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#functional-sequences" class="md-nav__link">
+  <a href="#functional-sequences-general-principles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Functional sequences
+        Functional sequences - general principles
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Functional sequences">
+    <nav class="md-nav" aria-label="Functional sequences - general principles">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage-orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage / orientation
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#3t-sequences" class="md-nav__link">
@@ -1011,16 +1022,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#functional-sequences" class="md-nav__link">
+  <a href="#functional-sequences-general-principles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Functional sequences
+        Functional sequences - general principles
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Functional sequences">
+    <nav class="md-nav" aria-label="Functional sequences - general principles">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage-orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage / orientation
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#3t-sequences" class="md-nav__link">
@@ -1145,9 +1167,31 @@
 
 
 <h1 id="acquisition-mri">MRI sequence<a class="headerlink" href="#acquisition-mri" title="Permanent link">&para;</a></h1>
-<h2 id="functional-sequences">Functional sequences<a class="headerlink" href="#functional-sequences" title="Permanent link">&para;</a></h2>
+<h2 id="functional-sequences-general-principles">Functional sequences - general principles<a class="headerlink" href="#functional-sequences-general-principles" title="Permanent link">&para;</a></h2>
+<p>The exact fMRI data acquisition sequence may differ slightly between different sites, scanners, and even between different behavioral paradigms. In general, the decision was to, whenever possible, respect the following guidelines in order of priority: </p>
+<ul>
+<li>2mm isotropic resolution</li>
+<li>Full brain coverage including the entire cerebellum (slice stack of 138mm -&gt; 68-69 slices)</li>
+<li>TR between 1.2-1.5s </li>
+<li>Multi-band acceleration factor between 2-4</li>
+<li>In-slice acceleration when necessary </li>
+</ul>
+<h3 id="coverage-orientation">Coverage / orientation<a class="headerlink" href="#coverage-orientation" title="Permanent link">&para;</a></h3>
+<p>A slightly tilted slice upward titled slice acquisition is recommended. </p>
+<p>When planning the slice orientation, ensure that you look at the coverage on a para-sagittal navigator image (3-4cm out from the midline), not just on the mid-sagittal navigator image to ensure that the entire cerebellum and anterior temporal pole is adequately covered.   </p>
 <h3 id="3t-sequences">3T sequences<a class="headerlink" href="#3t-sequences" title="Permanent link">&para;</a></h3>
 <h3 id="7t-sequences">7T sequences<a class="headerlink" href="#7t-sequences" title="Permanent link">&para;</a></h3>
+<p>For the 7T scanner (Glasgow, Western) we are currently using the sequence mbep2d_bold_mb3_p2_AP 2iso_full: </p>
+<ul>
+<li>2mm isotropic resolution</li>
+<li>69 slices </li>
+<li>Multi-band factor of 3 </li>
+<li>iPAT (Grappa): 2 </li>
+<li>TR: 1250ms </li>
+<li>TE: 20ms </li>
+<li>Phase encoding: A-P </li>
+</ul>
+<p>All technical details can be found in the following PDF: <a href="assets/pdfs/7T_BOLD_mb3p2_sequence.pdf">7T_BOLD_mb3p2_sequence.pdf</a></p>
 <h2 id="anatomical-sequences">Anatomical sequences<a class="headerlink" href="#anatomical-sequences" title="Permanent link">&para;</a></h2>
 <h3 id="3t-sequences_1">3T sequences<a class="headerlink" href="#3t-sequences_1" title="Permanent link">&para;</a></h3>
 <h3 id="7t-sequences_1">7T sequences<a class="headerlink" href="#7t-sequences_1" title="Permanent link">&para;</a></h3>
