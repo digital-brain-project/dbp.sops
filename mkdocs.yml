@@ -2,6 +2,7 @@ site_name: "Digital Brain Project - (SOP) "
 site_description: Standard Operating Procedures for the Digital Brain Project
 site_author: The DBP team
 site_url: https://www.nipreps.org/sops-cookiecutter/
+use_directory_urls: false
 
 # Copyright
 copyright: Copyright &copy; 2026
