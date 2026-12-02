@@ -17,8 +17,10 @@ The report answers three practical questions:
 3. Do per-subject and per-channel quality indicators look reasonable (bad
    channels, dropped subjects, class balance)?
 
-A green report means the data is **analyzable and well-aligned**. It is the gate
-every DBP recording should pass before it is used downstream.
+A green report means the data is **analyzable and well-aligned**. Before any
+complex downstream analysis, this is a gate that all DBP recordings should pass.
+The executive board will use the report as part of the screening process when
+assessing that collected data meets quality standards.
 
 !!! note "Neuralreport documentation"
 
