@@ -93,8 +93,8 @@ Follow the README in the repository: <https://github.com/digital-brain-project/D
 It covers both routes, Python (Windows, macOS, Linux) or Docker (Linux): installing the
 software, downloading the stimuli (`mtb fetch`) and creating `constants.py`.
 
-Already set up before? Get MTB 1.4.5. Python: `pip install MultiTaskBattery==1.4.5` inside
-the activated environment. Docker: `docker pull ghcr.io/diedrichsenlab/multitaskbattery:1.4.5`
+Already set up before? Get MTB 1.4.6. Python: `pip install MultiTaskBattery==1.4.6` inside
+the activated environment. Docker: `docker pull ghcr.io/diedrichsenlab/multitaskbattery:1.4.6`
 (nothing to activate). Then make `constants.py` again from `constants_template.py`.
 
 Settings in `constants.py`:
