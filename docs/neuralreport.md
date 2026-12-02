@@ -199,16 +199,18 @@ and the exact configuration used. The full section list is in the
 [README › What's in a report](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#whats-in-a-report).
 
 Each analysis also gets a one-word **verdict** you can scan without reading the
-plots:
+plots. The last column lists the **current decision rule** (neuralreport's
+defaults, curtailed to the DBP modalities); these are configurable and
+provisional (see the note below).
 
-| Verdict | Plain meaning |
-|---|---|
-| `ok` | Passes — signal is present at a sensible latency |
-| `fail` | Clearly wrong (e.g. below chance): a sign of a real problem |
-| `alignment_suspect` | No reliable signal, or inconsistent across subjects — often an event-timing/alignment issue |
-| `latency_suspect` | Signal is there but peaks at the wrong time |
-| `leakage_suspect` | Suspiciously high — check for information leaking between train and test |
-| `no_signal_check` | Chance level unknown, so pass/fail can't be judged automatically |
+| Verdict | Plain meaning | Current rule (defaults) |
+|---|---|---|
+| `ok` | Passes — signal is present at a sensible latency | No flag raised: the effect clears the magnitude floor **and** is significant across subjects, with its peak inside the latency band |
+| `fail` | Clearly wrong (e.g. below chance): a sign of a real problem | Grand-average score sits below chance by more than the magnitude floor (correlation r < −0.01; classification > 0.02 below chance) |
+| `alignment_suspect` | No reliable signal, or inconsistent across subjects — often an event-timing/alignment issue | Effect below the magnitude floor (**r ≤ 0.01**, or **≤ 0.02** above chance for classification), **or** not significant (one-sided across-subject t-test, **α = 0.05**, ≥ 2 subjects), **or** inconsistent (**< 60%** of subjects beat chance) |
+| `latency_suspect` | Signal is there but peaks at the wrong time | A healthy peak falls outside the modality's latency band: **fMRI 3–8 s**, **MEG/iEEG 0.1–0.4 s** |
+| `leakage_suspect` | Suspiciously high — check for information leaking between train and test | Headline above the leakage band: correlation **r > 0.4** (MEG/iEEG) or **> 0.2** (fMRI), classification **≥ 0.98**; or ≥ **50%** of encoding channels pinned at \|r\| ≥ 0.98 |
+| `no_signal_check` | Chance level unknown, so pass/fail can't be judged automatically | No usable chance level for the metric, so the significance/sign checks are skipped |
 
 A healthy DBP recording should read `ok` for its strong positive controls
 (movie/visual, motor, reading). An `alignment_suspect` on a task you expect to
