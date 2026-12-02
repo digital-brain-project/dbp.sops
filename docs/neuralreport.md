@@ -42,11 +42,11 @@ assessing that collected data meets quality standards.
 neuralreport is applied to the three DBP neural modalities, and to both the
 multi-task battery (MTB) localizers and the games:
 
-| Modality | Signal it records | How neuralreport analyzes it |
-|---|---|---|
-| **fMRI** | slow hemodynamic response (BOLD) | surface **encoding** over a ~0–12 s window (the brain-surface maps), plus **decoding** where the stimulus supports it |
-| **MEG** | fast electrophysiology | time-resolved **decoding** at precise latencies, plus **encoding** where the stimulus supports it |
-| **iEEG** | fast electrophysiology | time-resolved **decoding** at precise latencies, plus **encoding** where the stimulus supports it |
+| Modality | How neuralreport analyzes it |
+|---|---|
+| **fMRI** | surface **encoding** over a ~0–12 s window (the brain-surface maps), plus **decoding** where the stimulus supports it |
+| **MEG** | time-resolved **decoding** at precise latencies, plus **encoding** where the stimulus supports it |
+| **iEEG** | time-resolved **decoding** at precise latencies, plus **encoding** where the stimulus supports it |
 
 !!! info "Encoding and decoding — the one concept worth knowing"
 
