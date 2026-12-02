@@ -10,14 +10,11 @@ report** with the result.
 The report answers three practical questions:
 
 1. Does a complete analysis pipeline run end-to-end on this dataset (raw
-
    recording → task events → neural signal → features → model → time-resolved
-    scores)?
+   scores)?
 2. Can a simple model recover the task's structure from the brain data, at a
-
    sensible time course?
 3. Do per-subject and per-channel quality indicators look reasonable (bad
-
    channels, dropped subjects, class balance)?
 
 A green report means the data is **analyzable and well-aligned**. Before any
@@ -27,20 +24,18 @@ assessing that collected data meets quality standards.
 
 !!! note "Neuralreport documentation"
 
-```
-The authoritative, technical documentation lives in the
-[neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
-(its `README.md` and the `neuralreport --help` output). This page points to
-the relevant sections rather than repeating them.
-```
+    The authoritative, technical documentation lives in the
+    [neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
+    (its `README.md` and the `neuralreport --help` output). This page points to
+    the relevant sections rather than repeating them.
 
 ## Why we run it
 
 - **Catch problems early.** Detect misaligned events, the wrong trigger channel, swapped condition labels, dead channels, empty/sparse events, etc.
 - **Keep the cohort uniform.** Every DBP task × modality gets the *same* check, which allows side-by-side comparisons to detect site- or version-specific differences (e.g. a task that stopped logging a field).
-- **One shared record.** Reports are collected into a single browsable site with  
-a device × task index, so the everyone can see at a glance what has been  
-collected and what passes.
+- **One shared record.** Reports are collected into a single browsable site with
+  a device × task index, so everyone can see at a glance what has been collected
+  and what passes.
 
 ## Scope for DBP
 
@@ -73,7 +68,7 @@ multi-task battery (MTB) localizers and the games:
 
 ## What neuralreport does with each kind of event
 
-DBP recordings carry multiple kinds of events. neuralreport looks at the events and  
+DBP recordings carry multiple kinds of events. neuralreport looks at the events and
 **automatically chooses** an appropriate analysis for each. The table below is
 the reference for *what analysis each kind of event drives* and *what we expect
 to see*. "Today" is what runs now; "planned" marks enhancements we expect to add
@@ -89,15 +84,15 @@ as neuralreport develops.
 
 !!! note "neuralreport picks the analysis from the events"
 
-```
-You do not need to configure the analysis per task. neuralreport inspects the events and routes each to the analysis above (this is *auto-routing*; see the 
-[neuralreport README › Auto-routing](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#auto-routing-a-config)).
-The report always prints the exact analysis it ran.
-```
+    You do not need to configure the analysis per task. neuralreport inspects
+    the events and routes each to the analysis above (this is *auto-routing*;
+    see the
+    [neuralreport README › Auto-routing](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#auto-routing-a-config)).
+    The report always prints the exact analysis it ran.
 
 ## What to expect per DBP task
 
-The MTB localizers are chosen to drive well-known brain systems, which makes them  
+The MTB localizers are chosen to drive well-known brain systems, which makes them
 good validation targets. Use this as an interpretation aid — the point is a clear, above-chance, sensibly-localized signal, **not** a specific number. These expectations are
 still provisional and will be tightened once the first DBP data lands (see the
 note under [Reading a report](#reading-a-report)).
@@ -105,7 +100,7 @@ note under [Reading a report](#reading-a-report)).
 | Task | Event type(s) used | What validation checks | Expected result (how to read it) |
 |---|---|---|---|
 | **Rest** | none (resting) | Functional connectivity (correlation for fMRI, covariance for MEG/iEEG) | Stable, recognizable within-subject networks; a data-quality check, not a decoding score |
-| **Short movie** | Video | Visual-frame encoding/decoding | Strong visual-cortex signal — a top positive control |
+| **Short movie** | Video | Visual-frame encoding/decoding | Strong visual-cortex signal |
 | **Reading** (sentences, nonwords) | Text | Word-embedding encode/decode | Language-network signal; sentences > nonwords |
 | **Theory of mind** (belief, photo) | Stimulus + Text | Condition classification + story text | Theory-of-mind network (e.g. TPJ / mPFC) stronger for belief |
 | **Spatial working memory** (grid easy/hard) | Stimulus + Action | Condition classification | Above-chance easy-vs-hard; fronto-parietal involvement (fMRI) |
@@ -119,18 +114,16 @@ note under [Reading a report](#reading-a-report)).
 
 !!! warning "Games are validated more coarsely than localizers"
 
-```
-The localizers are designed to isolate one system, so their expectations are
-sharp. The games are rich and naturalistic, so a game report mostly confirms
-that actions and frames produce sensible motor/visual signal. Which salient
-in-game events can be extracted today is still expanding (see the games SOP
-and the DBP study-reader notes).
-```
+    The localizers are designed to isolate one system, so their expectations are
+    sharp. The games are rich and naturalistic, so a game report mostly confirms
+    that actions and frames produce sensible motor/visual signal. Which salient
+    in-game events can be extracted today is still expanding (see the games SOP
+    and the DBP study-reader notes).
 
 ## How to run it
 
 The steps below produce and view a report. Anything beyond them (cluster
-placement, caching, sharing a report directory with the team) is covered in the
+placement, caching, sharing a report directory) is covered in the
 [neuralreport README › Setup](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#setup-environment-variables).
 
 **1. Activate the environment.**
@@ -187,7 +180,7 @@ or see the
 ## Reading a report
 
 A report has an **Overview**, an interactive **Events** browser, the
-**Decoding** (fast devices) or **Encoding** (fMRI, including brain-surface maps
+**Decoding** (fast devices) and/or **Encoding** (fMRI, including brain-surface maps
 and a network breakdown) result, per-channel/subject **QC**, **Connectivity**,
 and the exact configuration used. The full section list is in the
 [README › What's in a report](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#whats-in-a-report).
@@ -210,22 +203,20 @@ work is the usual first sign of an events/trigger problem worth chasing.
 
 !!! warning "Early on, read verdicts and expectations loosely"
 
-```
-The thresholds and the per-task expectations above are **provisional** — they
-will be **refined once we have the first batch of real DBP data** and can see
-what "normal" looks like for each task, modality, and site. Until then, treat
-a verdict (and the expected-region notes) as **a prompt to look more closely,
-not an automatic sign that something is wrong**.
+    The thresholds and the per-task expectations above are **provisional** — they
+    will be **refined once we have the first batch of real DBP data** and can see
+    what "normal" looks like for each task, modality, and site. Until then, treat
+    a verdict (and the expected-region notes) as **a prompt to look more closely,
+    not an automatic sign that something is wrong**.
 
-How literally to take a result depends on the check: a `fail` or
-`alignment_suspect` on a **strong positive control** (movie/visual, motor,
-reading) is worth taking seriously straight away, whereas a weak or
-off-latency result on a **subtle contrast or a game** is expected to be noisy
-at this stage and mostly tells us where to tune the checks. When in doubt,
-open the report and look at the plots rather than acting on the one-word
-verdict alone — and flag surprising results so we can calibrate the
-thresholds.
-```
+    How literally to take a result depends on the check: a `fail` or
+    `alignment_suspect` on a **strong positive control** (movie/visual, motor,
+    reading) is worth taking seriously straight away, whereas a weak or
+    off-latency result on a **subtle contrast or a game** is expected to be noisy
+    at this stage and mostly tells us where to tune the checks. When in doubt,
+    open the report and look at the plots rather than acting on the one-word
+    verdict alone — and flag surprising results so we can calibrate the
+    thresholds.
 
 ## Who to ask
 
