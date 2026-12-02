@@ -97,6 +97,8 @@ good validation targets. Use this as an interpretation aid — the point is a cl
 still provisional and will be tightened once the first DBP data lands (see the
 note under [Reading a report](#reading-a-report)).
 
+### Localizers
+
 | Task | Event type(s) used | What validation checks | Expected result (how to read it) |
 |---|---|---|---|
 | **Rest** | none (resting) | Functional connectivity (correlation for fMRI, covariance for MEG/iEEG) | Stable, recognizable within-subject networks; a data-quality check, not a decoding score |
@@ -110,7 +112,23 @@ note under [Reading a report](#reading-a-report)).
 | **Mental rotation** (hard) | Stimulus + Action | Condition classification | Above-chance; parietal involvement |
 | **Motor** (left/right index, feet, tongue) | Action + Stimulus | Effector classification | Somatotopic motor cortex, clear left/right lateralization — a top positive control |
 | **Action observation** (knot) | Video | Frame encoding/decoding | Visual + action-observation regions (premotor / parietal) |
-| **Games** (COOM, Crafter, Rush Hour, Baba, MiniHack, SuperTuxKart, AI GameStore, Overcooked) | Action, Stimulus (salient events), Video, Audio (planned) | Button, salient-event and frame analyses | Motor cortex for actions, visual cortex for frames; naturalistic validation — interpretation is coarser, and salient-event coverage is still growing |
+
+### Games
+
+Every game is checked the same way — button presses (**Action**) and rendered
+frames (**Video**), plus any salient in-game events (**Stimulus**) that are
+logged. Interpretation is coarser than for the localizers (see the note below).
+
+| Game | Salient events logged (if any) | What validation checks | Expected result (how to read it) |
+|---|---|---|---|
+| **AI GameStore** (game1–10) | level complete, death, score | Button + frame analyses; salient-event classification | Motor cortex (actions), visual cortex (frames) |
+| **Rush Hour** | piece selected / moved / solved | Button + frame analyses; salient-event classification | Motor + visual; planning (parietal) around solves |
+| **Baba Is AI** | level win / loss | Button + frame analyses; win-vs-loss classification | Motor + visual |
+| **Crafter** | still being added | Button + frame analyses | Motor + visual |
+| **COOM** | still being added | Button + frame analyses | Motor + visual |
+| **MiniHack** | still being added | Button + frame analyses | Motor + visual |
+| **SuperTuxKart** | still being added | Button + frame analyses | Motor + visual |
+| **Overcooked** | still being added | Button + frame analyses | Motor + visual |
 
 !!! warning "Games are validated more coarsely than localizers"
 
