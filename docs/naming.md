@@ -37,8 +37,10 @@ In fMRI the pattern is  `func-bold_task-<task_name>_run-<run_id>` ,  eg. `func-b
 
 ## Behavioral data:
 
-Task software should output BIDS-valid event files `sub-<sub-id>_ses-<ses-id>_task-<task_name>_run-<run_id>.
-These event files, can reference other files in their specific column.
+Task softwares should output BIDS-valid event files `sub-<sub-id>_ses-<ses-id>_task-<task_name>_run-<run_id>_events.tsv.
+These event files, can reference other files in their specific column, relative to the events file path.
+
+A converter will run on this structure, map it to BIDS (copy to the neural data folder `bold`, `ieeg` ...), and handle anonymization of timestamps for all the files copied (eg. an HDF5).
 
 ## iEEG/MEG/EEG data
 
