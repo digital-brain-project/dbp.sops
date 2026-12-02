@@ -10,7 +10,7 @@ tasks, stimuli and schedules are in the
 [DBP_MTB repository](https://github.com/digital-brain-project/DBP_MTB).
 
 There are two task sets. **Set A** (11 tasks, 18 conditions) is in use and described on this
-page; **recommended: 8 runs per participant**. **Set B** is planned for phase 2; its exact
+page; **recommended: 8 runs per participant, 4 in each of two scan sessions**. **Set B** is planned for phase 2; its exact
 format is to be finalized.
 
 | Set A | Set B (planned) |
@@ -29,10 +29,10 @@ format is to be finalized.
 
 !!! warning "Practice before the scan is necessary"
 
-    Every participant must do the practice session (visit 1) before their first scan.
-    It can be done on the day of the scan or a few days before. The scanner runs move
+    Every participant must do the practice session before their first scan session.
+    It can be done on the day of that scan or a few days before. The scanner runs move
     from task to task every half minute, with no time to learn a task in the scanner.
-    See [Practice (visit 1)](#practice-visit-1).
+    See [Practice](#practice).
 
 Software and setup are described in the repository README:
 
@@ -49,26 +49,28 @@ The rest of this page is the set A guide for the people running the sessions.
 
 | Scanner runs | Per run | Blocks per run | Block orders |
 |---|---|---|---|
-| 8 | 574 s (9 min 34 s) | 18 | 4 |
+| 8 (recommended: 4 per scan session, 2 sessions) | 574 s (9 min 34 s) | 18 | 4 |
 
 One run (574 s): 5 s fixation (scanner settles), then 18 blocks, each = 5 s instruction
 screen + the task (15 to 32 s), then 10 s fixation at the end (to capture the HRF of the last task).
 
-- **Two visits:** visit 1 = 12 practice runs on a practice laptop (`set_a_practice`); visit 2 =
-  these 8 scanner runs (`set_a`). Every scanner run has one block of each of the 18 conditions
+- **Practice, then two scan sessions:** first the 12 practice runs on a practice laptop
+  (`set_a_practice`). Then the 8 scanner runs (`set_a`), recommended as **4 runs per scan
+  session over two sessions**: runs 1 to 4 in session 1, runs 5 to 8 in session 2 (about 40 min
+  of MTB each). Every scanner run has one block of each of the 18 conditions
   (see [The 18 task blocks](#the-18-task-blocks)).
 - **Block order:** in every run the 18 blocks come in a shuffled order. A block order is one
   fixed version of that shuffle for all 8 runs (run 1 shuffled one way, run 2 another, ...).
   There are 4 versions (orders 1 to 4): same stimuli, different block order.
 - Each participant gets one block order, in rotation at your site: 1st participant order 1,
-  2nd order 2, 3rd order 3, 4th order 4, 5th order 1 again. It is typed once at the start and
-  used for all 8 runs.
+  2nd order 2, 3rd order 3, 4th order 4, 5th order 1 again. Use the same block order for all
+  8 runs, however they are split across sessions.
 - The run starts on the scanner's first trigger. Set the scanner to collect 574 s:
   volumes = 574 / TR (TR 1 s = 574 volumes, TR 2 s = 287).
 
 ## The 18 task blocks
 
-Scanner runs (visit 2): every run has these 18 blocks, in a different order (574 s).
+Scanner runs: every run has these 18 blocks, in a different order (574 s).
 
 | Task | Conditions (one block each) | Block | Buttons |
 |---|---|---|---|
@@ -108,7 +110,7 @@ Settings in `constants.py`:
 
 ## Equipment and connections
 
-**Practice laptop (visit 1)**
+**Practice laptop**
 
 - `constants.py`: `setup = 'keyboard'` (Xbox controller: `'gamepad'`). Keys: `RESPONSE_KEYS`.
 - Buttons 1 to 4 are the keys D, F (left hand) and J, K (right hand) by default.
@@ -116,7 +118,7 @@ Settings in `constants.py`:
   Answers use the index fingers: LEFT (2) and RIGHT (3). All four fingers stay on their
   buttons the whole time.
 
-**Scanner computer (visit 2)**
+**Scanner computer**
 
 - `constants.py`: `setup = 'buttonbox'` (or `'gamepad'`).
 1. **Display:** projector or MR screen as a second, extended screen.
@@ -130,7 +132,7 @@ Settings in `constants.py`:
 `RESPONSE_KEYS` should appear (d f j k on the keyboard). Gamepad: run `pad_test.py` instead.
 Close the editor before starting the program.
 
-## What each participant does: two visits
+## What each participant does
 
 **The command** (one run each time, no dialog):
 
@@ -151,7 +153,7 @@ Docker (Linux): `bash run_docker.sh run.py ...` in place of `python run.py ...`.
 Without `--run`, a dialog asks for the run number before each run instead (untick "wait for
 TTL" there for practice).
 
-**Visit 1: practice.** Practice laptop. About 45 to 60 min.
+**Practice.** Practice laptop, before the first scan session. About 45 to 60 min.
 
 1. **Runs 1 to 9 (one task each):** `python run.py sub-XX set_a_practice --run 1 --no-ttl`,
    then `--run 2`, ... `--run 9`. Before each: read its task section, play the example.
@@ -160,18 +162,20 @@ TTL" there for practice).
    Then `--run 11` and `--run 12` if time allows.
 3. **After:** copy `data/set_a_practice/sub-XX/` off the laptop.
 
-**Visit 2: scan.** Scanner computer. About 90 min with breaks; sites may split the runs over more than one session.
+**Scan sessions 1 and 2.** Scanner computer. Recommended: 4 runs per session (about 40 min of MTB); the
+rest of the session can be used for other scans.
 
 1. **Check:** text editor: buttons 1 to 4 give the right keys, one trigger gives t, 5 or =.
-2. **Runs 1 to 8 (574 s each):** `python run.py sub-XX set_a 2 --run 1` (2 = the block order),
-   then `--run 2`, ... `--run 8`. Each waits for the scanner's first trigger.
+2. **Session 1, runs 1 to 4 (574 s each):** `python run.py sub-XX set_a 2 --run 1` (2 = the
+   block order), then `--run 2`, `--run 3`, `--run 4`. Each waits for the scanner's first trigger.
    After each: check on the participant, press space to move on from the scoreboard screen.
-3. **After:** copy `data/set_a/sub-XX/` off the computer. Fill in the lab notebook.
+3. **Session 2, runs 5 to 8:** the same command with the same block order, `--run 5` to `--run 8`.
+4. **After each session:** copy `data/set_a/sub-XX/` off the computer. Fill in the lab notebook.
 
 ## During a run
 
 1. **Open a terminal** in the `dbp_mtb` folder. Python: activate `.venv` first (see the README). Docker: nothing to activate.
-2. **Type the command** (see [the command](#what-each-participant-does-two-visits)). Docker: `bash run_docker.sh` in place of `python`. Participant code only, never their name.
+2. **Type the command** (see [the command](#what-each-participant-does)). Docker: `bash run_docker.sh` in place of `python`. Participant code only, never their name.
 3. **The run plays.** Scanner runs wait for the first trigger. Practice runs (`--no-ttl`) start at once.
 4. **Score screen:** % correct per task. Press space: the program closes.
 
@@ -185,7 +189,7 @@ Next run: type the same command with the next `--run` number.
     Note it in the lab notebook, then type the same command again (same participant code,
     block order and run number).
 
-## Practice (visit 1)
+## Practice
 
 **Before you start:** middle and index finger of each hand on the keys D F J K (index fingers
 on F = LEFT and J = RIGHT), or index fingers on the Xbox controller's back triggers. Both
@@ -208,7 +212,7 @@ allows: up to three runs that feel like the scanner runs.
 
 ### The 12 practice runs
 
-Visit 1, before the scan, on the practice laptop: `python run.py sub-XX set_a_practice --run N --no-ttl`
+Before the first scan session, on the practice laptop: `python run.py sub-XX set_a_practice --run N --no-ttl`
 
 | Run | File | What is in it | Length | Do it? |
 |---|---|---|---|---|
@@ -430,28 +434,31 @@ screen. Look at it, relax and keep your head still. There is nothing to press.
 - **Conditions:** one (fixation cross)
 - **Practice run file:** run_10 to run_12
 
-## Scanning (visit 2)
+## Scanning (two sessions)
+
+Recommended: **session 1:** runs 1 to 4, **session 2:** runs 5 to 8, with the same block order.
 
 **Remind the participant:** answers with the index fingers: LEFT and RIGHT. Head still in every block.
 
 1. **Check:** they press buttons 1 to 4 while you watch the text editor. Scanner sequence: 574 s (574 / TR volumes).
-2. **Start the run:** `python run.py sub-XX set_a <order> --run 1`. Docker: `bash run_docker.sh run.py ...`. No `--no-ttl`.
+2. **Start the run:** `python run.py sub-XX set_a <order> --run 1` (session 2: `--run 5`). Docker: `bash run_docker.sh run.py ...`. No `--no-ttl`.
 3. **Start the scanner:** the terminal says "Waiting for first TTL": start the scanner. Its
    first trigger starts the run: 5 s cross, then the first instruction.
-4. **After the run:** check on the participant, press space (the program closes), type the next `--run` number. Up to run 8.
+4. **After the run:** check on the participant, press space (the program closes), type the next `--run` number. Up to run 4 in session 1, run 8 in session 2.
 
 !!! note "A run went wrong?"
 
     Note it in the lab notebook, then type the same command again (same participant code,
     block order and run number).
 
-### Scan day checklist
+### Scan session checklist
 
 **Before the participant arrives**
 
 - [ ] `constants.py`: `setup = 'buttonbox'` or `'gamepad'`, `fullscr = True`, `number` = the participant's screen
 - [ ] Text editor: buttons 1 to 4 give the 4 keys in order; one trigger gives t, 5 or =
-- [ ] Block order for this participant chosen (1 to 4) and written in the lab notebook
+- [ ] Block order: first session, choose it (1 to 4) and write it in the lab notebook; later sessions, the same one, from the notebook
+- [ ] Runs for this session: 1 to 4 (session 1) or 5 to 8 (session 2)
 - [ ] Scanner sequence set to 574 s (574 / TR volumes)
 
 **Each run**
