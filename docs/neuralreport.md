@@ -29,7 +29,7 @@ assessing that collected data meets quality standards.
     (its `README.md` and the `neuralreport --help` output). This page points to
     the relevant sections rather than repeating them.
 
-## Why we run it
+## Why run neuralreport
 
 - **Catch problems early.** Detect misaligned events, the wrong trigger channel, swapped condition labels, dead channels, empty/sparse events, etc.
 - **Keep the cohort uniform.** Every DBP task × modality gets the *same* check, which allows side-by-side comparisons to detect site- or version-specific differences (e.g. a task that stopped logging a field).
@@ -66,7 +66,7 @@ multi-task battery (MTB) localizers and the games:
     window, MEG and iEEG at fast, precise latencies — rather than *which*
     direction runs.
 
-## What neuralreport does with each kind of event
+## Per-event breakdown of neuralreport analyses
 
 DBP recordings carry multiple kinds of events. neuralreport looks at the events and
 **automatically chooses** an appropriate analysis for each. The table below is
@@ -90,7 +90,7 @@ as neuralreport develops.
     [neuralreport README › Auto-routing](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#auto-routing-a-config)).
     The report always prints the exact analysis it ran.
 
-## What to expect per DBP task
+## Expected analyses and results for DBP tasks
 
 The MTB localizers are chosen to drive well-known brain systems, which makes them
 good validation targets. Use this as an interpretation aid — the point is a clear, above-chance, sensibly-localized signal, **not** a specific number. These expectations are
@@ -138,7 +138,7 @@ logged. Interpretation is coarser than for the localizers (see the note below).
     in-game events can be extracted today is still expanding (see the games SOP
     and the DBP study-reader notes).
 
-## How to run it
+## How to run neuralreport
 
 The steps below produce and view a report. Anything beyond them (cluster
 placement, caching, sharing a report directory) is covered in the
@@ -185,11 +185,11 @@ neuralreport DBP-MEG  --all-event-types --tier light
 neuralreport DBP-iEEG --all-event-types --tier light
 ```
 
-| Study | Name to type | Aliases |
-|---|---|---|
-| fMRI | `DigitalBrainProjectFmri` | `DBP-fMRI`, `MT_DBP_pilot` |
-| MEG | `DigitalBrainProjectMeg` | `DBP-MEG` |
-| iEEG | `DigitalBrainProjectIeeg` | `DBP-iEEG` |
+| Study | Study Name                | Aliases                    |
+| ----- | ------------------------- | -------------------------- |
+| fMRI  | `DigitalBrainProjectFmri` | `DBP-fMRI`, `MT_DBP_pilot` |
+| MEG   | `DigitalBrainProjectMeg`  | `DBP-MEG`                  |
+| iEEG  | `DigitalBrainProjectIeeg` | `DBP-iEEG`                 |
 
 - `--all-event-types` gives **one report per task/event type** (DBP is a
 multi-task study). Omit it for a single representative analysis.
@@ -251,7 +251,7 @@ work is the usual first sign of an events/trigger problem worth chasing.
     verdict alone — and flag surprising results so we can calibrate the
     thresholds.
 
-## Who to ask
+## Learn more
 
 For the tool itself (options, errors, cluster setup), see the
 [neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
