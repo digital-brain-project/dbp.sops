@@ -90,7 +90,9 @@ as neuralreport develops.
 The MTB localizers are chosen to drive well-known brain systems, which makes them
 good validation targets: we know roughly what a healthy result should look like.
 Use this as an interpretation aid — the point is a clear, above-chance,
-sensibly-localized signal, **not** a specific number.
+sensibly-localized signal, **not** a specific number. These expectations are
+still provisional and will be tightened once the first DBP data lands (see the
+note under [Reading a report](#reading-a-report)).
 
 | Task | Event type(s) used | What validation checks | Expected result (how to read it) |
 |---|---|---|---|
@@ -195,6 +197,23 @@ plots:
 A healthy DBP recording should read **`ok`** for its strong positive controls
 (movie/visual, motor, reading). An `alignment_suspect` on a task you expect to
 work is the usual first sign of an events/trigger problem worth chasing.
+
+!!! warning "Early on, read verdicts and expectations loosely"
+
+    The thresholds and the per-task expectations above are **provisional** — they
+    will be **refined once we have the first batch of real DBP data** and can see
+    what "normal" looks like for each task, modality, and site. Until then, treat
+    a verdict (and the expected-region notes) as **a prompt to look more closely,
+    not an automatic sign that something is wrong**.
+
+    How literally to take a result depends on the check: a `fail` or
+    `alignment_suspect` on a **strong positive control** (movie/visual, motor,
+    reading) is worth taking seriously straight away, whereas a weak or
+    off-latency result on a **subtle contrast or a game** is expected to be noisy
+    at this stage and mostly tells us where to tune the checks. When in doubt,
+    open the report and look at the plots rather than acting on the one-word
+    verdict alone — and flag surprising results so we can calibrate the
+    thresholds.
 
 ## Who to ask
 
