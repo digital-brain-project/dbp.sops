@@ -658,10 +658,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-each-participant-does-two-visits" class="md-nav__link">
+  <a href="#what-each-participant-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What each participant does: two visits
+        What each participant does
       
     </span>
   </a>
@@ -680,15 +680,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practice-visit-1" class="md-nav__link">
+  <a href="#practice" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Practice (visit 1)
+        Practice
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Practice (visit 1)">
+    <nav class="md-nav" aria-label="Practice">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -868,22 +868,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#scanning-visit-2" class="md-nav__link">
+  <a href="#scanning-two-sessions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scanning (visit 2)
+        Scanning (two sessions)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Scanning (visit 2)">
+    <nav class="md-nav" aria-label="Scanning (two sessions)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#scan-day-checklist" class="md-nav__link">
+  <a href="#scan-session-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scan day checklist
+        Scan session checklist
       
     </span>
   </a>
@@ -1253,10 +1253,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-each-participant-does-two-visits" class="md-nav__link">
+  <a href="#what-each-participant-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What each participant does: two visits
+        What each participant does
       
     </span>
   </a>
@@ -1275,15 +1275,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practice-visit-1" class="md-nav__link">
+  <a href="#practice" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Practice (visit 1)
+        Practice
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Practice (visit 1)">
+    <nav class="md-nav" aria-label="Practice">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1463,22 +1463,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#scanning-visit-2" class="md-nav__link">
+  <a href="#scanning-two-sessions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scanning (visit 2)
+        Scanning (two sessions)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Scanning (visit 2)">
+    <nav class="md-nav" aria-label="Scanning (two sessions)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#scan-day-checklist" class="md-nav__link">
+  <a href="#scan-session-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scan day checklist
+        Scan session checklist
       
     </span>
   </a>
@@ -1527,7 +1527,7 @@ every run gives contrasts between all tasks. It is built on the
 tasks, stimuli and schedules are in the
 <a href="https://github.com/digital-brain-project/DBP_MTB">DBP_MTB repository</a>.</p>
 <p>There are two task sets. <strong>Set A</strong> (11 tasks, 18 conditions) is in use and described on this
-page; <strong>recommended: 8 runs per participant</strong>. <strong>Set B</strong> is planned for phase 2; its exact
+page; <strong>recommended: 8 runs per participant, 4 in each of two scan sessions</strong>. <strong>Set B</strong> is planned for phase 2; its exact
 format is to be finalized.</p>
 <table>
 <thead>
@@ -1585,10 +1585,10 @@ format is to be finalized.</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Practice before the scan is necessary</p>
-<p>Every participant must do the practice session (visit 1) before their first scan.
-It can be done on the day of the scan or a few days before. The scanner runs move
+<p>Every participant must do the practice session before their first scan session.
+It can be done on the day of that scan or a few days before. The scanner runs move
 from task to task every half minute, with no time to learn a task in the scanner.
-See <a href="#practice-visit-1">Practice (visit 1)</a>.</p>
+See <a href="#practice">Practice</a>.</p>
 </div>
 <p>Software and setup are described in the repository README:</p>
 <ul>
@@ -1612,7 +1612,7 @@ See <a href="#practice-visit-1">Practice (visit 1)</a>.</p>
 </thead>
 <tbody>
 <tr>
-<td>8</td>
+<td>8 (recommended: 4 per scan session, 2 sessions)</td>
 <td>574 s (9 min 34 s)</td>
 <td>18</td>
 <td>4</td>
@@ -1622,20 +1622,22 @@ See <a href="#practice-visit-1">Practice (visit 1)</a>.</p>
 <p>One run (574 s): 5 s fixation (scanner settles), then 18 blocks, each = 5 s instruction
 screen + the task (15 to 32 s), then 10 s fixation at the end (to capture the HRF of the last task).</p>
 <ul>
-<li><strong>Two visits:</strong> visit 1 = 12 practice runs on a practice laptop (<code>set_a_practice</code>); visit 2 =
-  these 8 scanner runs (<code>set_a</code>). Every scanner run has one block of each of the 18 conditions
+<li><strong>Practice, then two scan sessions:</strong> first the 12 practice runs on a practice laptop
+  (<code>set_a_practice</code>). Then the 8 scanner runs (<code>set_a</code>), recommended as <strong>4 runs per scan
+  session over two sessions</strong>: runs 1 to 4 in session 1, runs 5 to 8 in session 2 (about 40 min
+  of MTB each). Every scanner run has one block of each of the 18 conditions
   (see <a href="#the-18-task-blocks">The 18 task blocks</a>).</li>
 <li><strong>Block order:</strong> in every run the 18 blocks come in a shuffled order. A block order is one
   fixed version of that shuffle for all 8 runs (run 1 shuffled one way, run 2 another, ...).
   There are 4 versions (orders 1 to 4): same stimuli, different block order.</li>
 <li>Each participant gets one block order, in rotation at your site: 1st participant order 1,
-  2nd order 2, 3rd order 3, 4th order 4, 5th order 1 again. It is typed once at the start and
-  used for all 8 runs.</li>
+  2nd order 2, 3rd order 3, 4th order 4, 5th order 1 again. Use the same block order for all
+  8 runs, however they are split across sessions.</li>
 <li>The run starts on the scanner's first trigger. Set the scanner to collect 574 s:
   volumes = 574 / TR (TR 1 s = 574 volumes, TR 2 s = 287).</li>
 </ul>
 <h2 id="the-18-task-blocks">The 18 task blocks<a class="headerlink" href="#the-18-task-blocks" title="Permanent link">&para;</a></h2>
-<p>Scanner runs (visit 2): every run has these 18 blocks, in a different order (574 s).</p>
+<p>Scanner runs: every run has these 18 blocks, in a different order (574 s).</p>
 <table>
 <thead>
 <tr>
@@ -1733,7 +1735,7 @@ the activated environment. Docker: <code>docker pull ghcr.io/diedrichsenlab/mult
 <li><code>center_shift</code>: only if the image looks off-center from the scanner bed; moves everything by [x, y] degrees.</li>
 </ul>
 <h2 id="equipment-and-connections">Equipment and connections<a class="headerlink" href="#equipment-and-connections" title="Permanent link">&para;</a></h2>
-<p><strong>Practice laptop (visit 1)</strong></p>
+<p><strong>Practice laptop</strong></p>
 <ul>
 <li><code>constants.py</code>: <code>setup = 'keyboard'</code> (Xbox controller: <code>'gamepad'</code>). Keys: <code>RESPONSE_KEYS</code>.</li>
 <li>Buttons 1 to 4 are the keys D, F (left hand) and J, K (right hand) by default.</li>
@@ -1741,7 +1743,7 @@ the activated environment. Docker: <code>docker pull ghcr.io/diedrichsenlab/mult
   Answers use the index fingers: LEFT (2) and RIGHT (3). All four fingers stay on their
   buttons the whole time.</li>
 </ul>
-<p><strong>Scanner computer (visit 2)</strong></p>
+<p><strong>Scanner computer</strong></p>
 <ul>
 <li><code>constants.py</code>: <code>setup = 'buttonbox'</code> (or <code>'gamepad'</code>).</li>
 <li><strong>Display:</strong> projector or MR screen as a second, extended screen.</li>
@@ -1754,7 +1756,7 @@ the activated environment. Docker: <code>docker pull ghcr.io/diedrichsenlab/mult
 4 keys appear in order → send one trigger → t, 5 or = appears. The 4 keys in
 <code>RESPONSE_KEYS</code> should appear (d f j k on the keyboard). Gamepad: run <code>pad_test.py</code> instead.
 Close the editor before starting the program.</p>
-<h2 id="what-each-participant-does-two-visits">What each participant does: two visits<a class="headerlink" href="#what-each-participant-does-two-visits" title="Permanent link">&para;</a></h2>
+<h2 id="what-each-participant-does">What each participant does<a class="headerlink" href="#what-each-participant-does" title="Permanent link">&para;</a></h2>
 <p><strong>The command</strong> (one run each time, no dialog):</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python run.py  sub-XX  set_a_practice|set_a  1-4  --run N  --no-ttl
 </span></code></pre></div>
@@ -1795,7 +1797,7 @@ Close the editor before starting the program.</p>
 <p>Docker (Linux): <code>bash run_docker.sh run.py ...</code> in place of <code>python run.py ...</code>.
 Without <code>--run</code>, a dialog asks for the run number before each run instead (untick "wait for
 TTL" there for practice).</p>
-<p><strong>Visit 1: practice.</strong> Practice laptop. About 45 to 60 min.</p>
+<p><strong>Practice.</strong> Practice laptop, before the first scan session. About 45 to 60 min.</p>
 <ol>
 <li><strong>Runs 1 to 9 (one task each):</strong> <code>python run.py sub-XX set_a_practice --run 1 --no-ttl</code>,
    then <code>--run 2</code>, ... <code>--run 9</code>. Before each: read its task section, play the example.
@@ -1804,18 +1806,20 @@ TTL" there for practice).</p>
    Then <code>--run 11</code> and <code>--run 12</code> if time allows.</li>
 <li><strong>After:</strong> copy <code>data/set_a_practice/sub-XX/</code> off the laptop.</li>
 </ol>
-<p><strong>Visit 2: scan.</strong> Scanner computer. About 90 min with breaks; sites may split the runs over more than one session.</p>
+<p><strong>Scan sessions 1 and 2.</strong> Scanner computer. Recommended: 4 runs per session (about 40 min of MTB); the
+rest of the session can be used for other scans.</p>
 <ol>
 <li><strong>Check:</strong> text editor: buttons 1 to 4 give the right keys, one trigger gives t, 5 or =.</li>
-<li><strong>Runs 1 to 8 (574 s each):</strong> <code>python run.py sub-XX set_a 2 --run 1</code> (2 = the block order),
-   then <code>--run 2</code>, ... <code>--run 8</code>. Each waits for the scanner's first trigger.
+<li><strong>Session 1, runs 1 to 4 (574 s each):</strong> <code>python run.py sub-XX set_a 2 --run 1</code> (2 = the
+   block order), then <code>--run 2</code>, <code>--run 3</code>, <code>--run 4</code>. Each waits for the scanner's first trigger.
    After each: check on the participant, press space to move on from the scoreboard screen.</li>
-<li><strong>After:</strong> copy <code>data/set_a/sub-XX/</code> off the computer. Fill in the lab notebook.</li>
+<li><strong>Session 2, runs 5 to 8:</strong> the same command with the same block order, <code>--run 5</code> to <code>--run 8</code>.</li>
+<li><strong>After each session:</strong> copy <code>data/set_a/sub-XX/</code> off the computer. Fill in the lab notebook.</li>
 </ol>
 <h2 id="during-a-run">During a run<a class="headerlink" href="#during-a-run" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Open a terminal</strong> in the <code>dbp_mtb</code> folder. Python: activate <code>.venv</code> first (see the README). Docker: nothing to activate.</li>
-<li><strong>Type the command</strong> (see <a href="#what-each-participant-does-two-visits">the command</a>). Docker: <code>bash run_docker.sh</code> in place of <code>python</code>. Participant code only, never their name.</li>
+<li><strong>Type the command</strong> (see <a href="#what-each-participant-does">the command</a>). Docker: <code>bash run_docker.sh</code> in place of <code>python</code>. Participant code only, never their name.</li>
 <li><strong>The run plays.</strong> Scanner runs wait for the first trigger. Practice runs (<code>--no-ttl</code>) start at once.</li>
 <li><strong>Score screen:</strong> % correct per task. Press space: the program closes.</li>
 </ol>
@@ -1829,7 +1833,7 @@ TTL" there for practice).</p>
 <p>Note it in the lab notebook, then type the same command again (same participant code,
 block order and run number).</p>
 </div>
-<h2 id="practice-visit-1">Practice (visit 1)<a class="headerlink" href="#practice-visit-1" title="Permanent link">&para;</a></h2>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
 <p><strong>Before you start:</strong> middle and index finger of each hand on the keys D F J K (index fingers
 on F = LEFT and J = RIGHT), or index fingers on the Xbox controller's back triggers. Both
 hands stay on the keys the whole time: practice for keeping still in the scanner.</p>
@@ -1846,7 +1850,7 @@ no button was pressed). Movie, knot and rest have no score: explaining is enough
 <p><strong>Then: full practice runs.</strong> Run 10 (all 18 blocks, 9.5 min), then runs 11 and 12 if time
 allows: up to three runs that feel like the scanner runs.</p>
 <h3 id="the-12-practice-runs">The 12 practice runs<a class="headerlink" href="#the-12-practice-runs" title="Permanent link">&para;</a></h3>
-<p>Visit 1, before the scan, on the practice laptop: <code>python run.py sub-XX set_a_practice --run N --no-ttl</code></p>
+<p>Before the first scan session, on the practice laptop: <code>python run.py sub-XX set_a_practice --run N --no-ttl</code></p>
 <table>
 <thead>
 <tr>
@@ -2243,26 +2247,28 @@ screen. Look at it, relax and keep your head still. There is nothing to press.</
 <li><strong>Conditions:</strong> one (fixation cross)</li>
 <li><strong>Practice run file:</strong> run_10 to run_12</li>
 </ul>
-<h2 id="scanning-visit-2">Scanning (visit 2)<a class="headerlink" href="#scanning-visit-2" title="Permanent link">&para;</a></h2>
+<h2 id="scanning-two-sessions">Scanning (two sessions)<a class="headerlink" href="#scanning-two-sessions" title="Permanent link">&para;</a></h2>
+<p>Recommended: <strong>session 1:</strong> runs 1 to 4, <strong>session 2:</strong> runs 5 to 8, with the same block order.</p>
 <p><strong>Remind the participant:</strong> answers with the index fingers: LEFT and RIGHT. Head still in every block.</p>
 <ol>
 <li><strong>Check:</strong> they press buttons 1 to 4 while you watch the text editor. Scanner sequence: 574 s (574 / TR volumes).</li>
-<li><strong>Start the run:</strong> <code>python run.py sub-XX set_a &lt;order&gt; --run 1</code>. Docker: <code>bash run_docker.sh run.py ...</code>. No <code>--no-ttl</code>.</li>
+<li><strong>Start the run:</strong> <code>python run.py sub-XX set_a &lt;order&gt; --run 1</code> (session 2: <code>--run 5</code>). Docker: <code>bash run_docker.sh run.py ...</code>. No <code>--no-ttl</code>.</li>
 <li><strong>Start the scanner:</strong> the terminal says "Waiting for first TTL": start the scanner. Its
    first trigger starts the run: 5 s cross, then the first instruction.</li>
-<li><strong>After the run:</strong> check on the participant, press space (the program closes), type the next <code>--run</code> number. Up to run 8.</li>
+<li><strong>After the run:</strong> check on the participant, press space (the program closes), type the next <code>--run</code> number. Up to run 4 in session 1, run 8 in session 2.</li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">A run went wrong?</p>
 <p>Note it in the lab notebook, then type the same command again (same participant code,
 block order and run number).</p>
 </div>
-<h3 id="scan-day-checklist">Scan day checklist<a class="headerlink" href="#scan-day-checklist" title="Permanent link">&para;</a></h3>
+<h3 id="scan-session-checklist">Scan session checklist<a class="headerlink" href="#scan-session-checklist" title="Permanent link">&para;</a></h3>
 <p><strong>Before the participant arrives</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>constants.py</code>: <code>setup = 'buttonbox'</code> or <code>'gamepad'</code>, <code>fullscr = True</code>, <code>number</code> = the participant's screen</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Text editor: buttons 1 to 4 give the 4 keys in order; one trigger gives t, 5 or =</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Block order for this participant chosen (1 to 4) and written in the lab notebook</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Block order: first session, choose it (1 to 4) and write it in the lab notebook; later sessions, the same one, from the notebook</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Runs for this session: 1 to 4 (session 1) or 5 to 8 (session 2)</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Scanner sequence set to 574 s (574 / TR volumes)</li>
 </ul>
 <p><strong>Each run</strong></p>
