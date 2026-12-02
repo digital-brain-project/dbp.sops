@@ -10,11 +10,14 @@ report** with the result.
 The report answers three practical questions:
 
 1. Does a complete analysis pipeline run end-to-end on this dataset (raw
+
    recording → task events → neural signal → features → model → time-resolved
-   scores)?
+    scores)?
 2. Can a simple model recover the task's structure from the brain data, at a
+
    sensible time course?
 3. Do per-subject and per-channel quality indicators look reasonable (bad
+
    channels, dropped subjects, class balance)?
 
 A green report means the data is **analyzable and well-aligned**. Before any
@@ -24,46 +27,53 @@ assessing that collected data meets quality standards.
 
 !!! note "Neuralreport documentation"
 
-    The authoritative, technical documentation lives in the
-    [neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
-    (its `README.md` and the `neuralreport --help` output). This page points to
-    the relevant sections rather than repeating them.
+```
+The authoritative, technical documentation lives in the
+[neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
+(its `README.md` and the `neuralreport --help` output). This page points to
+the relevant sections rather than repeating them.
+```
 
 ## Why we run it
 
-- **Catch problems early.** Misaligned events, the wrong trigger channel, swapped
-  condition labels, dead channels, or empty/sparse events all show up here,
-  before they quietly corrupt later analyses.
-- **Keep the cohort uniform.** Every DBP task × modality gets the *same* check,
-  so a site- or version-specific difference (e.g. a task that stopped logging a
-  field) becomes visible rather than silent.
-- **One shared record.** Reports are collected into a single browsable site with
-  a device × task index, so the whole team can see at a glance what has been
-  collected and what passes.
+- **Catch problems early.** Detect misaligned events, the wrong trigger channel, swapped condition labels, dead channels, empty/sparse events, etc.
+- **Keep the cohort uniform.** Every DBP task × modality gets the *same* check, which allows side-by-side comparisons to detect site- or version-specific differences (e.g. a task that stopped logging a field).
+- **One shared record.** Reports are collected into a single browsable site with  
+a device × task index, so the everyone can see at a glance what has been  
+collected and what passes.
 
 ## Scope for DBP
 
 neuralreport is applied to the three DBP neural modalities, and to both the
 multi-task battery (MTB) localizers and the games:
 
-| Modality | What the validation does | Direction |
+| Modality | Signal it records | How neuralreport analyzes it |
 |---|---|---|
-| **fMRI** | Predicts the slow BOLD response from a model of the stimulus | **encoding** |
-| **MEG** | Predicts the stimulus/label from the fast brain signal | **decoding** |
-| **iEEG** | Predicts the stimulus/label from the fast brain signal | **decoding** |
+| **fMRI** | slow hemodynamic response (BOLD) | surface **encoding** over a ~0–12 s window (the brain-surface maps), plus **decoding** where the stimulus supports it |
+| **MEG** | fast electrophysiology | time-resolved **decoding** at precise latencies, plus **encoding** where the stimulus supports it |
+| **iEEG** | fast electrophysiology | time-resolved **decoding** at precise latencies, plus **encoding** where the stimulus supports it |
 
-!!! info "Encoding vs decoding — the one concept worth knowing"
+!!! info "Encoding and decoding — the one concept worth knowing"
 
-    Fast recordings (MEG, iEEG) are **decoded**: the model tries to read the
-    stimulus or the participant's action *out of* the brain signal in a short
-    window around each event. fMRI is **encoded**: because the BOLD signal is
-    slow (it peaks ~4–6 s after an event), the model instead *predicts the BOLD*
-    from a description of the stimulus over a ~0–12 s window, and the report
-    shows where on the brain surface that prediction succeeds.
+    neuralreport runs two complementary checks, and **which one(s) apply to a
+    task depends on both the neural modality and the stimulus modality**:
+
+    - **Decoding** reads the stimulus or the participant's action *out of* the
+      brain signal (e.g. which condition was shown, which button was pressed).
+    - **Encoding** predicts the *brain signal* from a model of the stimulus
+      (e.g. an image or word embedding); for fMRI this is what produces the
+      brain-surface maps.
+
+    Rich, continuous stimuli (images, words, sentences, video, sound) are
+    analyzed **both** ways on all three modalities. Simple condition labels (a
+    task condition or a button press) are **decoded**. The neural modality
+    shapes *how* each direction is done — fMRI over a slow ~0–12 s hemodynamic
+    window, MEG and iEEG at fast, precise latencies — not strictly *which*
+    direction runs.
 
 ## What neuralreport does with each kind of event
 
-DBP recordings carry a few kinds of events. neuralreport looks at the events and
+DBP recordings carry multiple kinds of events. neuralreport looks at the events and  
 **automatically chooses** an appropriate analysis for each. The table below is
 the reference for *what analysis each kind of event drives* and *what we expect
 to see*. "Today" is what runs now; "planned" marks enhancements we expect to add
@@ -71,25 +81,24 @@ as neuralreport develops.
 
 | Event type | What it marks in DBP | Analysis (today) | What a good result looks like | Planned enhancement |
 |---|---|---|---|---|
-| **Stimulus** | A task condition or a salient in-game event (e.g. MTB `grid_hard`, `tower_stability`; game `level_complete`, `win`/`lose`) | Classify the condition from the brain signal (balanced accuracy vs chance = 1/number-of-conditions); for fMRI, encode the condition's onsets | Above-chance separation of conditions, peaking at a sensible latency; fMRI maps over the task's expected brain system | Also embed the condition *text* where conditions are semantically graded |
-| **Action** | A gamepad / button-box press (which button, when) | Classify which button was pressed; for fMRI, encode press onsets | Clear signal over **motor cortex**, lateralized left/right — a strong positive control | Encode the button's *meaning* / finger once the button→finger map is fixed |
-| **Text** | Words/sentences in Reading and the Theory-of-Mind stories | Turn each word into a language embedding, then encode (fMRI) / decode (MEG, iEEG) | Signal over the **language network**; sentences richer than nonwords | Contextual sentence embeddings in addition to per-word |
-| **Video** | The Short-movie and Knot (action-observation) clips, and rendered game frames | Turn each frame into an image embedding, then encode/decode | Strong **visual-cortex** signal — the clearest positive control | — |
-| **Audio** | Task/game sound (anticipated; not yet captured) | A spectro-temporal (lag-scanning) model of the sound → encode | Signal over **auditory cortex** | Enabled once audio is captured in DBP |
+| **Stimulus** | A task condition or a salient in-game event (e.g. MTB `grid_hard`, `tower_stability`; game `level_complete`, `win`/`lose`) | Classify the condition from the brain signal (decoding; balanced accuracy vs chance = 1/number of conditions) | Above-chance separation of conditions, peaking at a sensible latency; on fMRI the task's expected brain system lights up | Also embed the condition *text* where conditions are semantically graded |
+| **Action** | A gamepad / button-box press (which button, when) | Classify which button was pressed (decoding) | Clear signal over **motor cortex**, lateralized left/right — a strong positive control | Encode the button's *meaning* / finger once the button→finger map is fixed |
+| **Text** | Words/sentences in Reading and the Theory-of-Mind stories | Embed each word (language model), then **both** encode and decode it against the brain signal | Signal over the **language network**; sentences richer than nonwords | Contextual sentence embeddings in addition to per-word |
+| **Video** | The Short-movie and Knot (action-observation) clips, and rendered game frames | Embed each frame (image model), then **both** encode and decode it | Strong **visual-cortex** signal — the clearest positive control | — |
+| **Audio** | Task/game sound (anticipated; not yet captured) | A spectro-temporal (lag-scanning) model of the sound, **encoded and decoded** against the ongoing signal | Signal over **auditory cortex** | Enabled once audio is captured in DBP |
 
 !!! note "neuralreport picks the analysis from the events"
 
-    You do not configure the analysis per task. neuralreport inspects the events
-    and routes each to the analysis above (this is *auto-routing*; see the
-    [neuralreport README › Auto-routing](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#auto-routing-a-config)).
-    The report always prints the exact analysis it ran.
+```
+You do not need to configure the analysis per task. neuralreport inspects the events and routes each to the analysis above (this is *auto-routing*; see the 
+[neuralreport README › Auto-routing](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#auto-routing-a-config)).
+The report always prints the exact analysis it ran.
+```
 
 ## What to expect per DBP task
 
-The MTB localizers are chosen to drive well-known brain systems, which makes them
-good validation targets: we know roughly what a healthy result should look like.
-Use this as an interpretation aid — the point is a clear, above-chance,
-sensibly-localized signal, **not** a specific number. These expectations are
+The MTB localizers are chosen to drive well-known brain systems, which makes them  
+good validation targets. Use this as an interpretation aid — the point is a clear, above-chance, sensibly-localized signal, **not** a specific number. These expectations are
 still provisional and will be tightened once the first DBP data lands (see the
 note under [Reading a report](#reading-a-report)).
 
@@ -110,11 +119,13 @@ note under [Reading a report](#reading-a-report)).
 
 !!! warning "Games are validated more coarsely than localizers"
 
-    The localizers are designed to isolate one system, so their expectations are
-    sharp. The games are rich and naturalistic, so a game report mostly confirms
-    that actions and frames produce sensible motor/visual signal. Which salient
-    in-game events can be extracted today is still expanding (see the games SOP
-    and the DBP study-reader notes).
+```
+The localizers are designed to isolate one system, so their expectations are
+sharp. The games are rich and naturalistic, so a game report mostly confirms
+that actions and frames produce sensible motor/visual signal. Which salient
+in-game events can be extracted today is still expanding (see the games SOP
+and the DBP study-reader notes).
+```
 
 ## How to run it
 
@@ -157,10 +168,10 @@ neuralreport DBP-iEEG --all-event-types --tier light
 | iEEG | `DigitalBrainProjectIeeg` | `DBP-iEEG` |
 
 - `--all-event-types` gives **one report per task/event type** (DBP is a
-  multi-task study). Omit it for a single representative analysis.
+multi-task study). Omit it for a single representative analysis.
 - `--tier light` runs on a few subjects for a fast turnaround; `--tier full`
-  runs all subjects. On a cluster, SLURM placement is read from the environment —
-  see the README.
+runs all subjects. On a cluster, SLURM placement is read from the environment —
+see the README.
 
 **4. View the reports.** This serves the whole report site (with the device ×
 task index) over HTTP:
@@ -193,26 +204,28 @@ plots:
 | `leakage_suspect` | Suspiciously high — check for information leaking between train and test |
 | `no_signal_check` | Chance level unknown, so pass/fail can't be judged automatically |
 
-A healthy DBP recording should read **`ok`** for its strong positive controls
+A healthy DBP recording should read `ok` for its strong positive controls
 (movie/visual, motor, reading). An `alignment_suspect` on a task you expect to
 work is the usual first sign of an events/trigger problem worth chasing.
 
 !!! warning "Early on, read verdicts and expectations loosely"
 
-    The thresholds and the per-task expectations above are **provisional** — they
-    will be **refined once we have the first batch of real DBP data** and can see
-    what "normal" looks like for each task, modality, and site. Until then, treat
-    a verdict (and the expected-region notes) as **a prompt to look more closely,
-    not an automatic sign that something is wrong**.
+```
+The thresholds and the per-task expectations above are **provisional** — they
+will be **refined once we have the first batch of real DBP data** and can see
+what "normal" looks like for each task, modality, and site. Until then, treat
+a verdict (and the expected-region notes) as **a prompt to look more closely,
+not an automatic sign that something is wrong**.
 
-    How literally to take a result depends on the check: a `fail` or
-    `alignment_suspect` on a **strong positive control** (movie/visual, motor,
-    reading) is worth taking seriously straight away, whereas a weak or
-    off-latency result on a **subtle contrast or a game** is expected to be noisy
-    at this stage and mostly tells us where to tune the checks. When in doubt,
-    open the report and look at the plots rather than acting on the one-word
-    verdict alone — and flag surprising results so we can calibrate the
-    thresholds.
+How literally to take a result depends on the check: a `fail` or
+`alignment_suspect` on a **strong positive control** (movie/visual, motor,
+reading) is worth taking seriously straight away, whereas a weak or
+off-latency result on a **subtle contrast or a game** is expected to be noisy
+at this stage and mostly tells us where to tune the checks. When in doubt,
+open the report and look at the plots rather than acting on the one-word
+verdict alone — and flag surprising results so we can calibrate the
+thresholds.
+```
 
 ## Who to ask
 
