@@ -18,7 +18,7 @@ Subject will be named: sub-{site-acronym}0xx with a 3-zero-padded number.
 
 For multimodal sites where participants will have fMRI and MEG/iEEG/EEG sessions:
 
-- we can either keep session as numeric `001`, and we can identify the core modality from the subfolders (bold, meg, ieeg...).
+- we can either keep session as numeric `001, and we can identify the core modality from the subfolders (bold, meg, ieeg...).
 - or we can prefix the session with the core-modality: eg mri001, meg002, mri003, meg004.
 
 ### Tasks
@@ -49,3 +49,12 @@ Acquired files should minimally be structured to contain the following entities:
 - `run`
 with a usable separator (eg. `/` as in a separate folder, `_` ... ) between entities.
 So a structure where files end-up named as `<sub>/<ses>/01_<task>_<run>.fif` is usable.
+
+## eyetracking data
+
+TODO
+
+## physio data
+
+TODO:
+- full-length session recording to be chopped
