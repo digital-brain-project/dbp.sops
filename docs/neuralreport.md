@@ -21,13 +21,11 @@ practical questions:
 A green report means the data is **analyzable and well-aligned**. It is the gate
 every DBP recording should pass before it is used downstream.
 
-!!! note "You do not need to know the internals"
+!!! note "Neuralreport documentation"
 
-    This page is written for the DBP team running or reading validations. You do
-    not need to know how the underlying analysis library works. The authoritative,
-    technical documentation lives in the
+    The authoritative, technical documentation lives in the
     [neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
-    (its `README.md` and the `neuralreport --help` output); this page points to
+    (its `README.md` and the `neuralreport --help` output). This page points to
     the relevant sections rather than repeating them.
 
 ## Why we run it
