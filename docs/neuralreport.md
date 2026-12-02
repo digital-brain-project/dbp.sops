@@ -126,13 +126,26 @@ The steps below produce and view a report. Anything beyond them (cluster
 placement, caching, sharing a report directory) is covered in the
 [neuralreport README › Setup](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#setup-environment-variables).
 
-**1. Activate the environment.**
+**1. Set up the environment (first time only).** Create an environment and
+install neuralreport — Python ≥ 3.12, which also pulls in neuralset and
+neuralfetch. Resolving the DBP studies additionally needs the DBP study package
+installed; see the
+[neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
+for the authoritative, complete install.
+
+```bash
+conda create -n neuralset python=3.12
+conda activate neuralset
+pip install neuralreport
+```
+
+**2. Activate the environment** (each new shell session).
 
 ```bash
 conda activate neuralset
 ```
 
-**2. Point it at the data and at an output folder** (once per machine; add to
+**3. Point it at the data and at an output folder** (once per machine; add to
 your shell profile). See the README's
 [environment-variables table](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#setup-environment-variables)
 for the full list.
@@ -142,7 +155,7 @@ export NEURALSET_STUDY_FOLDER=/path/to/studies            # where the DBP data l
 export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports are written
 ```
 
-**3. Run the validation** for the modality you want. Use the DBP study name (or
+**4. Run the validation** for the modality you want. Use the DBP study name (or
 an alias); names are matched case-insensitively.
 
 ```bash
@@ -166,7 +179,7 @@ multi-task study). Omit it for a single representative analysis.
 runs all subjects. On a cluster, SLURM placement is read from the environment —
 see the README.
 
-**4. View the reports.** This serves the whole report site (with the device ×
+**5. View the reports.** This serves the whole report site (with the device ×
 task index) over HTTP:
 
 ```bash
