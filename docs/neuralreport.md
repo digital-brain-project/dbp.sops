@@ -9,8 +9,9 @@ report** with the result.
 
 The report answers three practical questions:
 
-1. Does the whole pipeline run on this dataset (raw recording → task events →
-   neural signal → features → model → time-resolved scores)?
+1. Does a complete analysis pipeline run end-to-end on this dataset (raw
+   recording → task events → neural signal → features → model → time-resolved
+   scores)?
 2. Can a simple model recover the task's structure from the brain data, at a
    sensible time course?
 3. Do per-subject and per-channel quality indicators look reasonable (bad
