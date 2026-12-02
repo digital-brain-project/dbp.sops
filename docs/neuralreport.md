@@ -34,8 +34,8 @@ assessing that collected data meets quality standards.
 - **Catch problems early.** Detect misaligned events, the wrong trigger channel, swapped condition labels, dead channels, empty/sparse events, etc.
 - **Keep the cohort uniform.** Every DBP task × modality gets the *same* check, which allows side-by-side comparisons to detect site- or version-specific differences (e.g. a task that stopped logging a field).
 - **One shared record.** Reports are collected into a single browsable site with
-  a device × task index, so everyone can see at a glance what has been collected
-  and what passes.
+a device × task index, so everyone can see at a glance what has been collected
+and what passes.
 
 ## Scope for DBP
 
@@ -74,13 +74,13 @@ the reference for *what analysis each kind of event drives* and *what we expect
 to see*. "Today" is what runs now; "planned" marks enhancements we expect to add
 as neuralreport develops.
 
-| Event type | What it marks in DBP | Analysis (today) | What a good result looks like | Planned enhancement |
-|---|---|---|---|---|
-| **Stimulus** | A task condition or a salient in-game event (e.g. MTB `grid_hard`, `tower_stability`; game `level_complete`, `win`/`lose`) | Classify the condition from the brain signal (decoding; balanced accuracy vs chance = 1/number of conditions) | Above-chance separation of conditions, peaking at a sensible latency; on fMRI the task's expected brain system lights up | Also embed the condition *text* where conditions are semantically graded |
-| **Action** | A gamepad / button-box press (which button, when) | Classify which button was pressed (decoding) | Clear signal over **motor cortex**, lateralized left/right — a strong positive control | Encode the button's *meaning* / finger once the button→finger map is fixed |
-| **Text** | Words/sentences in Reading and the Theory-of-Mind stories | Embed each word (language model), then **both** encode and decode it against the brain signal | Signal over the **language network**; sentences richer than nonwords | Contextual sentence embeddings in addition to per-word |
-| **Video** | The Short-movie and Knot (action-observation) clips, and rendered game frames | Embed each frame (image model), then **both** encode and decode it | Strong **visual-cortex** signal — the clearest positive control | — |
-| **Audio** | Task/game sound (anticipated; not yet captured) | A spectro-temporal (lag-scanning) model of the sound, **encoded and decoded** against the ongoing signal | Signal over **auditory cortex** | Enabled once audio is captured in DBP |
+| Event type   | What it marks in DBP                                                                                                       | Analysis (today)                                                                                              | What a good result looks like                                                                                            | Potential adjustments                                                      |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| **Stimulus** | A task condition or a salient in-game event (e.g. MTB `grid_hard`, `tower_stability`; game `level_complete`, `win`/`lose`) | Classify the condition from the brain signal (decoding; balanced accuracy vs chance = 1/number of conditions) | Above-chance separation of conditions, peaking at a sensible latency; on fMRI the task's expected brain system lights up | Also embed the condition *text* where conditions are semantically graded   |
+| **Action**   | A gamepad / button-box press (which button, when)                                                                          | Classify which button was pressed (decoding)                                                                  | Clear signal over **motor cortex**, lateralized left/right                                                               | Encode the button's *meaning* / finger once the button→finger map is fixed |
+| **Text**     | Words/sentences in Reading and the Theory-of-Mind stories                                                                  | Embed each word (language model), then **both** encode and decode it against the brain signal                 | Signal over the **language network**; sentences richer than nonwords                                                     | Contextual sentence embeddings in addition to per-word                     |
+| **Video**    | The Short-movie and Knot (action-observation) clips, and rendered game frames                                              | Embed each frame (image model), then **both** encode and decode it                                            | Strong **visual-cortex** signal                                                                                          | —                                                                          |
+| **Audio**    | Task/game sound (when captured)                                                                                            | A spectro-temporal (lag-scanning) model of the sound, **encoded and decoded** against the ongoing signal      | Signal over **auditory cortex**                                                                                          |                                                                            |
 
 !!! note "neuralreport picks the analysis from the events"
 
@@ -119,16 +119,16 @@ Every game is checked the same way — button presses (**Action**) and rendered
 frames (**Video**), plus any salient in-game events (**Stimulus**) that are
 logged. Interpretation is coarser than for the localizers (see the note below).
 
-| Game | Salient events logged (if any) | What validation checks | Expected result (how to read it) |
-|---|---|---|---|
-| **AI GameStore** (game1–10) | level complete, death, score | Button + frame analyses; salient-event classification | Motor cortex (actions), visual cortex (frames) |
-| **Rush Hour** | piece selected / moved / solved | Button + frame analyses; salient-event classification | Motor + visual; planning (parietal) around solves |
-| **Baba Is AI** | level win / loss | Button + frame analyses; win-vs-loss classification | Motor + visual |
-| **Crafter** | still being added | Button + frame analyses | Motor + visual |
-| **COOM** | still being added | Button + frame analyses | Motor + visual |
-| **MiniHack** | still being added | Button + frame analyses | Motor + visual |
-| **SuperTuxKart** | still being added | Button + frame analyses | Motor + visual |
-| **Overcooked** | still being added | Button + frame analyses | Motor + visual |
+| Game                        | Stimulus events logged (if any) | What validation checks                                | Expected result (how to read it)                  |
+| --------------------------- | ------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| **AI GameStore** (game1–10) | level complete, death, score    | Button + frame analyses; salient-event classification | Motor cortex (actions), visual cortex (frames)    |
+| **Rush Hour**               | piece selected / moved / solved | Button + frame analyses; salient-event classification | Motor + visual; planning (parietal) around solves |
+| **Baba Is AI**              | level win / loss                | Button + frame analyses; win-vs-loss classification   | Motor + visual                                    |
+| **Crafter**                 |                                 | Button + frame analyses                               | Motor + visual                                    |
+| **COOM**                    |                                 | Button + frame analyses                               | Motor + visual                                    |
+| **MiniHack**                |                                 | Button + frame analyses                               | Motor + visual                                    |
+| **SuperTuxKart**            |                                 | Button + frame analyses                               | Motor + visual                                    |
+| **Overcooked**              |                                 | Button + frame analyses                               | Motor + visual                                    |
 
 !!! warning "Games are validated more coarsely than localizers"
 
