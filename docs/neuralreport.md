@@ -197,6 +197,17 @@ multi-task study). Omit it for a single representative analysis.
 runs all subjects. On a cluster, SLURM placement is read from the environment —
 see the README.
 
+!!! tip "Check it resolves before a full run"
+
+    Study resolution depends on the DBP study package being installed and the
+    data sitting under `NEURALSET_STUDY_FOLDER`. To confirm neuralreport finds
+    the study and to preview the routed plan *without* computing anything, add
+    `--dry-run` first:
+
+    ```bash
+    neuralreport DBP-fMRI --all-event-types --dry-run
+    ```
+
 **5. View the reports.** This serves the whole report site (with the device ×
 task index) over HTTP:
 
