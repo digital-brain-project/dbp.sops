@@ -7,9 +7,7 @@ study and modality it runs an automated, end-to-end check that **meaningful
 brain signal can be read out of each task**, and writes a browsable **HTML
 report** with the result.
 
-It is a **sanity check, not a scientific analysis**: it does not reproduce any
-paper's result or report an effect size we would publish. It answers three
-practical questions:
+The report answers three practical questions:
 
 1. Does the whole pipeline run on this dataset (raw recording → task events →
    neural signal → features → model → time-resolved scores)?
