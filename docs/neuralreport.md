@@ -61,9 +61,9 @@ multi-task battery (MTB) localizers and the games:
 
     Rich, continuous stimuli (images, words, sentences, video, sound) are
     analyzed **both** ways on all three modalities. Simple condition labels (a
-    task condition or a button press) are **decoded**. The neural modality
-    shapes *how* each direction is done — fMRI over a slow ~0–12 s hemodynamic
-    window, MEG and iEEG at fast, precise latencies — not strictly *which*
+    task condition or a button press) are **decoded**. The analysis time windows
+    are adapted to the recording modality — fMRI over a slow ~0–12 s hemodynamic
+    window, MEG and iEEG at fast, precise latencies — rather than *which*
     direction runs.
 
 ## What neuralreport does with each kind of event
