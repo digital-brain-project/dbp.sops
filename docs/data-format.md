@@ -3,7 +3,7 @@
 !!! note "Why this page"
 
     For neuralreport to validate a task automatically, it has
-    to read that task's **events** without any study-specific code. This page
+    to read that task's events without any study-specific code. This page
     defines the target format every DBP task should converge on, and the
     concrete changes needed to get there. It is a format target, not a
     conversion recipe — *how* a lab produces the files is up to its tooling.
@@ -12,15 +12,15 @@
 
 The goal is that every task/run ships two things neuralreport can read directly:
 
-1. a BIDS **`_events.tsv`** — one row per event (stimulus, action, condition,
+1. a BIDS `_events.tsv` — one row per event (stimulus, action, condition,
    block), on the neural-recording clock; and
-2. a dataset-level **`events.json`** sidecar that declares the categorical
+2. a dataset-level `events.json` sidecar that declares the categorical
    vocabulary (its `Levels`).
 
-With those in place, a recording loads through the **generic BIDS reader**
+With those in place, a recording loads through the generic BIDS reader
 (part of [neuralset](https://github.com/facebookresearch/neuroai/tree/main/neuralset-repo)) —
 no per-study parser, and decode targets (integer codes) are derived from the
-declared `Levels`, so they are **stable across subjects and sites**. Rendered
+declared `Levels`, so they are stable across subjects and sites. Rendered
 video and audio stays in `frames.h5` (HDF5) and is not part of the events
 contract.
 
@@ -28,7 +28,7 @@ contract.
 
     A BIDS `events.json` can define, per column, a `Description` and a `Levels`
     map (every allowed categorical value → its meaning). Declaring `Levels` for
-    the label columns gives a **fixed, canonical vocabulary**: labels can be
+    the label columns gives a fixed, canonical vocabulary: labels can be
     validated, and stable integer codes derived once at the dataset level —
     rather than inferred per file (which shifts codes whenever a run happens to
     be missing a condition).
@@ -40,7 +40,7 @@ contract.
 | `onset` | `float` | ✅ | seconds, relative to the first volume/sample (acquisition trigger = t0) |
 | `duration` | `float` | ✅ | seconds (`0` for instantaneous events) |
 | `task` | `str` (categorical) | ✅ | task / game label |
-| `condition` | `str` (categorical) | where applicable | sub-condition, as its **own column** (not concatenated into `task`) |
+| `condition` | `str` (categorical) | where applicable | sub-condition, as its own column (not concatenated into `task`) |
 | `event_role` | `str` (categorical) | ✅ | `stimulus` \| `action` \| `instruction` \| `baseline` \| `block` |
 | `stimulus_modality` | `str` (categorical) | where applicable | `visual` \| `audio` \| … |
 | `code` | `int` | optional | stable integer; omit if `events.json` `Levels` are provided |
@@ -48,12 +48,12 @@ contract.
 
 !!! tip "Types and missing values"
 
-    Onsets must be on the **neural-recording clock**: the task waits for the
+    Onsets must be on the neural-recording clock: the task waits for the
     acquisition sync trigger, and that trigger is t0 — the sync trigger itself
     is not an event row. Follow BIDS column types: `onset` / `duration` and any
-    reaction times are **numeric** (`float`), categorical labels are **strings**
+    reaction times are numeric (`float`), categorical labels are strings
     with their allowed values declared in `events.json` `Levels`, and `code` is a
-    stable **integer**. A missing value in any column is the literal **`n/a`**
+    stable integer. A missing value in any column is the literal `n/a`
     (BIDS), never an empty cell.
 
 ## Response devices and buttons
@@ -61,8 +61,8 @@ contract.
 The [cognitive tasks](#common-cognitive-tasks-arc-wcst-vcst-syllogism) already
 solve button capture cleanly, and the **games and other tasks should follow the
 same convention.** Whatever the physical device (keyboard, gamepad, button
-box), a press is recorded as one of four device-agnostic **slots** (`1`–`4`),
-and a small **controls file** (JSON) shipped with the task maps each physical
+box), a press is recorded as one of four device-agnostic slots (`1`–`4`),
+and a small controls file (JSON) shipped with the task maps each physical
 button to a slot and a human-readable label — e.g.
 `{"controls": {"A": 1, "B": 2, "Y": 3, "X": 4}, "labels": {"A": "…", …}}`
 (from `DBP_CogTasks_fMRI/controls/`).
@@ -96,13 +96,13 @@ do not carry the task they precede.
 
 !!! note "Changes needed"
 
-    1. Add a dataset-level **`events.json`** with `Levels` for `task`
+    1. Add a dataset-level `events.json` with `Levels` for `task`
        (and `condition`). *This is the single biggest lever.*
     2. **Split** `task` and `condition` into separate columns (or declare the
        delimiter in `events.json`).
-    3. Add an **`event_role`** column (`instruction` / `task` / `baseline`), and
-       put the **task name on the instruction row**.
-    4. Add a **`stimulus_modality`** column (all `visual` today).
+    3. Add an `event_role` column (`instruction` / `task` / `baseline`), and
+       put the task name on the instruction row.
+    4. Add a `stimulus_modality` column (all `visual` today).
 
 Canonical `task` levels: `rest`, `movie`, `reading`, `theory_of_mind`,
 `motor_localizer`, `demand_grid`, `verbal_wm`, `visual_search`,
@@ -118,13 +118,13 @@ These are the PsychoPy tasks in
 Wisconsin Card Sorting (WCST), Verbal Card Sorting (VCST), ARC and Syllogism.
 (Theory of Mind is not implemented yet.)
 
-**Current.** Each run writes a **wide `*_results.csv`** — one row per *trial*,
-not per event — plus a PsychoPy `.log`. This is **not** a BIDS `_events.tsv`,
+**Current.** Each run writes a wide `*_results.csv` — one row per *trial*,
+not per event — plus a PsychoPy `.log`. This is not a BIDS `_events.tsv`,
 but it is already well-structured and, crucially, **all times are in seconds on
 the scanner-trigger clock** (trigger = t0) — exactly the contract's clock. Each
 trial row already carries the onsets of its stages (stimulus, response,
 feedback, fixation, ITI), the condition, the correct answer, the chosen
-response, `correct` and `RT`. The response device is abstracted to four **slots**
+response, `correct` and `RT`. The response device is abstracted to four slots
 (`1`–`4`); the physical button → slot → label map lives in the task's
 `controls/*.json` file and in the `.log` (`INPUT: mode=… response_keys=…`), not
 in the results rows.
@@ -132,10 +132,10 @@ in the results rows.
 !!! info "These tasks are close to the target"
 
     Because onsets are already on the trigger clock and conditions are explicit,
-    the work here is mainly a **wide-trial → long-event pivot plus a sidecar** —
+    the work here is mainly a wide-trial → long-event pivot plus a sidecar —
     not new instrumentation. This is a much smaller lift than the games.
 
-**Target.** Reshape each wide per-trial row into **long, one-row-per-event**
+**Target.** Reshape each wide per-trial row into long, one-row-per-event
 `_events.tsv` (+ the shared `events.json`): a stimulus row, a response row
 (carrying `RT`), and a feedback row, each following the common contract. The
 `duration` of a stage comes from the next stage's onset.
@@ -151,27 +151,27 @@ in the results rows.
 
 !!! note "Changes needed"
 
-    1. Emit a BIDS **`_events.tsv` per run** — a long pivot of `*_results.csv`
+    1. Emit a BIDS `_events.tsv` per run — a long pivot of `*_results.csv`
        (the wide CSV can be kept alongside). Each stage onset becomes a row;
        `duration` is derived from the next onset.
-    2. Add the shared **`events.json`** with `Levels` for `task` and each
+    2. Add the shared `events.json` with `Levels` for `task` and each
        condition column (sorting rule, difficulty, syllogism condition).
-    3. Add **`event_role`** per row (`instruction` for the task-instruction
+    3. Add `event_role` per row (`instruction` for the task-instruction
        screen, `stimulus`, `action` for the button response, `baseline` for
        fixation).
     4. **Record the response in the events** — chosen slot (`1`–`4`), and ideally
        the resolved button/finger from the `controls` file, plus `correct` and
        `RT` — so response decoding does not depend on parsing the `.log`.
-    5. Use **canonical `task` names** shared with the battery vocabulary, so a
+    5. Use canonical `task` names shared with the battery vocabulary, so a
        label like `wisconsin_card_sorting` means the same thing everywhere.
 
 ## Games (gameplay)
 
 **Current.** Raw `fmri-gym` logs — `manifest.json`, per-block `events.jsonl`,
-and `frames.h5` — which are **not BIDS**. Salient events are currently
+and `frames.h5` — which are not BIDS. Salient events are currently
 reconstructed by diffing per-frame game `state`.
 
-**Target.** One BIDS **`_events.tsv` per run** (plus the shared `events.json`),
+**Target.** One BIDS `_events.tsv` per run (plus the shared `events.json`),
 with the video left in `frames.h5`. At a high level, the engine should emit the
 run's salient moments as rows following the contract above; the per-game target
 vocabulary is below. (We are not prescribing the conversion mechanism.)
@@ -194,10 +194,10 @@ Hour carries `car` (`str`) / `dir` (`str`).
 
 !!! tip "The last column is optional"
 
-    The "additional events" above — plus a documented per-game **`reward`**
+    The "additional events" above — plus a documented per-game `reward`
     stream (usable as a regressor or an event) — are enrichments worth
     *considering* for explicit capture. They would make the games richer to
-    model, but **none is required** for a run to read as valid BIDS.
+    model, but none is required for a run to read as valid BIDS.
 
 !!! note "Cross-game changes needed for auto-reading"
 
@@ -214,7 +214,7 @@ Hour carries `car` (`str`) / `dir` (`str`).
       have no legend today), following the
       [response-device convention](#response-devices-and-buttons) used by the
       cognitive tasks.
-    - **Baba board legend** — document the board **channel legend** and
+    - **Baba board legend** — document the board channel legend and
       `play_state` so the state can be interpreted.
 
 ## De-identification
@@ -227,12 +227,12 @@ metadata where identifiers hide.
 
     Event `onset` / `duration` are **seconds relative to the acquisition
     trigger** (t0) and carry no identifying information — keep them. What must be
-    removed or shifted is any **absolute wall-clock date/time** that records
+    removed or shifted is any absolute wall-clock date/time that records
     *when* a participant was scanned.
 
 - **Subject IDs** — study-assigned pseudonyms only (e.g. `sub-W01`). Never names,
   initials, MRN, or date of birth. See [naming conventions](naming.md).
-- **Wall-clock dates/times** — remove, or consistently **date-shift** per
+- **Wall-clock dates/times** — remove, or consistently date-shift per
   subject:
     - the `{date}` stamp in cognitive-task filenames
       (`..._<YYYY>_<MM>_<DD>_<HHMMSS>_results.csv`);
@@ -240,7 +240,7 @@ metadata where identifiers hide.
       headers;
     - `acq_time` in BIDS `*_scans.tsv` and `AcquisitionDateTime` in sidecar JSON.
 
-    Keep only the **relative** onsets inside `_events.tsv`.
+    Keep only the relative onsets inside `_events.tsv`.
 - **Host / account / path metadata** — scrub hostnames, usernames, and absolute
   home-directory paths (e.g. `/Users/<name>/…`) from `manifest.json`, rig config
   JSON, and `.log` files.
@@ -256,7 +256,7 @@ metadata where identifiers hide.
 
 !!! note "Do it at the source"
 
-    De-identification should happen at or near the acquisition site, **before**
+    De-identification should happen at or near the acquisition site, before
     upload to the central store — not at analysis time.
 
 ## What this enables
