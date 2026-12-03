@@ -17,10 +17,12 @@ The goal is that every task/run ships two things neuralreport can read directly:
 2. a dataset-level **`events.json`** sidecar that declares the categorical
    vocabulary (its `Levels`).
 
-With those in place, a recording loads through the **generic BIDS reader** —
+With those in place, a recording loads through the **generic BIDS reader**
+(part of [neuralset](https://github.com/facebookresearch/neuroai/tree/main/neuralset-repo)) —
 no per-study parser, and decode targets (integer codes) are derived from the
 declared `Levels`, so they are **stable across subjects and sites**. Rendered
-video stays in `frames.h5` (HDF5) and is not part of the events contract.
+video and audio stays in `frames.h5` (HDF5) and is not part of the events
+contract.
 
 !!! info "The `events.json` sidecar is the key enabler"
 
