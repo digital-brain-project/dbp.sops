@@ -8,11 +8,11 @@ Each site should choose a 2-4 letters acronym: eg. Neurospin->ns, Western->uwo, 
 
 ### Subject
 
-Subject will be named: sub-{site-acronym}0xx with a 3-zero-padded number.
+Subject will be named: sub-{site-acronym}0x with a 2-zero-padded number.
 
 ### Session
 
-- Use incrementing numbers 3-zero-padded `001
+- Use incrementing numbers 3-zero-padded `001`
 - Failed session: keep incrementing. 
   ** rationale: If a session is completely failed and not to be included in the dataset and we have to repeat it, we keep incrementing for the repeated one as to keep a separated id for the failed session, BIDS do not enforce continuous session ids. For deep-sampling, the session id is just a way to split the data and has not the same meaning as for longitudinal studies. It also accommodates site where the booking system would prevent booking twice with the same subject+session pair.**
 
