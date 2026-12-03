@@ -148,17 +148,26 @@ Common game columns follow the contract, with `task` = game id,
 as `game`, `backend`, `episode_id` / `block`; actions additionally carry
 `code` / `hand` / `finger`, and Rush Hour carries `car` / `dir`.
 
-| Game | Stimulus event labels (target `Levels`) | Extra columns | Main change needed |
+| Game | Stimulus event labels (target `Levels`) | Extra columns | Additional events to consider capturing |
 |---|---|---|---|
-| **Rush Hour** *(reference)* | `select`, `move`, `blocked`, `wrong_axis`, `solve` | `car`, `dir` | ~none; confirm the `event` field is the source of truth |
-| **Fluid Sort** (`game1`) | `level_complete`, `pour_move`, `undo` | `src`, `dst`, `color` | log the **invalid / blocked pour** |
-| **Jetpack Run** (`game4`) | `death`, `coin` | — | log **death cause / collision** |
-| **Extract** (`game7`) | `win`, `lose`, `enemy_killed`, `pickup` | — | log **health / damage-taken** and **weapon-fire onset** |
-| **Bubble Shooter** (`game8`) | `level_clear`, `shot_fired`, `bubble_pop`, `swap` | `shooter_angle` | log **shot outcome** (match / miss, bubbles popped) |
-| **Baba Is You** | `win`, `lose` | — | document the board **channel legend** and `play_state`; add **rule-change / transformation** events |
-| **All games** | `fixation`, `episode_start` (stimulus); `instruction` (text); `GameBlock` (block); button `press` (action) | `game`, `episode_id` | see cross-game asks below |
+| **Rush Hour** *(reference)* | `select`, `move`, `blocked`, `wrong_axis`, `solve` | `car`, `dir` | — (already explicit) |
+| **Fluid Sort** (`game1`) | `level_complete`, `pour_move`, `undo` | `src`, `dst`, `color` | invalid / blocked pour |
+| **Jetpack Run** (`game4`) | `death`, `coin` | — | death cause / collision |
+| **Extract** (`game7`) | `win`, `lose`, `enemy_killed`, `pickup` | — | health / damage taken; weapon-fire onset |
+| **Bubble Shooter** (`game8`) | `level_clear`, `shot_fired`, `bubble_pop`, `swap` | `shooter_angle` | shot outcome (match / miss, bubbles popped) |
+| **Baba Is You** | `win`, `lose` | — | rule-change / transformation events |
+| **All games** | `fixation`, `episode_start` (stimulus); `instruction` (text); `GameBlock` (block); button `press` (action) | `game`, `episode_id` | — |
 
-!!! note "Cross-game changes needed"
+!!! tip "The last column is optional"
+
+    The "additional events" above — plus a documented per-game **`reward`**
+    stream (usable as a regressor or an event) — are enrichments worth
+    *considering* for explicit capture. They would make the games richer to
+    model, but **none is required** for a run to read as valid BIDS.
+
+!!! note "Cross-game changes needed for auto-reading"
+
+    These format/alignment items do matter for reading the data:
 
     - **`episode_end` timestamp** — `episode_start` has a timestamp but
       `episode_end` does not, so outcome events must be back-dated to the last
@@ -169,8 +178,8 @@ as `game`, `backend`, `episode_id` / `block`; actions additionally carry
     - **Action-vector / button legend** — a documented index → button →
       finger / hand map (the multi-hot action vectors and single-integer actions
       have no legend today).
-    - **`reward` semantics per game** — so a reward stream can be used as a
-      regressor or an event, as appropriate.
+    - **Baba board legend** — document the board **channel legend** and
+      `play_state` so the state can be interpreted.
 
 ## De-identification
 
