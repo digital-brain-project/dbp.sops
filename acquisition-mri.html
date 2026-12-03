@@ -1180,6 +1180,19 @@
 <p>A slightly tilted slice upward titled slice acquisition is recommended. </p>
 <p>When planning the slice orientation, ensure that you look at the coverage on a para-sagittal navigator image (3-4cm out from the midline), not just on the mid-sagittal navigator image to ensure that the entire cerebellum and anterior temporal pole is adequately covered.   </p>
 <h3 id="3t-sequences">3T sequences<a class="headerlink" href="#3t-sequences" title="Permanent link">&para;</a></h3>
+<p>For the 3T scanner (Geneva, Siemens MAGNETOM 3.0T XR) we are currently using the sequence <code>func-bold_task-task_run-02_acq-MB4p1</code>:</p>
+<ul>
+<li>2.3 mm isotropic resolution</li>
+<li>60 slices (138 mm slice stack)</li>
+<li>Multi-band factor of 4</li>
+<li>iPAT (GRAPPA): none (Phase Partial Fourier: 7/8)</li>
+<li>TR: 1350 ms</li>
+<li>TE: 31.8 ms</li>
+<li>Flip angle: 64 deg</li>
+<li>Phase encoding: A-P</li>
+</ul>
+<p>All technical details can be found in the following PDF (see <code>func-bold_task-task_run-02_acq-MB4p1</code>, pages 5–7): <a href="assets/pdfs/3T_BOLD_mb4p1_sequence.pdf">3T_BOLD_mb4p1_sequence.pdf</a></p>
+<p>The pilot comparison between <code>MB3p2</code> and <code>MB4p1</code> (phantom tSNR, slice covariance, EPI distortions, and task-vs-rest GLM reliability) that motivated selecting <code>MB4p1</code> for 3T is documented here: <a href="assets/slides/DBP_MRI_3T_SequenceComparison.pptx">DBP_MRI_3T_SequenceComparison.pptx</a></p>
 <h3 id="7t-sequences">7T sequences<a class="headerlink" href="#7t-sequences" title="Permanent link">&para;</a></h3>
 <p>For the 7T scanner (Glasgow, Western) we are currently using the sequence mbep2d_bold_mb3_p2_AP 2iso_full: </p>
 <ul>
@@ -1192,6 +1205,7 @@
 <li>Phase encoding: A-P </li>
 </ul>
 <p>All technical details can be found in the following PDF: <a href="assets/pdfs/7T_BOLD_mb3p2_sequence.pdf">7T_BOLD_mb3p2_sequence.pdf</a></p>
+<p>The pilot comparison between <code>MB3p2</code> and <code>MB4p1</code> (phantom tSNR, slice covariance, spatial distortions, and task-battery fSNR) that motivated selecting <code>MB3p2</code> for 7T is documented here: <a href="assets/slides/DBP_MRI_7T_SequenceComparison.pptx">DBP_MRI_7T_SequenceComparison.pptx</a></p>
 <h2 id="anatomical-sequences">Anatomical sequences<a class="headerlink" href="#anatomical-sequences" title="Permanent link">&para;</a></h2>
 <h3 id="3t-sequences_1">3T sequences<a class="headerlink" href="#3t-sequences_1" title="Permanent link">&para;</a></h3>
 <h3 id="7t-sequences_1">7T sequences<a class="headerlink" href="#7t-sequences_1" title="Permanent link">&para;</a></h3>
