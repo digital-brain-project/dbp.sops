@@ -56,6 +56,35 @@ contract.
     stable **integer**. A missing value in any column is the literal **`n/a`**
     (BIDS), never an empty cell.
 
+## Response devices and buttons
+
+The [cognitive tasks](#common-cognitive-tasks-arc-wcst-vcst-syllogism) already
+solve button capture cleanly, and the **games and other tasks should follow the
+same convention.** Whatever the physical device (keyboard, gamepad, button
+box), a press is recorded as one of four device-agnostic **slots** (`1`–`4`),
+and a small **controls file** (JSON) shipped with the task maps each physical
+button to a slot and a human-readable label — e.g.
+`{"controls": {"A": 1, "B": 2, "Y": 3, "X": 4}, "labels": {"A": "…", …}}`
+(from `DBP_CogTasks_fMRI/controls/`).
+
+**Recommendation:** every task family ships this same mapping alongside the data
+and carries it into the events, so each button press resolves to a documented
+legend — ideally extended with the hand/finger — rather than a raw index. One
+shared legend per rig/task:
+
+| Field | Type | Meaning | Example |
+|---|---|---|---|
+| raw index / code | `int` | device button number as logged (or multi-hot position) | `0`, `1`, … |
+| `button` | `str` | device button name | `A`, `B`, `X`, `Y` |
+| slot | `int` | device-agnostic response slot | `1`–`4` |
+| `hand` | `str` | which hand it maps to | `left` / `right` |
+| `finger` | `str` | which finger it maps to | `index`, `middle`, … |
+
+This closes the games' current gap — multi-hot action vectors and
+single-integer actions have no legend today — and keeps the
+`code` / `hand` / `finger` columns consistent across the battery, cognitive
+tasks and games.
+
 ## Multi-task battery (localizers)
 
 **Current.** Already a BIDS `_events.tsv`, but with a compound
@@ -182,7 +211,9 @@ Hour carries `car` (`str`) / `dir` (`str`).
       events to be reconstructed from per-frame `state` deltas.
     - **Action-vector / button legend** — a documented index → button →
       finger / hand map (the multi-hot action vectors and single-integer actions
-      have no legend today).
+      have no legend today), following the
+      [response-device convention](#response-devices-and-buttons) used by the
+      cognitive tasks.
     - **Baba board legend** — document the board **channel legend** and
       `play_state` so the state can be interpreted.
 
