@@ -24,10 +24,11 @@ assessing that collected data meets quality standards.
 
 !!! note "Neuralreport documentation"
 
-    The authoritative, technical documentation lives in the
-    [neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
-    (its `README.md` and the `neuralreport --help` output). This page points to
-    the relevant sections rather than repeating them.
+    The authoritative, technical documentation is the
+    [neuralreport documentation site](https://facebookresearch.github.io/neuroai/dev/neuralreport/)
+    (and the [source repository](https://github.com/facebookresearch/neuroai/tree/main/neuralreport-repo)
+    plus `neuralreport --help`). This page points to the relevant sections
+    rather than repeating them.
 
 ## Why run neuralreport
 
@@ -87,7 +88,7 @@ as neuralreport develops.
     You do not need to configure the analysis per task. neuralreport inspects
     the events and routes each to the analysis above (this is *auto-routing*;
     see the
-    [neuralreport README › Auto-routing](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#auto-routing-a-config)).
+    [usage guide › Auto-routing](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html#auto-routing-a-config)).
     The report always prints the exact analysis it ran.
 
 ## Expected analyses and results for DBP tasks
@@ -142,19 +143,21 @@ logged. Interpretation is coarser than for the localizers (see the note below).
 
 The steps below produce and view a report. Anything beyond them (cluster
 placement, caching, sharing a report directory) is covered in the
-[neuralreport README › Setup](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#setup-environment-variables).
+[neuralreport usage guide](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html).
 
 **1. Set up the environment (first time only).** Create an environment and
 install neuralreport — Python ≥ 3.12, which also pulls in neuralset and
 neuralfetch. Resolving the DBP studies additionally needs the DBP study package
 installed; see the
-[neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
+[install guide](https://facebookresearch.github.io/neuroai/dev/neuralreport/install.html#source-preview)
 for the authoritative, complete install.
 
 ```bash
 conda create -n neuralset python=3.12
 conda activate neuralset
-pip install neuralreport
+git clone https://github.com/facebookresearch/neuroai.git
+cd neuroai/neuralreport-repo
+python -m pip install -r requirements-source.txt .
 ```
 
 **2. Activate the environment** (each new shell session).
@@ -164,8 +167,8 @@ conda activate neuralset
 ```
 
 **3. Point it at the data and at an output folder** (once per machine; add to
-your shell profile). See the README's
-[environment-variables table](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#setup-environment-variables)
+your shell profile). See the
+[environment-variables reference](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html#setup-environment-variables)
 for the full list.
 
 ```bash
@@ -178,11 +181,11 @@ an alias); names are matched case-insensitively.
 
 ```bash
 # fMRI, a quick check on a few subjects, one report per task:
-neuralreport DBP-fMRI --all-event-types --tier light
+neuralreport DBP-fMRI --all-event-types --tier light --cluster local
 
 # the MEG / iEEG halves:
-neuralreport DBP-MEG  --all-event-types --tier light
-neuralreport DBP-iEEG --all-event-types --tier light
+neuralreport DBP-MEG  --all-event-types --tier light --cluster local
+neuralreport DBP-iEEG --all-event-types --tier light --cluster local
 ```
 
 | Study | Study Name                | Aliases                    |
@@ -194,8 +197,10 @@ neuralreport DBP-iEEG --all-event-types --tier light
 - `--all-event-types` gives **one report per task/event type** (DBP is a
 multi-task study). Omit it for a single representative analysis.
 - `--tier light` runs on a few subjects for a fast turnaround; `--tier full`
-runs all subjects. On a cluster, SLURM placement is read from the environment —
-see the README.
+runs all subjects.
+- `--cluster local` runs on the current machine (no SLURM needed); use
+`--cluster slurm` to submit to a cluster (see `neuralreport --help` for the
+partition/account flags).
 
 !!! tip "Check it resolves before a full run"
 
@@ -217,7 +222,7 @@ neuralreport serve
 
 For every option, run `neuralreport --help` (and `neuralreport validate --help`)
 or see the
-[neuralreport README › How to run a validation](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#how-to-run-a-validation).
+[usage guide › How to run a validation](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html#how-to-run-a-validation).
 
 ## Reading a report
 
@@ -225,12 +230,14 @@ A report has an **Overview**, an interactive **Events** browser, the
 **Decoding** (fast devices) and/or **Encoding** (fMRI, including brain-surface maps
 and a network breakdown) result, per-channel/subject **QC**, **Connectivity**,
 and the exact configuration used. The full section list is in the
-[README › What's in a report](https://github.com/facebookexternal/brainai/blob/main/neuralreport-repo/README.md#whats-in-a-report).
+[usage guide › What's in a report](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html#what-s-in-a-report).
 
 Each analysis also gets a one-word **verdict** you can scan without reading the
 plots. The last column lists the **current decision rule** (neuralreport's
 defaults, curtailed to the DBP modalities); these are configurable and
-provisional (see the note below).
+provisional (see the note below, and the
+[verdict reference](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html#machine-readable-verdict-and-the-neural-report-api)
+for the full definitions).
 
 | Verdict | Plain meaning | Current rule (defaults) |
 |---|---|---|
@@ -265,7 +272,7 @@ work is the usual first sign of an events/trigger problem worth chasing.
 ## Learn more
 
 For the tool itself (options, errors, cluster setup), see the
-[neuralreport repository](https://github.com/facebookexternal/brainai/tree/main/neuralreport-repo)
-and its `README.md`. For how a DBP task maps onto events (and which game events
-are available), see the [multi-task battery](mtb-instructions.md) and
-[games](games.md) pages.
+[neuralreport documentation](https://facebookresearch.github.io/neuroai/dev/neuralreport/)
+and [source repository](https://github.com/facebookresearch/neuroai/tree/main/neuralreport-repo).
+For how a DBP task maps onto events (and which game events are available), see
+the [multi-task battery](mtb-instructions.md) and [games](games.md) pages.
