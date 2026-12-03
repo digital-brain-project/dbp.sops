@@ -35,22 +35,26 @@ contract.
 
 ## The target: one events contract (all tasks)
 
-| Column | Required | Meaning |
-|---|---|---|
-| `onset` | ✅ | seconds, relative to the first volume/sample (acquisition trigger = t0) |
-| `duration` | ✅ | seconds (`0` for instantaneous events) |
-| `task` | ✅ | task / game label (categorical) |
-| `condition` | where applicable | sub-condition, as its **own column** (not concatenated into `task`) |
-| `event_role` | ✅ | `stimulus` \| `action` \| `instruction` \| `baseline` \| `block` |
-| `stimulus_modality` | where applicable | `visual` \| `audio` \| … |
-| `code` | optional | stable integer; omit if `events.json` `Levels` are provided |
-| event-specific extras | as needed | BIDS allows extra columns (e.g. `hand`, `finger`, `car`, `dir`, `game`, `episode_id`) |
+| Column | Type | Required | Meaning |
+|---|---|---|---|
+| `onset` | `float` | ✅ | seconds, relative to the first volume/sample (acquisition trigger = t0) |
+| `duration` | `float` | ✅ | seconds (`0` for instantaneous events) |
+| `task` | `str` (categorical) | ✅ | task / game label |
+| `condition` | `str` (categorical) | where applicable | sub-condition, as its **own column** (not concatenated into `task`) |
+| `event_role` | `str` (categorical) | ✅ | `stimulus` \| `action` \| `instruction` \| `baseline` \| `block` |
+| `stimulus_modality` | `str` (categorical) | where applicable | `visual` \| `audio` \| … |
+| `code` | `int` | optional | stable integer; omit if `events.json` `Levels` are provided |
+| event-specific extras | varies | as needed | extra columns, e.g. `hand` / `finger` (`int`), `car` / `dir` (`str`), `game` (`str`), `episode_id` (`int`), `correct` (`int`/`bool`), `RT` (`float`) |
 
-!!! tip "Timing"
+!!! tip "Types and missing values"
 
     Onsets must be on the **neural-recording clock**: the task waits for the
-    acquisition sync trigger, and that trigger is t0. The sync trigger itself
-    is not an event row.
+    acquisition sync trigger, and that trigger is t0 — the sync trigger itself
+    is not an event row. Follow BIDS column types: `onset` / `duration` and any
+    reaction times are **numeric** (`float`), categorical labels are **strings**
+    with their allowed values declared in `events.json` `Levels`, and `code` is a
+    stable **integer**. A missing value in any column is the literal **`n/a`**
+    (BIDS), never an empty cell.
 
 ## Multi-task battery (localizers)
 
@@ -143,10 +147,11 @@ with the video left in `frames.h5`. At a high level, the engine should emit the
 run's salient moments as rows following the contract above; the per-game target
 vocabulary is below. (We are not prescribing the conversion mechanism.)
 
-Common game columns follow the contract, with `task` = game id,
-`event_role` ∈ {`stimulus`, `action`, `instruction`, `block`}, and extras such
-as `game`, `backend`, `episode_id` / `block`; actions additionally carry
-`code` / `hand` / `finger`, and Rush Hour carries `car` / `dir`.
+Common game columns follow the contract, with `task` = game id (`str`),
+`event_role` ∈ {`stimulus`, `action`, `instruction`, `block`} (`str`), and
+extras such as `game` (`str`), `backend` (`str`), `episode_id` / `block`
+(`int`); actions additionally carry `code` / `hand` / `finger` (`int`), and Rush
+Hour carries `car` (`str`) / `dir` (`str`).
 
 | Game | Stimulus event labels (target `Levels`) | Extra columns | Additional events to consider capturing |
 |---|---|---|---|
