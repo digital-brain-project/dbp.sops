@@ -25,7 +25,7 @@ participants <- read_csv(input_file, show_col_types = FALSE) |>
   mutate(email = str_to_lower(str_trim(email))) |>
   distinct(email)
 
-# Re-use tokens already issued, so a participant always keeps the same token
+# Reuse tokens already issued, so a participant always keeps the same token
 # when new people are added to emails.csv (order of rows doesn't matter).
 if (file.exists(output_file)) {
   existing <- read_csv(output_file, show_col_types = FALSE)
