@@ -148,7 +148,7 @@ The solver can also take JSON files, specifying what you already ran.
 You can specify your session lengths, as well as additional rules, and (most importantly), the tasks already ran so far by your acquisitions like so:
 ```json
 {
-    "modality": "MEG"
+    "modality": "MEG",
     "planned_sessions": 6,
     "remaining_sessions": 3,
     "session_max_duration_min": 105,
@@ -160,7 +160,7 @@ You can specify your session lengths, as well as additional rules, and (most imp
         "AI GameStore -game1": 1,
         "AI GameStore -game4": 1,
         "AI GameStore -game7": 1,
-        "AI GameStore -game8": 1,
+        "AI GameStore -game8": 1
     },
     "task_progress": {
         "Rush Hour -all": {"target_total_runs": 12, "slot_duration_in_minutes": 10, "runs_done": 5},
