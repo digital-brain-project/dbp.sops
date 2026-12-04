@@ -77,7 +77,7 @@ Ask: *"Have you ever played this game (or similar games) before? If yes, how man
 - Estimated total hours using a **virtual controller on a smartphone** over the participant's lifetime
 
 ### Online screening questionnaire (Qualtrics)
-Video game familiarity assesment is available as a ready-to-use Qualtrics survey.
+Video game familiarity assessment is available as a ready-to-use Qualtrics survey.
 
 - **Preview the questionnaire (PDF)**: [dbp-screening-survey.pdf](assets/pdfs/dbp-screening-survey.pdf)
 - **Live survey (reference version)**: https://fpse.qualtrics.com/jfe/form/SV_b8aPATNcVDmwQgS
