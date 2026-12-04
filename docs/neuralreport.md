@@ -200,8 +200,9 @@ install neuralreport — Python ≥ 3.12, which also pulls in
 [neuralset](https://github.com/facebookresearch/neuroai/tree/main/neuralset-repo)
 (the neuroimaging data-pipeline and feature-extraction toolkit) and
 [neuralfetch](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo)
-(BIDS loading/export and dataset download, built on neuralset). Resolving the
-DBP studies additionally needs the DBP study package installed; see the
+(BIDS loading/export and dataset download, built on neuralset). neuralreport
+reads the DBP data directly as BIDS through neuralfetch's BIDS study bases, so a
+well-formed BIDS dataset needs no study-specific code; see the
 [install guide](https://facebookresearch.github.io/neuroai/dev/neuralreport/install.html#source-preview)
 for the authoritative, complete install.
 
@@ -212,6 +213,19 @@ git clone https://github.com/facebookresearch/neuroai.git
 cd neuroai/neuralreport-repo
 python -m pip install -r requirements-source.txt .
 ```
+
+!!! note "Studies are read as BIDS first; add one only if that fails"
+
+    neuralreport assumes a study can be read **automatically** through
+    neuralfetch's BIDS study bases (mixins): point it at a valid BIDS dataset
+    under `NEURALSET_STUDY_FOLDER` and the base discovers the recordings and
+    parses the events with no study-specific code. If automatic reading fails —
+    a non-standard layout, study-specific events, or a custom label/code
+    vocabulary — a named study must be **added** by subclassing a BIDS base
+    (`BidsFmri` / `BidsMeg` / `BidsIeeg` / `BidsEeg`) and overriding only what is
+    needed. See
+    [neuralfetch › BIDS study bases](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo#bids-study-bases)
+    for how to add a study.
 
 **2. Activate the environment** (each new shell session).
 
@@ -253,10 +267,10 @@ neuralreport DBP-iEEG --all-event-types --tier light --cluster local
 
 !!! tip "Check it resolves before a full run"
 
-    Study resolution depends on the DBP study package being installed and the
-    data sitting under `NEURALSET_STUDY_FOLDER`. To confirm neuralreport finds
-    the study and to preview the routed plan *without* computing anything, add
-    `--dry-run` first:
+    Study resolution depends on the data being valid BIDS under
+    `NEURALSET_STUDY_FOLDER` (and, only if automatic reading fails, on a named
+    study having been added). To confirm neuralreport finds the study and to
+    preview the routed plan *without* computing anything, add `--dry-run` first:
 
     ```bash
     neuralreport DBP-fMRI --all-event-types --dry-run
