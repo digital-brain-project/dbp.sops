@@ -76,6 +76,32 @@ Ask: *"Have you ever played this game (or similar games) before? If yes, how man
 - Estimated total hours using a **physical game controller / gamepad** over the participant's lifetime
 - Estimated total hours using a **virtual controller on a smartphone** over the participant's lifetime
 
+### Online screening questionnaire (Qualtrics)
+Video game familiarity assesment is available as a ready-to-use Qualtrics survey.
+
+- **Preview the questionnaire (PDF)**: [dbp-screening-survey.pdf](assets/pdfs/dbp-screening-survey.pdf)
+- **Live survey (reference version)**: https://fpse.qualtrics.com/jfe/form/SV_b8aPATNcVDmwQgS
+- **Copy for your own Qualtrics account**: [dbp-screening-survey.qsf](assets/qualtrics/dbp-screening-survey.qsf)
+  
+      In Qualtrics, choose Create project → Survey → From a file and upload the .qsf.
+      Responses are then stored in your own institution's account.
+    
+#### Identifying participants with tokens
+To avoid asking for names or emails inside the survey, each participant receives a personalised link containing a pseudonymous token. <br>Tokens have the form SITE-XXXXXXXX (e.g.: https://<your-survey-link>?token=GVA-7KQ2M9TX). <br>The site prefix guarantees that two sites can never generate the same token, even when they run the script independently.
+
+    1. Set up the survey (once). In Qualtrics, open Survey flow, add an Embedded data element at the very top, 
+    and create a field named token (exactly that, lowercase). Qualtrics will then record the token from the link with every response.
+    
+    2. List your participants. Create a file emails.csv with one column named email.
+    
+    3. Generate the links. Download make_survey_links.R, set site_code and base_url at the top of the script, 
+    and run it from the folder containing emails.csv. It writes id_table.csv (email, token, link). 
+    
+    4. Send each participant their own link.
+    
+    5. Adding participants later: add them to emails.csv and run the script again. 
+    Existing participants keep their token; only new people get a new one.
+
 ## Modality-specific screening
 
 ### MRI check
