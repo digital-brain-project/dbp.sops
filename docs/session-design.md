@@ -117,6 +117,7 @@ As you can see, a generic run call is really comprised of two parts, separated b
 Writing sessions can be tedious, and for the first piloting phase we have designed sessions to be used. You can find them in the [DBP_sessionTemplate repository](https://github.com/digital-brain-project/DBP_sessionTemplate/tree/main), sorted in MEG and MRI. Before running them, we advise you to open them up in our session scheduler, so that you may specify your subject name, session number, rig to save your actual runnable session (as well as double check any parameter which may be off somewhere!).
 
 For each modality, there are six sessions available, number 01 to 06. You may notice three files each time:
+
 ![Session fileypes: a given session has three files, with extensions .pdf, .json and .sh](assets/images/session_filetypes.png)
 
 The .json is merely a convenience function for the session_scheduler. The .pdf allows you to visualize the session planned in a visual format that is more legible to humans.
