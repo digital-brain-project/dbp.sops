@@ -14,7 +14,6 @@ nav:
     - Measurement and setup: 
       - MRI sequence: acquisition-mri.md # [JOERN]
       - MEG acquisition: acquisition-meg.md # [CHRISTOPH]
-      - MEG tasks: meg-tasks.md
       - iEEG acquisition: acquisition-ieeg.md # [?]
       - Eye tracking:  acquisition-eye.md # [?]
       - Screens, response devices, etc: acquisition-other.md
@@ -23,6 +22,7 @@ nav:
       - Common cognitive tasks: cognitive-tasks.md # Anya 
       - Common video games: games.md
       - Retinotopic localizer: retinotopy.md
+      - MEG tasks: meg-tasks.md
     - Session design: session-design.md  
     - Data management: # BASILE  
       - Naming conventions: naming.md  # BASILE - URGENT subj-W01    
