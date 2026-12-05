@@ -22,6 +22,7 @@ nav:
       - Common cognitive tasks: cognitive-tasks.md # Anya 
       - Common video games: games.md
       - Retinotopic localizer: retinotopy.md
+      - MEG tasks: meg-tasks.md
     - Session design: session-design.md  
     - Data management: # BASILE  
       - Naming conventions: naming.md  # BASILE - URGENT subj-W01    
