@@ -27,6 +27,7 @@ nav:
       - Naming conventions: naming.md  # BASILE - URGENT subj-W01    
       - Quality Assessment and Control: qa-qc.md
       - Preprocessing: preprocessing.md
+      - Validation reports (neuralreport): neuralreport.md
 theme:
   name: material
   features:
