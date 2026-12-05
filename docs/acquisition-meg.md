@@ -11,4 +11,4 @@
 
 ## Software
 
-In addition to the games provided by fmri-gym, several cognitive tasks and localizers have been programmed; see [meg-task](meg-tasks.md)
+In addition to the games provided by fmri-gym, several cognitive tasks and localizers have been programmed; see [MEG tasks](meg-tasks.md).

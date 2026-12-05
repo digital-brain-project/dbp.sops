@@ -14,6 +14,7 @@ nav:
     - Measurement and setup: 
       - MRI sequence: acquisition-mri.md # [JOERN]
       - MEG acquisition: acquisition-meg.md # [CHRISTOPH]
+      - MEG tasks: meg-tasks.md
       - iEEG acquisition: acquisition-ieeg.md # [?]
       - Eye tracking:  acquisition-eye.md # [?]
       - Screens, response devices, etc: acquisition-other.md

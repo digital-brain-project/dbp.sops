@@ -24,7 +24,7 @@ As of the 2026-12-01, the following programs are available:
 | MEG-eye-movements          | 2.5 min                    | 2.5 min       |
 | MEG-Reading-Sentences      | 8.4 min per run            | 8.7 min       |
 
-The code and the documentation are at http://github.com/digital-brain-project/MEG_MTB
+The code and the documentation are at https://github.com/digital-brain-project/DBP_MEG
 
 This is private github repository; to clone it, you need to be a member of the digital-brain-project organization.
 
@@ -36,7 +36,7 @@ To install the programs:
 
 2. Install the [Go software development kit](https://go.dev/dl). 
 
-   In case you install Go manually, say, in `/home/xyz/go-sdk/go` make sure that `/home/xyz.go/go-sdk/go/bin` is added to your PATH environment variable so that when you type `go version` on a command line, it is recognized as a command and prints a version number. 
+   In case you install Go manually, say, in `/home/xyz/go-sdk/go` make sure that `/home/xyz/go-sdk/go/bin` is added to your PATH environment variable so that when you type `go version` on a command line, it is recognized as a command and prints a version number. 
 
 3. Clone the repository, build the executables and download extra stimuli.
 
@@ -70,11 +70,11 @@ More detailed installation instructions are provided in the `QUICKSTART.md` and 
 
 After the build step, the programs are all in `DBP_MEG/bin`. You can launch any of them by just clicking on their icons from the File Explorer (the Finder under MacOS). This will first open a dialog box that lets you enter a subject identifier. You can just skip it and press the `Return` key to start.
 
-This is only for testing purposes, as for real acquisitions, the programs will need to read parameters from the command line, for example to indicate with controller to use, which the trigger device and its configuration (e.g. parallel port).
+This is only for testing purposes, as for real acquisitions, the programs will need to read parameters from the command line, for example to indicate which controller to use, which trigger device and its configuration (e.g. parallel port).
 
-All programs, when executed from the command-line with a `-h` flag, provide a long list of parameters (try, e.g., `bin/MEG-left-right`). Most options will be set once for all in a `site.toml` file at the root of the project (see the #configuration section below).
+All programs, when executed from the command-line with a `-h` flag, provide a long list of parameters (try, e.g., `bin/MEG-left-right -h`). Most options will be set once for all in a `site.toml` file at the root of the project (see the [Configuration](#configuration) section below).
 
-To execute actual acquisition sessions, it is highly recommended to use the `bin/session-menu` program: it will read sessions scripts (created manually or with the Schdeuler) that describes the sequences of tasks and let you   launch them with some flexibility.
+To execute actual acquisition sessions, it is highly recommended to use the `bin/session-menu` program: it will read sessions scripts (created manually or with the Scheduler) that describes the sequences of tasks and let you   launch them with some flexibility.
 
 ## Configuration
 
@@ -82,9 +82,9 @@ The descriptions of the PC, the controller(s) and the mappings from keys to acti
 
 If you have already created a rig file with the rig setup of fmri-gym, you can use the `rig2toml` command to convert it to `site.toml`. The programs also accept a `-rig FILE` option that directly reads the json file created by rig setup. 
 
-The configuration processes is detailed in `DBP_MEG/README.md` in the. Unfortunately, the configuration system has become quite complicated because it is the results of merging 3 different configuration systems (fmri-gym `configs/*.json` files, `MEG_DBP/site.toml` file, and the Scheduler `controls/*.json`).
+The configuration processes is detailed in `DBP_MEG/README.md`. Unfortunately, the configuration system has become quite complicated because it is the results of merging 3 different configuration systems (fmri-gym `configs/*.json` files, `DBP_MEG/site.toml` file, and the Scheduler `controls/*.json`).
 
-A file `site.f310.toml` provides an example of a configuration for a xbox-like gamepad. Plus your xbox gamepad and try:
+A file `site.f310.toml` provides an example of a configuration for a xbox-like gamepad. Plug in your xbox gamepad and try:
 
 
 ```
