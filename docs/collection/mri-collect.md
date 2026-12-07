@@ -100,10 +100,49 @@ ReproIn rule for cancelled runs:
 The task software must also restart the **same run** (same run number, same stimulus
 list) so that the behavioral log files match the kept BIDS run.
 
+## Scans and breaks at Boston College { #bc-scans-and-breaks }
+
+!!! info "Source and status"
+    This section is the Boston College team's own checklist for the scanning part of a
+    session. The other sites have not reviewed it yet.
+
+**Order of the scans**
+
+1. Head scout.
+2. Anatomical scan (about 5 minutes).
+3. The functional runs. Before each one, talk to the participant, remind them of the task
+   or the game, and confirm that the task is armed and waiting for the trigger.
+
+During the runs, monitor the participant's comfort and motion, and check in with them
+between runs. Keep the scan log as you go: run numbers, repeats, tasks and games, breaks,
+and anything unusual ([Session log](session-log.md)).
+
+**When the participant comes out for a break**
+
+When they return:
+
+- [ ] Repeat the metal checks: ferromagnetic detection outside the control room, then the
+      metal detector wand in the control room. Check yourself for loose metal before you
+      go back into the scan room.
+- [ ] Position the participant again, as in [setup, step 4](mri-setup.md#participant-in-scanner):
+      earphones or earplugs, foam pads, tape on the forehead, head coil, controller taped
+      to the table, squeeze ball, elbow pads, laser alignment, mirror, isocenter.
+- [ ] Check the camera image on the eye tracker's computer. Adjust the focus and the image
+      quality if needed.
+- [ ] Intercom check from the control room.
+- [ ] Before any task or game: run the head scout again, then the TopUp scans.
+- [ ] Start the task or the game.
+- [ ] Write the break in the scan log.
+
 ## To be defined
 
+- [ ] Boston College: the names and the order of the TopUp scans run after a break, and
+      whether they are also run at the start of the session.
+- [ ] Boston College: when the eye-tracker calibration is done, relative to the head scout
+      and the anatomical scan.
 - [ ] Maximum number of restarts of a run per session at each site.
 - [ ] Whether a task can resume mid-run or must always restart from the beginning
       (see each task in [Common cognitive tasks](../cognitive-tasks.md)).
 - [ ] Naming of the behavioral log files for restarted runs (keep all attempts).
-- [ ] Session log template (paper or electronic) and where it is stored.
+- [ ] Where each site stores its [session log](session-log.md), and how a stopped or
+      repeated run is entered in it.
