@@ -24,6 +24,7 @@ nav:
       - Retinotopic localizer: retinotopy.md
     - Session design: session-design.md
     - Data collection :
+      - Practice session: collection/practice.md
       - MRI:
           - setup: collection/mri-setup.md
           - running tasks with MRI: collection/mri-collect.md # flowchart
@@ -32,6 +33,8 @@ nav:
           - setup: collection/meg-setup.md
           - running tasks with MRI: collection/meg-collect.md # flowchart
           - teardown: collection/meg-teardown.md
+      - Session log: collection/session-log.md
+      - After the session: collection/post-session.md
     - Data management: # BASILE
       - Naming conventions: naming.md  # BASILE - URGENT subj-W01
       - Quality Assessment and Control: qa-qc.md
