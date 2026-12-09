@@ -217,7 +217,7 @@ uv run run.py ARC --run 00 --subject sub-GT01 --session 01 \
 
 #### Practice { #syllogism-practice }
 
-**Instruction:** You will see arguments: two premises above the line, and one conclusion below it. Your job is to decide whether the conclusion follows from the premises. You have 20 seconds to read sentences. Press button ‘X’ if you are ready to answer. Press ‘L’ if the logic is valid, ‘R’ if logic is not valid. The validity judgment is based on the validity of the logic, not the soundness of the sentences you read. Some arguments use nonwords, which have no meaning. There is a 2 seconds minimum duration, so if you accidentally pressed the button before minimum duration, press again.
+**Instruction:** You will see multiple phrases: two premises above a dashed line, and one conclusion below it. Your job is to decide whether the conclusion logically follows from the premises. Judge the logical validity of the argument, not whether the statements themselves are true or meaningful. Some arguments use nonwords, which have no meaning. Furthermore, an argument is valid only if the conclusion must necessarily be true given the premises. You have 20 seconds to read sentences. Press ‘L’ if the logic is valid, ‘R’ if logic is not valid.
 
 **Logic Introduction:** Before beginning the Syllogism practice, introduce participants to the concept of logical validity.
 
