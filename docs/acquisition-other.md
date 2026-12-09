@@ -5,7 +5,7 @@ page says how to make it and check it, how to calibrate a gamepad, and which but
 task reads on each response device.
 
 The commands below are run from the DBP_Welcome folder, on the stimulus computer. They
-were checked against the toolbox versions that DBP_Welcome pins on 2026-12-07.
+were checked against the toolbox versions that DBP_Welcome pins on 2026-12-08.
 
 ## The rig file { #rig-file }
 

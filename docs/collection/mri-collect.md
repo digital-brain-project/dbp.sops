@@ -113,6 +113,13 @@ list) so that the behavioral log files match the kept BIDS run.
 3. The functional runs. Before each one, talk to the participant, remind them of the task
    or the game, and confirm that the task is armed and waiting for the trigger.
 
+Two task programs wait for the experimenter before they wait for the scanner's trigger
+(multi-task battery 1.4.7 and the cognitive tasks, as pinned by DBP_Welcome on 2026-12-08):
+
+- **Multi-task battery**: press Enter on the stimulus computer, then start the scan.
+- **Cognitive tasks**: press Space. The participant then sees the task's instructions, and
+  the task waits for the trigger after them.
+
 During the runs, monitor the participant's comfort and motion, and check in with them
 between runs. Keep the scan log as you go: run numbers, repeats, tasks and games, breaks,
 and anything unusual ([Session log](session-log.md)).

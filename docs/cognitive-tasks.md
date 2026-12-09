@@ -14,7 +14,7 @@ Please note that the total of 5h is reached counting about 77 minutes of [MTB](m
 !!! warning "Practice before the scan is necessary"
 
     Every participant must do the practice session before their first scan session.
-    It can be done on the day of that scan or a few days before. See [Practice](#practice).
+    It can be done on the day of that scan or a few days before. See [Practice session](collection/practice.md).
 
 ## Tasks for phase 1 at a glance
 
