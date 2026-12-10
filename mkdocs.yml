@@ -32,6 +32,10 @@ nav:
           - setup: collection/meg-setup.md
           - running tasks with MRI: collection/meg-collect.md # flowchart
           - teardown: collection/meg-teardown.md
+      - iEEG:
+          - setup: collection/ieeg-setup.md
+          - running tasks with MRI: collection/ieeg-collect.md # flowchart
+          - teardown: collection/ieeg-teardown.md
     - Data management: # BASILE
       - Naming conventions: naming.md  # BASILE - URGENT subj-W01
       - Quality Assessment and Control: qa-qc.md
