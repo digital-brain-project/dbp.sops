@@ -243,8 +243,12 @@ export NEURALSET_STUDY_FOLDER=/path/to/studies            # where the DBP data l
 export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports are written
 ```
 
-**4. Run the validation** for the modality you want. Use the DBP study name (or
-an alias); names are matched case-insensitively.
+**4. Run the validation** for the modality you want. neuralreport resolves a
+study by its **registered name** and reads that study's data from
+`NEURALSET_STUDY_FOLDER` (set in step 3, or `--study-folder`); names are matched
+case-insensitively. The `DBP-*` entries below are the project's named studies —
+present once a dataset has been added as a named study (a thin BIDS auto-read
+subclass, or one with custom parsing per the note above).
 
 ```bash
 # fMRI, a quick check on a few subjects, one report per task:
