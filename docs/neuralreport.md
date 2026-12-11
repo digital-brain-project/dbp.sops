@@ -88,9 +88,9 @@ depends on both the neural recording and the stimulus modality:
 - **Decoding** reads the stimulus or participant actions *out of* the brain
   signal (e.g. which condition was shown, which button was pressed).
 - **Encoding** predicts the *brain signal* from a model of the stimulus (e.g. an
-  image or word embedding); for fMRI this is what produces the brain-surface
-  maps — which show where the model *predicts* signal, not an activation
-  contrast.
+  image or word embedding); this is what produces the spatial maps of where the
+  model *predicts* signal — brain-surface maps for fMRI, scalp topomaps for MEG,
+  electrode maps for iEEG — not an activation contrast.
 
 Rich, continuous stimuli (images, words, sentences, video, sound) are analyzed
 both with en/de-coding on all three modalities. Simple condition labels (a
