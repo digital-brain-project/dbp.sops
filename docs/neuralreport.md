@@ -96,7 +96,7 @@ Rich, continuous stimuli (images, words, sentences, video, sound) are analyzed
 both with en/de-coding on all three modalities. Simple condition labels (a
 task condition or a button press) are decoded. The analysis time windows are
 adapted to the recording modality — fMRI over a slow ~0–12 s hemodynamic window,
-MEG and iEEG at fast, precise latencies — rather than *which* direction runs.
+MEG and iEEG at fast, precise latencies.
 
 ### By event type
 
