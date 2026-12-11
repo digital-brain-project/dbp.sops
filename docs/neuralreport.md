@@ -113,7 +113,7 @@ what results might look like.
 
 | Event type | What it marks in DBP | Analysis | What a good result might roughly look like |
 |---|---|---|---|
-| **Stimulus** | A task condition or a salient in-game event (e.g. MTB `grid_hard`, `tower_stability`; game `level_complete`, `win`/`lose`) | Classify the condition from the brain signal (decoding; balanced accuracy vs chance = 1/number of conditions) | Above-chance separation of conditions, peaking at a sensible latency; on fMRI the task's expected brain system lights up |
+| **Stimulus** | A task condition or a salient in-game event (e.g. MTB `grid_hard`, `tower_stability`; game `level_complete`, `win`/`lose`) | Classify the condition from the brain signal (decoding; balanced accuracy vs chance = 1/number of conditions) | Above-chance separation of conditions, peaking at a sensible latency; the task's expected brain system lights up |
 | **Action** | A gamepad / button-box press (which button, when) | Classify which button was pressed (decoding) | Clear signal over motor cortex, lateralized left/right |
 | **Text** | Words/sentences in Reading and the Theory-of-Mind stories | Embed each word (language model), then encode and decode it against the brain signal | Signal over the language network; sentences richer than nonwords |
 | **Video** | The Short-movie and Knot (action-observation) clips, and rendered game frames | Embed each frame (image model), then encode and decode it | Strong visual-cortex signal |
