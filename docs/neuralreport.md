@@ -20,11 +20,11 @@ The report answers four practical questions:
 1. Does a complete analysis pipeline run end-to-end on this dataset (raw
    recording → task events → neural signal → features → model → time-resolved
    scores)?
-2. Can a simple model recover the task events from the brain data, at a
+2. Can a simple model **decode** the task events from the brain data, at a
    sensible time course?
-3. Does the encoding reproduce the expected spatial pattern of neural activity
-   — are responses concentrated in the channels or brain regions where they
-   should be?
+3. Does **encoding** reproduce the expected spatial pattern — is the
+   stimulus-driven signal concentrated in the channels or brain regions where
+   it should be?
 4. Do per-subject and per-channel quality indicators look reasonable (bad
    channels, dropped subjects, class balance)?
 
