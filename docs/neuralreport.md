@@ -72,7 +72,7 @@ neuralreport adapts the analysis to each neural recording:
 
 | Neural Recording | How neuralreport analyzes it | Input |
 |---|---|---|
-| **fMRI** | parcel-level encoding (Schaefer-2018, 1000 cortical parcels) over a ~0–12 s window; decoding for some stimulus types | user applies [preprocessing](preprocessing.md) |
+| **fMRI** | parcel-level encoding (Schaefer-2018, 1000 cortical parcels) over a ~0–12 s window; decoding for some stimulus types | data [preprocessed](preprocessing.md) in advance by user |
 | **MEG** | time-resolved decoding at precise latencies; encoding for some stimulus types | BIDS-formatted data (sensor space); neuralreport applies preprocessing* (default band-pass 0.1–40 Hz + 50/60 Hz notch) |
 | **iEEG** | time-resolved decoding at precise latencies; encoding for some stimulus types | BIDS-formatted data; neuralreport applies preprocessing* (default band-pass 0.1–100 Hz + 50/60 Hz notch) |
 
