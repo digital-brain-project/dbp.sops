@@ -13,16 +13,19 @@
 **neuralreport** is the tool we use to *validate* each DBP dataset. For a given
 study and modality it runs an automated, end-to-end check that **meaningful
 brain signal can be read out of each task**, and writes a browsable **HTML
-report** (plus a machine-readable `summary.json` verdict) with the result.
+report** with the result.
 
-The report answers three practical questions:
+The report answers four practical questions:
 
 1. Does a complete analysis pipeline run end-to-end on this dataset (raw
    recording → task events → neural signal → features → model → time-resolved
    scores)?
-2. Can a simple model recover the task's structure from the brain data, at a
+2. Can a simple model recover the task events from the brain data, at a
    sensible time course?
-3. Do per-subject and per-channel quality indicators look reasonable (bad
+3. Does the encoding reproduce the expected spatial pattern of neural activity
+   — are responses concentrated in the channels or brain regions where they
+   should be?
+4. Do per-subject and per-channel quality indicators look reasonable (bad
    channels, dropped subjects, class balance)?
 
 A green report means the data is **analyzable and well-aligned**. Before any
