@@ -24,12 +24,12 @@ nav:
       - Retinotopic localizer: retinotopy.md
     - Session design: session-design.md
     - Data management: # BASILE
-      - Setup: data-management-setup.md
-      - Data indexing: data-indexing.md
-      - Data curation: data-curation.md
-      - Naming conventions: naming.md
-      - Quality Assessment and Control: qa-qc.md
-      - Preprocessing: preprocessing.md
+      - Setup: data-management/data-management-setup.md
+      - Data indexing: data-management/data-indexing.md
+      - Data curation: data-management/data-curation.md
+      - Naming conventions: data-management/naming.md
+      - Quality Assessment and Control: data-management/qa-qc.md
+      - Preprocessing: data-management/preprocessing.md
 theme:
   name: material
   features:
