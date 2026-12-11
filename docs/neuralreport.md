@@ -10,7 +10,7 @@
 
 ## Overview
 
-neuralreport is the tool we use to *validate* each DBP dataset. For a given
+Neuralreport is the tool we use to *validate* each DBP dataset. For a given
 study and modality it runs an automated, end-to-end check that meaningful
 brain signal can be read out of each task, and writes a browsable HTML
 report with the result.
@@ -57,7 +57,7 @@ volumes manageable. It is not a replacement for publication-ready analysis.
 - **Keep the cohort uniform.** Every DBP task × modality gets the *same* check, which allows side-by-side comparisons to detect site- or version-specific differences (e.g. a task that stopped logging a field).
 - **A central hub for validation results.** All reports are collected into a single browsable site, indexed by device × task, so everyone can see at a glance what has been collected and what passes.
 
-!!! note "neuralreport does not replace QC"
+!!! note "Neuralreport does not replace QC"
 
     It complements — and does not replace — lab QC of the data itself, such
     as surfaces, registration, motion, SNR/tSNR, and artifact checks. See
@@ -68,7 +68,7 @@ volumes manageable. It is not a replacement for publication-ready analysis.
 
 ### By recording modality
 
-neuralreport adapts the analysis to each neural recording:
+Neuralreport adapts the analysis to each neural recording:
 
 | Neural Recording | How neuralreport analyzes it | Input |
 |---|---|---|
@@ -82,7 +82,7 @@ preset config,
 
 ### Encoding vs decoding
 
-neuralreport runs two complementary checks, and which one(s) apply to a task
+Neuralreport runs two complementary checks, and which one(s) apply to a task
 depends on both the neural recording and the stimulus modality:
 
 - **Decoding** reads the stimulus or participant actions *out of* the brain
@@ -100,7 +100,7 @@ MEG and iEEG at fast, precise latencies.
 
 ### By event type
 
-DBP recordings carry multiple kinds of events. neuralreport looks at the events and
+DBP recordings carry multiple kinds of events. Neuralreport looks at the events and
 automatically chooses an appropriate analysis for each. The table below is
 the reference for *what analysis each kind of event drives* and *what we expect
 to see*.
@@ -119,9 +119,9 @@ to see*.
 | **Video** | The Short-movie and Knot (action-observation) clips, and rendered game frames | Embed each frame (image model), then encode and decode it | Strong visual-cortex signal |
 | **Audio** | Task/game sound (when captured) | A spectro-temporal (lag-scanning) model of the sound, encoded and decoded against the ongoing signal | Signal over auditory cortex |
 
-!!! note "neuralreport picks the analysis from the events"
+!!! note "Neuralreport picks the analysis from the events"
 
-    You do not need to configure the analysis per task. neuralreport inspects
+    You do not need to configure the analysis per task. Neuralreport inspects
     the events and routes each to the analysis above (this is *auto-routing*;
     see the
     [usage guide › Auto-routing](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html#auto-routing-a-config)).
@@ -154,7 +154,7 @@ sensibly-localized signal.
 | **Syllogisms** | 8 runs × 7 min (56 min) | Language-network signal to the premises/conclusion text |
 
 MTB localizers are analyzed per event (see the per-event breakdown above);
-neuralreport coverage of the other cognitive tasks is still being added.
+Neuralreport coverage of the other cognitive tasks is still being added.
 
 ### Games
 
@@ -198,7 +198,7 @@ install neuralreport — Python ≥ 3.12, which also pulls in
 [neuralset](https://github.com/facebookresearch/neuroai/tree/main/neuralset-repo)
 (the neuroimaging data-pipeline and feature-extraction toolkit) and
 [neuralfetch](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo)
-(BIDS loading/export and dataset download, built on neuralset). neuralreport
+(BIDS loading/export and dataset download, built on neuralset). Neuralreport
 reads the DBP data directly as BIDS through neuralfetch's BIDS study bases, so a
 well-formed BIDS dataset needs no study-specific code; see the
 [install guide](https://facebookresearch.github.io/neuroai/dev/neuralreport/install.html#source-preview)
@@ -241,7 +241,7 @@ export NEURALSET_STUDY_FOLDER=/path/to/studies            # where the DBP data l
 export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports are written
 ```
 
-**4. Run the validation** for the modality you want. neuralreport resolves a
+**4. Run the validation** for the modality you want. Neuralreport resolves a
 study by its registered name and reads that study's data from
 `NEURALSET_STUDY_FOLDER` (set in step 3, or `--study-folder`); names are matched
 case-insensitively. The `DBP-*` entries below are the project's named studies —
