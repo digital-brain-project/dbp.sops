@@ -3,7 +3,7 @@
 Each time a participant steps into the scanner (regardless of modality), we talk of a **session**.
 Across sites, session length is not necessarily harmonized: a session may last one hour, two hours or even longer. Nevertheless, a session is made up of the succession of tasks. Each presentation of a task is called a **run** henceafter.
 
-In this page, you will find informations about:
+In this page, you will find information about:
 
 1. How a session is defined in the Digital Brain Project
 2. Where to find sessions to run your experiment
@@ -14,18 +14,18 @@ In this page, you will find informations about:
 
 ## 1. Session definition in the Digital Brain Project
 
-A session is entirely described through a script. It defines two parts: first, the session-level informations, second, the run-level informations (what you actually want to run!). We describe hereafter the syntax and the code for such a session. Note, however, that we don't advise this code be written by hand, as errors can happen relatively quickly; we advise instead to rely on our session_scheduler for this job (see How to design your own sessions for that).
+A session is entirely described through a script. It defines two parts: first, the session-level information, second, the run-level information (what you actually want to run!). We describe hereafter the syntax and the code for such a session. Note, however, that we don't advise this code be written by hand, as errors can happen relatively quickly; we advise instead to rely on our session_scheduler for this job (see How to design your own sessions for that).
 
 ### Session-level information
 
 The session-level information is all that is shared and required for your session to be properly defined, namely:
 - The paths to your own toolboxes and codebases (where the fmri_gym, dbp_mtb, dbp_meg, eyelink calibrations live): these are the programs that will run over a session
 - The path to your rig file relative to your fmri_gym installation: your rig file specifies fully your experimental setup
-- Where your session output data (behavioural and eyetracker only, not fMRI/MEG!) should be saved
+- Where your session output data (behavioral and eyetracker only, not fMRI/MEG!) should be saved
 - Your subject name
 - Your session number
 
-As such, the header of a session script encompassing these informations looks like:
+As such, the header of a session script encompassing this information looks like:
 ```bash
 #!/bin/sh
 # fmri-gym session: one line per run, in order.
