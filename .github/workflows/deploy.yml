@@ -33,15 +33,17 @@ jobs:
     - name: Clean up master
       run: |
         cd www/
-        git ls-files -z | xargs -0 git rm -f
+        git ls-files -z -- . ':(exclude)pr-preview' | xargs -0 git rm -f
     - name: Build
       run: |
         cd mkdocs/
-        mkdocs build -d ../www/
+        mkdocs build -d ../site/
+        cp -a ../site/. ../www/
         touch ../www/.nojekyll
     - name: Deploy
       run: |
         cd www/
         echo -e "a\n*\nq\n"|git add -i
         git commit -am "auto: deploy new website"
+        git pull --rebase
         git push

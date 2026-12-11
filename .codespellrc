@@ -1,5 +1,6 @@
 [codespell]
-skip = ./site/*,./docs/stylesheets/*,*.qsf
+skip = ./site/*,./docs/stylesheets/*,*.pdf
 builtin = clear,rare,en-GB_to_en-US
 count =
 quiet-level = 3
+ignore-words = .codespellignore
