@@ -10,10 +10,10 @@
 
 ## Overview
 
-**neuralreport** is the tool we use to *validate* each DBP dataset. For a given
-study and modality it runs an automated, end-to-end check that **meaningful
-brain signal can be read out of each task**, and writes a browsable **HTML
-report** with the result.
+neuralreport is the tool we use to *validate* each DBP dataset. For a given
+study and modality it runs an automated, end-to-end check that meaningful
+brain signal can be read out of each task, and writes a browsable HTML
+report with the result.
 
 The report answers four practical questions:
 
@@ -28,14 +28,14 @@ The report answers four practical questions:
 4. Do per-subject and per-channel quality indicators look reasonable (bad
    channels, dropped subjects, class balance)?
 
-A green report means the data is **analyzable and well-aligned**. Before any
+A green report means the data is analyzable and well-aligned. Before any
 complex downstream analysis, this is a gate that all DBP recordings should pass,
 and the executive board uses it as one input when screening collected data for
 quality.
 
-The report is deliberately **light and uniform** — a quick sanity check run the
-*same* way for every recording, which keeps reports **comparable** and data
-volumes manageable. It is **not a replacement for publication-ready analysis**.
+The report is deliberately light and uniform — a quick sanity check run the
+*same* way for every recording, which keeps reports comparable and data
+volumes manageable. It is not a replacement for publication-ready analysis.
 
 !!! info "Choices that keep it fast and light"
 
@@ -59,15 +59,15 @@ volumes manageable. It is **not a replacement for publication-ready analysis**.
 
 !!! note "neuralreport does not replace QC"
 
-    It complements — and does **not** replace — lab QC of the data itself, such
+    It complements — and does not replace — lab QC of the data itself, such
     as surfaces, registration, motion, SNR/tSNR, and artifact checks. See
     [preprocessing](preprocessing.md) and
     [quality assessment and control](qa-qc.md).
 
 ## How neuralreport analyzes data
 
-neuralreport adapts its analysis to the **recording modality** and to the kinds
-of **events** each task logs, and it picks the analysis automatically. This
+neuralreport adapts its analysis to the recording modality and to the kinds
+of events each task logs, and it picks the analysis automatically. This
 section covers those mechanics; the next section lists what they mean for DBP
 specifically.
 
@@ -77,9 +77,9 @@ neuralreport adapts the analysis to each neural recording:
 
 | Neural Recording | How neuralreport analyzes it | Input |
 |---|---|---|
-| **fMRI** | parcel-level **encoding** (Schaefer-2018, 1000 cortical parcels) over a ~0–12 s window; **decoding** for some stimulus types | user applies [preprocessing](preprocessing.md) |
-| **MEG** | time-resolved **decoding** at precise latencies; **encoding** for some stimulus types | BIDS-formatted data (sensor space); neuralreport applies preprocessing* (default band-pass 0.1–40 Hz + 50/60 Hz notch) |
-| **iEEG** | time-resolved **decoding** at precise latencies; **encoding** for some stimulus types | BIDS-formatted data; neuralreport applies preprocessing* (default band-pass 0.1–100 Hz + 50/60 Hz notch) |
+| **fMRI** | parcel-level encoding (Schaefer-2018, 1000 cortical parcels) over a ~0–12 s window; decoding for some stimulus types | user applies [preprocessing](preprocessing.md) |
+| **MEG** | time-resolved decoding at precise latencies; encoding for some stimulus types | BIDS-formatted data (sensor space); neuralreport applies preprocessing* (default band-pass 0.1–40 Hz + 50/60 Hz notch) |
+| **iEEG** | time-resolved decoding at precise latencies; encoding for some stimulus types | BIDS-formatted data; neuralreport applies preprocessing* (default band-pass 0.1–100 Hz + 50/60 Hz notch) |
 
 \*Defaults (filters, notch, resampling, scaling) are set in neuralset's shared
 preset config,
@@ -87,42 +87,42 @@ preset config,
 
 ### Encoding vs decoding
 
-neuralreport runs two complementary checks, and **which one(s) apply to a task
-depends on both the neural recording and the stimulus modality**:
+neuralreport runs two complementary checks, and which one(s) apply to a task
+depends on both the neural recording and the stimulus modality:
 
 - **Decoding** reads the stimulus or participant actions *out of* the brain
   signal (e.g. which condition was shown, which button was pressed).
 - **Encoding** predicts the *brain signal* from a model of the stimulus (e.g. an
   image or word embedding); for fMRI this is what produces the brain-surface
-  maps — which show where the model *predicts* signal, **not an activation
-  contrast**.
+  maps — which show where the model *predicts* signal, not an activation
+  contrast.
 
 Rich, continuous stimuli (images, words, sentences, video, sound) are analyzed
-**both** with en/de-coding on all three modalities. Simple condition labels (a
-task condition or a button press) are **decoded**. The analysis time windows are
+both with en/de-coding on all three modalities. Simple condition labels (a
+task condition or a button press) are decoded. The analysis time windows are
 adapted to the recording modality — fMRI over a slow ~0–12 s hemodynamic window,
 MEG and iEEG at fast, precise latencies — rather than *which* direction runs.
 
 ### By event type
 
 DBP recordings carry multiple kinds of events. neuralreport looks at the events and
-**automatically chooses** an appropriate analysis for each. The table below is
+automatically chooses an appropriate analysis for each. The table below is
 the reference for *what analysis each kind of event drives* and *what we expect
 to see*.
 
 !!! note "An initial setup we expect to refine"
 
-    The analyses and expectations on this page are a **starting point**. We
-    expect to **refine and adapt them once real DBP data arrives** — in
+    The analyses and expectations on this page are a starting point. We
+    expect to refine and adapt them once real DBP data arrives — in
     particular, we anticipate changes to better handle the video-game data.
 
 | Event type | What it marks in DBP | Analysis | What a good result might roughly look like |
 |---|---|---|---|
 | **Stimulus** | A task condition or a salient in-game event (e.g. MTB `grid_hard`, `tower_stability`; game `level_complete`, `win`/`lose`) | Classify the condition from the brain signal (decoding; balanced accuracy vs chance = 1/number of conditions) | Above-chance separation of conditions, peaking at a sensible latency; on fMRI the task's expected brain system lights up |
-| **Action** | A gamepad / button-box press (which button, when) | Classify which button was pressed (decoding) | Clear signal over **motor cortex**, lateralized left/right |
-| **Text** | Words/sentences in Reading and the Theory-of-Mind stories | Embed each word (language model), then **both** encode and decode it against the brain signal | Signal over the **language network**; sentences richer than nonwords |
-| **Video** | The Short-movie and Knot (action-observation) clips, and rendered game frames | Embed each frame (image model), then **both** encode and decode it | Strong **visual-cortex** signal |
-| **Audio** | Task/game sound (when captured) | A spectro-temporal (lag-scanning) model of the sound, **encoded and decoded** against the ongoing signal | Signal over **auditory cortex** |
+| **Action** | A gamepad / button-box press (which button, when) | Classify which button was pressed (decoding) | Clear signal over motor cortex, lateralized left/right |
+| **Text** | Words/sentences in Reading and the Theory-of-Mind stories | Embed each word (language model), then encode and decode it against the brain signal | Signal over the language network; sentences richer than nonwords |
+| **Video** | The Short-movie and Knot (action-observation) clips, and rendered game frames | Embed each frame (image model), then encode and decode it | Strong visual-cortex signal |
+| **Audio** | Task/game sound (when captured) | A spectro-temporal (lag-scanning) model of the sound, encoded and decoded against the ongoing signal | Signal over auditory cortex |
 
 !!! note "neuralreport picks the analysis from the events"
 
@@ -134,16 +134,16 @@ to see*.
 
 ## What we validate in DBP (First Wave)
 
-The **First Wave** of DBP data collection includes a battery of cognitive
-**tasks** (fMRI) and a set of **games**. The tables below list what is collected
+The First Wave of DBP data collection includes a battery of cognitive
+tasks (fMRI) and a set of games. The tables below list what is collected
 in this wave and, roughly, what a healthy report looks like for each; task
 durations are approximate fMRI scan time. The point is a clear, above-chance,
 sensibly-localized signal.
 
 !!! note "These are rough expectations, not pass/fail targets"
 
-    We have **not seen DBP data yet**. What a "good" result looks like will vary
-    by **recording modality, task, and subject** — a degree of individual
+    We have not seen DBP data yet. What a "good" result looks like will vary
+    by recording modality, task, and subject — a degree of individual
     variability is expected and normal. Read the columns below as *rough*
     guidance for interpreting a report, not as thresholds a recording must hit.
 
@@ -163,8 +163,8 @@ neuralreport coverage of the other cognitive tasks is still being added.
 
 ### Games
 
-Every game is checked the same way — button presses (**Action**) and rendered
-frames (**Video**), plus any salient in-game events (**Stimulus**) that are
+Every game is checked the same way — button presses (Action) and rendered
+frames (Video), plus any salient in-game events (Stimulus) that are
 logged.
 
 | Game | Salient events logged (if any) | Roughly what a good result looks like |
@@ -182,14 +182,14 @@ the DBP reader, so they do not appear in reports yet.
 
 ## When and who runs it
 
-Validation is **initially run by a central team**, and will likely shift to the
-**sites** over time. A site can run it as soon as its data is
-**BIDS-formatted** (and preprocessed, for fMRI).
+Validation is initially run by a central team, and will likely shift to the
+sites over time. A site can run it as soon as its data is
+BIDS-formatted (and preprocessed, for fMRI).
 
 - **Run it repeatedly as subjects are added.** Re-runs are cheap — results are cached, so only the newly added data is computed.
 - **Step up to the full tier when preparing a submission.** A one-off `--tier full` run with the flag `--all-event-types` will generate the full report for comprehensive review.
 
-The **executive committee** reviews the report as one input when determining
+The executive committee reviews the report as one input when determining
 whether the data meets quality standards.
 
 ## How to run neuralreport
@@ -219,12 +219,12 @@ python -m pip install -r requirements-source.txt .
 
 !!! note "Studies are read as BIDS first; add one only if that fails"
 
-    neuralreport assumes a study can be read **automatically** through
+    neuralreport assumes a study can be read automatically through
     neuralfetch's BIDS study bases (mixins): point it at a valid BIDS dataset
     under `NEURALSET_STUDY_FOLDER` and the base discovers the recordings and
     parses the events with no study-specific code. If automatic reading fails —
     a non-standard layout, study-specific events, or a custom label/code
-    vocabulary — a named study must be **added** by subclassing a BIDS base
+    vocabulary — a named study must be added by subclassing a BIDS base
     (`BidsFmri` / `BidsMeg` / `BidsIeeg` / `BidsEeg`) and overriding only what is
     needed. See
     [neuralfetch › BIDS study bases](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo#bids-study-bases)
@@ -247,7 +247,7 @@ export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports ar
 ```
 
 **4. Run the validation** for the modality you want. neuralreport resolves a
-study by its **registered name** and reads that study's data from
+study by its registered name and reads that study's data from
 `NEURALSET_STUDY_FOLDER` (set in step 3, or `--study-folder`); names are matched
 case-insensitively. The `DBP-*` entries below are the project's named studies —
 present once a dataset has been added as a named study (a thin BIDS auto-read
@@ -268,7 +268,7 @@ neuralreport DBP-iEEG --all-event-types --tier light --cluster local
 | MEG | `DigitalBrainProjectMeg` | `DBP-MEG` |
 | iEEG | `DigitalBrainProjectIeeg` | `DBP-iEEG` |
 
-- `--all-event-types` gives **one report per task/event type** (DBP is a multi-task study). Omit it to produce a single representative analysis.
+- `--all-event-types` gives one report per task/event type (DBP is a multi-task study). Omit it to produce a single representative analysis.
 - `--tier light` runs on a few subjects for a fast turnaround; `--tier full` runs all subjects.
 - `--cluster local` runs on the current machine (no SLURM needed); use `--cluster slurm` to submit to a cluster (see `neuralreport --help` for the partition/account flags).
 
@@ -296,24 +296,24 @@ or see the
 
 ## Interpreting a report
 
-A report has an **Overview**, an interactive **Events** browser, the
-**Decoding** (fast devices) and/or **Encoding** (fMRI, including brain-surface maps
-and a network breakdown) result, per-channel/subject **QC**, **Connectivity**,
+A report has an Overview, an interactive Events browser, the
+Decoding (fast devices) and/or Encoding (fMRI, including brain-surface maps
+and a network breakdown) result, per-channel/subject QC, Connectivity,
 and the exact configuration used. The full section list is in the
 [usage guide › What's in a report](https://facebookresearch.github.io/neuroai/dev/neuralreport/usage.html#what-s-in-a-report).
 
 **How the scores are computed.** Each analysis fits a regularized linear model
 (ridge regression, or a ridge classifier for categorical labels; the
 regularization strength is tuned by internal cross-validation). Scores come from
-**held-out data** — the cross-validation holds out **whole recordings** (grouped
+held-out data — the cross-validation holds out whole recordings (grouped
 folds), so a model is never tested on a recording it was trained on, which is
 what the `leakage_suspect` check guards against. Significance is assessed
-**across subjects** (a one-sided test), with the group effect read at a
-**leave-one-subject-out** peak so the peak is not cherry-picked from the same
-data. Encoding and feature-decoding are scored by **Pearson correlation**;
-condition/button classification by **balanced accuracy vs chance**.
+across subjects (a one-sided test), with the group effect read at a
+leave-one-subject-out peak so the peak is not cherry-picked from the same
+data. Encoding and feature-decoding are scored by Pearson correlation;
+condition/button classification by balanced accuracy vs chance.
 
-Each analysis also gets a one-word **verdict** for quick review without reading
+Each analysis also gets a one-word verdict for quick review without reading
 the full report. The exact thresholds behind each verdict (magnitude floors,
 significance, latency bands, leakage limits) are neuralreport's configurable
 defaults — see the
@@ -323,7 +323,7 @@ for the current rules.
 | Verdict | What it means |
 |---|---|
 | `ok` | Signal is present at a sensible latency — no flag raised |
-| `fail` | Reliably **below chance** — a sign error (correlation flipped) or a classifier worse than random; usually a concrete problem like swapped labels or mispaired events/runs |
+| `fail` | Reliably below chance — a sign error (correlation flipped) or a classifier worse than random; usually a concrete problem like swapped labels or mispaired events/runs |
 | `alignment_suspect` | No reliable signal, or inconsistent across subjects — often an event-timing/alignment issue |
 | `latency_suspect` | Signal is there, but peaks at the wrong time |
 | `leakage_suspect` | Suspiciously high — check for information leaking between train and test |
@@ -339,20 +339,20 @@ A flag is a prompt to look, not a verdict on the data itself. Some pointers:
 
 - **Look for *systematic* flags.** A verdict raised across a whole subject or a whole task is more informative than an isolated one.
 - `no_signal_check` means the data did not make it through the analysis pipeline — open the run log and check where it broke down.
-- **Other flags** can reflect event **misalignment** (e.g. wrong onset timing or trigger channel), **data-QC** issues, **expected individual variability**, or **consequences of the task design** — weigh them against the report plots and the site's QC rather than acting on the one-word verdict alone.
+- **Other flags** can reflect event misalignment (e.g. wrong onset timing or trigger channel), data-QC issues, expected individual variability, or consequences of the task design — weigh them against the report plots and the site's QC rather than acting on the one-word verdict alone.
 
 !!! warning "Verdicts and expectations are under active development"
 
-    The verdicts and the per-task expectations above are **provisional** — they
-    will be **refined once we have the first batch of real DBP data** and can see
+    The verdicts and the per-task expectations above are provisional — they
+    will be refined once we have the first batch of real DBP data and can see
     what "normal" looks like for each task, modality, and site. Until then, treat
-    a verdict (and the expected-region notes) as **a prompt to look more closely,
-    not an automatic sign that something is wrong**.
+    a verdict (and the expected-region notes) as a prompt to look more closely,
+    not an automatic sign that something is wrong.
 
     How literally to take a result depends on the check: a `fail` or
-    `alignment_suspect` on a **strong positive control** (movie/visual, motor,
+    `alignment_suspect` on a strong positive control (movie/visual, motor,
     reading) is worth taking seriously straight away, whereas a weak or
-    off-latency result on a **subtle contrast or a game** may be noisy and
+    off-latency result on a subtle contrast or a game may be noisy and
     signal where to focus development to tune the checks. When in doubt, open
     the report and look at the plots rather than acting on the one-word verdict
     alone — and flag surprising results so we can calibrate the thresholds.
