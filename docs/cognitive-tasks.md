@@ -277,15 +277,20 @@ uv run run.py syllogism --run 00 --subject sub-GT01 --session 01 \
 
 Before each run starts, following screens will be displayed to remind the task. 
 
-1. Task / Controller screen (5s) <br>
+1.  Start screen <br>
+<img src="assets/cogtask/images/start_screen.png" width="350"> 
+<br>
+Each run will start with "Starting {Task Name}". Press space to start the run.
+
+2. Task / Controller screen (5s) <br>
 <img src="assets/cogtask/images/reminder.png" width="350"> 
 
-2. Task instruction (min 2s) <br>
+3. Task instruction (min 2s) <br>
 <img src="assets/cogtask/images/task-instruction.png" width="350"> 
 <br>
 The task instruction will show up. (can turn off with --no-instructions)
 
-3. Button press practice <br>
+4. Button press practice <br>
 <img src="assets/cogtask/images/buttonpress-practice.png" width="350"> 
 
 After these stages, the screen will move on to "Waiting for Scanner" screen. Once the script receives a trigger signal, cross will be displayed for 10s (initial fixation).
