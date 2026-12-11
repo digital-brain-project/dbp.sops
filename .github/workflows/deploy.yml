@@ -37,7 +37,8 @@ jobs:
     - name: Build
       run: |
         cd mkdocs/
-        mkdocs build -d ../www/
+        mkdocs build -d ../site/
+        cp -a ../site/. ../www/
         touch ../www/.nojekyll
     - name: Deploy
       run: |
