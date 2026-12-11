@@ -1,0 +1,49 @@
+name: PR preview
+
+on:
+  pull_request:
+    branches: [ mkdocs ]
+    types: [opened, reopened, synchronize, closed]
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python 3.14
+      if: github.event.action != 'closed'
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+    - name: Build
+      if: github.event.action != 'closed'
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        mkdocs build -d site
+    # PRs from forks get a read-only token: offer the site as a download instead
+    - name: Upload site (forks)
+      if: >-
+        github.event.action != 'closed' &&
+        github.event.pull_request.head.repo.full_name != github.repository
+      uses: actions/upload-artifact@v7
+      with:
+        name: site-preview
+        path: site
+    # Publishes to gh-pages/pr-preview/pr-<number>/, comments the URL on the PR,
+    # and removes the folder when the PR is closed
+    - name: Deploy or remove preview
+      if: github.event.pull_request.head.repo.full_name == github.repository
+      uses: rossjrw/pr-preview-action@v1
+      with:
+        source-dir: site
