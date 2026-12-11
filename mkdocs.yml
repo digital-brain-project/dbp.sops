@@ -11,20 +11,33 @@ nav:
     - Home: index.md
     - Change History: changes.md     # [BASILE]
     - Recruitment and Screening: recruitment.md # [JULIE]
-    - Measurement and setup: 
+    - Measurement and setup:
       - MRI sequence: acquisition-mri.md # [JOERN]
       - MEG acquisition: acquisition-meg.md # [CHRISTOPH]
       - iEEG acquisition: acquisition-ieeg.md # [?]
       - Eye tracking:  acquisition-eye.md # [?]
       - Screens, response devices, etc: acquisition-other.md
-    - Paradigms: 
-      - Multi-task battery: mtb-instructions.md  # Joern and Bassel 
-      - Common cognitive tasks: cognitive-tasks.md # Anya 
+    - Paradigms:
+      - Multi-task battery: mtb-instructions.md  # Joern and Bassel
+      - Common cognitive tasks: cognitive-tasks.md # Anya
       - Common video games: games.md
       - Retinotopic localizer: retinotopy.md
-    - Session design: session-design.md  
-    - Data management: # BASILE  
-      - Naming conventions: naming.md  # BASILE - URGENT subj-W01    
+    - Session design: session-design.md
+    - Data collection :
+      - MRI:
+          - setup: collection/mri-setup.md
+          - running tasks with MRI: collection/mri-collect.md # flowchart
+          - teardown: collection/mri-teardown.md
+      - MEG:
+          - setup: collection/meg-setup.md
+          - running tasks with MRI: collection/meg-collect.md # flowchart
+          - teardown: collection/meg-teardown.md
+      - iEEG:
+          - setup: collection/ieeg-setup.md
+          - running tasks with MRI: collection/ieeg-collect.md # flowchart
+          - teardown: collection/ieeg-teardown.md
+    - Data management: # BASILE
+      - Naming conventions: naming.md  # BASILE - URGENT subj-W01
       - Quality Assessment and Control: qa-qc.md
       - Preprocessing: preprocessing.md
 theme:
