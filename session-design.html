@@ -1167,7 +1167,7 @@
 <h1 id="session-design">Session design<a class="headerlink" href="#session-design" title="Permanent link">&para;</a></h1>
 <p>Each time a participant steps into the scanner (regardless of modality), we talk of a <strong>session</strong>.
 Across sites, session length is not necessarily harmonized: a session may last one hour, two hours or even longer. Nevertheless, a session is made up of the succession of tasks. Each presentation of a task is called a <strong>run</strong> henceafter.</p>
-<p>In this page, you will find informations about:</p>
+<p>In this page, you will find information about:</p>
 <ol>
 <li>How a session is defined in the Digital Brain Project</li>
 <li>Where to find sessions to run your experiment</li>
@@ -1176,15 +1176,15 @@ Across sites, session length is not necessarily harmonized: a session may last o
 <li>The rules behind the session designs</li>
 </ol>
 <h2 id="1-session-definition-in-the-digital-brain-project">1. Session definition in the Digital Brain Project<a class="headerlink" href="#1-session-definition-in-the-digital-brain-project" title="Permanent link">&para;</a></h2>
-<p>A session is entirely described through a script. It defines two parts: first, the session-level informations, second, the run-level informations (what you actually want to run!). We describe hereafter the syntax and the code for such a session. Note, however, that we don't advise this code be written by hand, as errors can happen relatively quickly; we advise instead to rely on our session_scheduler for this job (see How to design your own sessions for that).</p>
+<p>A session is entirely described through a script. It defines two parts: first, the session-level information, second, the run-level information (what you actually want to run!). We describe hereafter the syntax and the code for such a session. Note, however, that we don't advise this code be written by hand, as errors can happen relatively quickly; we advise instead to rely on our session_scheduler for this job (see How to design your own sessions for that).</p>
 <h3 id="session-level-information">Session-level information<a class="headerlink" href="#session-level-information" title="Permanent link">&para;</a></h3>
 <p>The session-level information is all that is shared and required for your session to be properly defined, namely:
 - The paths to your own toolboxes and codebases (where the fmri_gym, dbp_mtb, dbp_meg, eyelink calibrations live): these are the programs that will run over a session
 - The path to your rig file relative to your fmri_gym installation: your rig file specifies fully your experimental setup
-- Where your session output data (behavioural and eyetracker only, not fMRI/MEG!) should be saved
+- Where your session output data (behavioral and eyetracker only, not fMRI/MEG!) should be saved
 - Your subject name
 - Your session number</p>
-<p>As such, the header of a session script encompassing these informations looks like:
+<p>As such, the header of a session script encompassing this information looks like:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/bin/sh</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># fmri-gym session: one line per run, in order.</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">set</span><span class="w"> </span>-e
