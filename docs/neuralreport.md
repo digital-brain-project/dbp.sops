@@ -66,11 +66,6 @@ volumes manageable. It is not a replacement for publication-ready analysis.
 
 ## How neuralreport analyzes data
 
-neuralreport adapts its analysis to the recording modality and to the kinds
-of events each task logs, and it picks the analysis automatically. This
-section covers those mechanics; the next section lists what they mean for DBP
-specifically.
-
 ### By recording modality
 
 neuralreport adapts the analysis to each neural recording:
