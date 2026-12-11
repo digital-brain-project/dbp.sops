@@ -1,8 +1,8 @@
 # Data management setup { #data-management-setup }
 
-Each site manages its data with [faire](https://github.com/neurofedr8/faire), driven by a
+Each site manages its data with [faire](https://neurofedr8.github.io/faire/), driven by a
 machine-actionable data management plan (ma-DMP) built from the
-[faire-bids](https://github.com/neurofedr8/faire-bids) template collection.
+[faire-bids](https://neurofedr8.github.io/faire-bids/) template collection.
 Orchestration is central, on the DBP GitLab ([https://dbp.fedr8.org](https://dbp.fedr8.org));
 data stays on-site, where the site's GitLab runners process it.
 
@@ -116,5 +116,5 @@ A single host may serve every role. Processing runners need Apptainer (privilege
     Whoever reaches the Docker socket controls the host; give `sensitive-runner` a host of its
     own when possible.
 
-See the faire-bids [platform setup](https://github.com/neurofedr8/faire-bids/blob/main/docs/setup.md)
+See the faire-bids [platform setup](https://neurofedr8.github.io/faire-bids/setup/)
 for details on storage and runners.
