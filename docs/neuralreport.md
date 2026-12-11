@@ -102,8 +102,8 @@ MEG and iEEG at fast, precise latencies.
 
 DBP recordings carry multiple kinds of events. Neuralreport looks at the events and
 automatically chooses an appropriate analysis for each. The table below is
-the reference for *what analysis each kind of event drives* and *what we expect
-to see*.
+the reference for what analysis each kind of event produces and a description of
+what results might look like.
 
 !!! note "An initial setup we expect to refine"
 
