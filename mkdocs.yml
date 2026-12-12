@@ -28,6 +28,7 @@ nav:
       - Quality Assessment and Control: qa-qc.md
       - Preprocessing: preprocessing.md
       - Validation reports (neuralreport): neuralreport.md
+      - Event data formats: data-format.md
 theme:
   name: material
   features:
