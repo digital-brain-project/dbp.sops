@@ -175,7 +175,7 @@ BIDS-formatted (and preprocessed, for fMRI).
 The executive committee reviews the report as one input when determining
 whether the data meets quality standards.
 
-## How Neuralreport reads a study { #reading-studies }
+## How neuralreport reads a study { #reading-studies }
 
 Neuralreport always runs a study by a **registered name**, never a bare folder
 path. A study is a small definition that names the dataset and points neuralfetch
@@ -255,11 +255,10 @@ export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports ar
 ```
 
 **4. Run the validation** for the modality you want, passing the study name you
-registered (step above); names are matched case-insensitively. Neuralreport reads
-that study's data from `NEURALSET_STUDY_FOLDER` (set in step 3, or
-`--study-folder`). The command below uses the example name `MyDbpFmri` — swap in
-whatever you called your study (see
-[How Neuralreport reads a study](#reading-studies) above).
+registered; names are matched case-insensitively. Neuralreport reads that
+study's data from `NEURALSET_STUDY_FOLDER` (set in step 3, or `--study-folder`).
+The command below uses the example name `MyDbpFmri` — swap in whatever you called
+your study (see [How neuralreport reads a study](#reading-studies) above).
 
 ```bash
 # a quick check on a few subjects, one report per task:
