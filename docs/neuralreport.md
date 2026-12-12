@@ -327,9 +327,8 @@ for the current rules.
 | `leakage_suspect` | Suspiciously high — check for information leaking between train and test |
 | `no_signal_check` | Chance level unknown, so pass/fail can't be judged automatically |
 
-A healthy DBP recording should read `ok` for its strong positive controls
-(movie/visual, motor, reading). An `alignment_suspect` on a task you expect to
-work is the usual first sign of an events/trigger problem worth chasing.
+An `alignment_suspect` on a task you expect to work is the usual first sign of an
+events/trigger problem worth chasing.
 
 ### If a check flags
 
