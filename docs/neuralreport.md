@@ -133,14 +133,6 @@ The First Wave of DBP data collection includes a battery of cognitive
 tasks (fMRI) and a set of games. The tables below list what is collected
 in this wave; task durations are approximate fMRI scan time.
 
-!!! note "Expectations are rough, not pass/fail targets"
-
-    We have not seen DBP data yet. What a "good" result looks like will vary
-    by recording modality, task, and subject — a degree of individual
-    variability is expected and normal. Read the per-event expectations above as
-    *rough* guidance for interpreting a report, not as thresholds a recording
-    must hit.
-
 ### Tasks
 
 | Task | Runs × duration (fMRI) |
@@ -170,9 +162,6 @@ logged.
 | **Jetpack** (`game4`) | death, coin |
 | **TankShooter** (`game7`) | win / lose, enemy killed, pickup |
 | **BubblePop** (`game8`) | level clear, shot fired, bubble pop |
-
-Further video games are planned for later collection waves and are not yet in
-the DBP reader, so they do not appear in reports yet.
 
 ## When and who runs it
 
