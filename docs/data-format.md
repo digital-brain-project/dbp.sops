@@ -44,7 +44,7 @@ contract.
 | `event_role` | `str` (categorical) | ✅ | `stimulus` \| `action` \| `instruction` \| `baseline` \| `block` |
 | `stimulus_modality` | `str` (categorical) | where applicable | `visual` \| `audio` \| … |
 | `code` | `int` | optional | stable integer; omit if `events.json` `Levels` are provided |
-| event-specific extras | varies | as needed | extra columns, e.g. `hand` / `finger` (`int`), `car` / `dir` (`str`), `game` (`str`), `episode_id` (`int`), `correct` (`int`/`bool`), `RT` (`float`) |
+| event-specific extras | varies | as needed | extra columns, e.g. `hand` / `finger` (`str`), `car` / `dir` (`str`), `game` (`str`), `episode_id` (`int`), `correct` (`int`/`bool`), `RT` (`float`) |
 
 !!! tip "Types and missing values"
 
@@ -77,8 +77,12 @@ shared legend per rig/task:
 | raw index / code | `int` | device button number as logged (or multi-hot position) | `0`, `1`, … |
 | `button` | `str` | device button name | `A`, `B`, `X`, `Y` |
 | slot | `int` | device-agnostic response slot | `1`–`4` |
-| `hand` | `str` | which hand it maps to | `left` / `right` |
-| `finger` | `str` | which finger it maps to | `index`, `middle`, … |
+| `hand` | `str` | which hand it maps to | `left`, `right` |
+| `finger` | `str` | which finger it maps to | `thumb`, `index`, `middle`, `ring`, `little` |
+
+`slot` and the raw index / `code` are integers; `hand` and `finger` are
+categorical strings whose allowed values are declared in `events.json` `Levels`
+(like the other label columns).
 
 This closes the games' current gap — multi-hot action vectors and
 single-integer actions have no legend today — and keeps the
@@ -179,8 +183,8 @@ vocabulary is below. (We are not prescribing the conversion mechanism.)
 Common game columns follow the contract, with `task` = game id (`str`),
 `event_role` ∈ {`stimulus`, `action`, `instruction`, `block`} (`str`), and
 extras such as `game` (`str`), `backend` (`str`), `episode_id` / `block`
-(`int`); actions additionally carry `code` / `hand` / `finger` (`int`), and Rush
-Hour carries `car` (`str`) / `dir` (`str`).
+(`int`); actions additionally carry `code` (`int`) and `hand` / `finger`
+(`str`), and Rush Hour carries `car` (`str`) / `dir` (`str`).
 
 | Game | Stimulus event labels (target `Levels`) | Extra columns | Additional events to consider capturing |
 |---|---|---|---|
