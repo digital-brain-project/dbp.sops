@@ -177,15 +177,16 @@ whether the data meets quality standards.
 
 ## How Neuralreport reads a study { #reading-studies }
 
-Neuralreport reads DBP data directly as BIDS: point it at a well-formed BIDS
-dataset and neuralfetch — the suite's BIDS reader — discovers the recordings and
-parses the events automatically, with no study-specific code. Each dataset is
-then available under a registered name (the `DBP-*` names used below).
+Neuralreport always runs a study by a registered name — the `DBP-*` names in the
+table below. Each name is a small study definition that points neuralfetch (the
+suite's BIDS reader) at the dataset. The DBP studies are already defined, so to
+run one you only point it at your copy of the data (step 3).
 
-If automatic reading fails — a non-standard layout, study-specific events, or a
-custom label vocabulary — the study has to be *added* once. Adding a study means
-a small amount of code that tells neuralfetch how to read that particular
-dataset; after that it is available by name like any other study. See
+For a well-formed BIDS dataset that definition carries no reading logic of its
+own: neuralfetch discovers the recordings and parses the events automatically.
+A study needs study-specific code only when automatic reading fails — a
+non-standard layout, study-specific events, or a custom label vocabulary — in
+which case that same definition is extended to handle the quirk. See
 [neuralfetch › how to add a study](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo#bids-study-bases)
 for the steps.
 
@@ -231,9 +232,8 @@ export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports ar
 **4. Run the validation** for the modality you want. Neuralreport resolves a
 study by its registered name and reads that study's data from
 `NEURALSET_STUDY_FOLDER` (set in step 3, or `--study-folder`); names are matched
-case-insensitively. The `DBP-*` entries below are the project's named studies —
-available once the dataset is being read as BIDS (see
-[How Neuralreport reads a study](#reading-studies) above).
+case-insensitively. The entries below are the project's registered study names
+(see [How Neuralreport reads a study](#reading-studies) above).
 
 ```bash
 # fMRI, a quick check on a few subjects, one report per task:
@@ -256,10 +256,10 @@ neuralreport DBP-iEEG --all-event-types --tier light --cluster local
 
 !!! tip "Check it resolves before a full run"
 
-    Study resolution depends on the data being valid BIDS under
-    `NEURALSET_STUDY_FOLDER` (and, only if automatic reading fails, on a named
-    study having been added). To confirm neuralreport finds the study and to
-    preview the routed plan *without* computing anything, add `--dry-run` first:
+    The DBP studies are already registered, so this resolves as long as the data
+    is present and valid BIDS under `NEURALSET_STUDY_FOLDER`. To confirm
+    neuralreport finds the study and to preview the routed plan *without*
+    computing anything, add `--dry-run` first:
 
     ```bash
     neuralreport DBP-fMRI --all-event-types --dry-run
