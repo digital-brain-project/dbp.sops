@@ -257,18 +257,13 @@ export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports ar
 **4. Run the validation** for the modality you want, passing the study name you
 registered (step above); names are matched case-insensitively. Neuralreport reads
 that study's data from `NEURALSET_STUDY_FOLDER` (set in step 3, or
-`--study-folder`). The commands below use the example names from that step
-(`MyDbpFmri`, and `MyDbpMeg` / `MyDbpIeeg` for the other modalities) — swap in
-whatever you called your studies (see
+`--study-folder`). The command below uses the example name `MyDbpFmri` — swap in
+whatever you called your study (see
 [How Neuralreport reads a study](#reading-studies) above).
 
 ```bash
-# fMRI, a quick check on a few subjects, one report per task:
+# a quick check on a few subjects, one report per task:
 neuralreport MyDbpFmri --all-event-types --tier light --cluster local
-
-# the MEG / iEEG halves:
-neuralreport MyDbpMeg  --all-event-types --tier light --cluster local
-neuralreport MyDbpIeeg --all-event-types --tier light --cluster local
 ```
 
 - `--all-event-types` gives one report per task/event type (DBP is a multi-task study). Omit it to produce a single representative analysis.
