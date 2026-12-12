@@ -258,20 +258,22 @@ export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports ar
 **4. Run the validation** for the modality you want, passing the study name you
 registered (step above); names are matched case-insensitively. Neuralreport reads
 that study's data from `NEURALSET_STUDY_FOLDER` (set in step 3, or
-`--study-folder`). The `DBP-*` names in the commands and table below are the
-project's own studies — substitute the name you registered if they are not in
-your install (see [How Neuralreport reads a study](#reading-studies) above).
+`--study-folder`). The commands below use the example names from that step
+(`MyDbpFmri`, and `MyDbpMeg` / `MyDbpIeeg` for the other modalities) — swap in
+whatever you called your studies (see
+[How Neuralreport reads a study](#reading-studies) above).
 
 ```bash
 # fMRI, a quick check on a few subjects, one report per task:
-neuralreport DBP-fMRI --all-event-types --tier light --cluster local
+neuralreport MyDbpFmri --all-event-types --tier light --cluster local
 
 # the MEG / iEEG halves:
-neuralreport DBP-MEG  --all-event-types --tier light --cluster local
-neuralreport DBP-iEEG --all-event-types --tier light --cluster local
+neuralreport MyDbpMeg  --all-event-types --tier light --cluster local
+neuralreport MyDbpIeeg --all-event-types --tier light --cluster local
 ```
 
-The project's own study names (resolve only where those studies are installed):
+For reference, the project's own study names (which resolve only where those
+studies are installed):
 
 | Study | Study Name | Aliases |
 |---|---|---|
@@ -291,7 +293,7 @@ The project's own study names (resolve only where those studies are installed):
     `NEURALSET_STUDY_FOLDER`:
 
     ```bash
-    neuralreport DBP-fMRI --all-event-types --dry-run
+    neuralreport MyDbpFmri --all-event-types --dry-run
     ```
 
 **5. View the reports.** This serves the whole report site (with the device ×
