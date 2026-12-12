@@ -857,6 +857,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality Assessment and Control
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="qa-qc.html" class="md-nav__link md-nav__link--active">
         
   
@@ -873,6 +891,86 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#automated-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated checks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automated checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#completeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completeness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocol-compliance-forbids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol compliance (forbids)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#image-quality-mriqc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image quality (MRIQC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#human-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human review
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -894,6 +992,62 @@
     
   
     Preprocessing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="neuralreport.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation reports (neuralreport)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="data-format.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event data formats
   
 
     
@@ -934,6 +1088,75 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#automated-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated checks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Automated checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#completeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completeness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocol-compliance-forbids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol compliance (forbids)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#image-quality-mriqc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image quality (MRIQC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#human-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human review
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -950,6 +1173,102 @@
 
 
 <h1 id="qa-qc">Quality Assessment and Control<a class="headerlink" href="#qa-qc" title="Permanent link">&para;</a></h1>
+<p>Quality control is part of the <a href="data-curation.html">curation</a> workflow: every session is checked by
+the CI pipeline of its <code>convert/&lt;sample&gt;</code> branch on <a href="https://dbp.fedr8.org">dbp.fedr8.org</a>, and
+a person reviews the results before the session is merged. Blocking checks must pass before the
+manual <code>merge</code> job is offered. The checks are defined by the faire-bids templates (see the
+<a href="https://neurofedr8.github.io/faire-bids/">template documentation</a>); tool versions below are
+those pinned in the current templates.</p>
+<pre class="mermaid"><code>flowchart LR
+    idx[indexed session] --&gt; conv[conversion + defacing]
+    conv --&gt; bv[bids-validator]
+    bv --&gt; bvf[bids-validator-full]
+    conv --&gt; fb[forbids]
+    conv -.-&gt; qc[MRIQC preview]
+    bv &amp; bvf &amp; fb --&gt; comp[completeness]
+    comp &amp; qc --&gt; rev[human review]
+    rev --&gt; merge[faire merge]</code></pre>
+<h2 id="automated-checks">Automated checks<a class="headerlink" href="#automated-checks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Dataset</th>
+<th>Level</th>
+<th>What it tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>completeness</code></td>
+<td>raw BIDS</td>
+<td>blocking</td>
+<td>every stream of the session is indexed (see below)</td>
+</tr>
+<tr>
+<td><code>bids-validator</code></td>
+<td>raw BIDS and all derivatives</td>
+<td>blocking (advisory for <code>qsirecon</code>)</td>
+<td>BIDS compliance of the git-tracked part: file names, sidecars, <code>dataset_description.json</code>; NIfTI headers are not read</td>
+</tr>
+<tr>
+<td><code>bids-validator-full</code></td>
+<td>raw BIDS</td>
+<td>blocking</td>
+<td>second pass, after the first one passed: fetches the annexed content (events, scans, NIfTI headers) and validates it; events needed by functional data must be present</td>
+</tr>
+<tr>
+<td><code>forbids</code></td>
+<td>raw BIDS (DICOM and ephys streams)</td>
+<td>blocking</td>
+<td>protocol compliance of the session against the configuration learned from pilots</td>
+</tr>
+</tbody>
+</table>
+<p><code>bids-validator</code> (v3.0.1) is also run at the <code>release</code> stage, so a release cannot be published
+with an invalid dataset. Some codes are relaxed in <code>.faire/bids-validator*.json</code> of the raw
+BIDS dataset (for instance missing <code>scans.tsv</code> columns and a missing <code>Units</code> sidecar key, which
+only warn).</p>
+<h3 id="completeness">Completeness<a class="headerlink" href="#completeness" title="Permanent link">&para;</a></h3>
+<p>A session is complete when its streams match one of the plan's <code>session_sets</code>, e.g. <code>dicoms+beh</code>
+or <code>ephys+beh</code>. The check fails while a stream is pending and lists what each candidate set
+lacks. If a stream was not acquired, a reviewer marks it with the manual <code>mark-missing-&lt;stream&gt;</code>
+job of the session pipeline (<code>faire mark &lt;stream&gt;=missing</code>).</p>
+<h3 id="protocol-compliance-forbids">Protocol compliance (forbids)<a class="headerlink" href="#protocol-compliance-forbids" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/UNFmontreal/forbids">forbids</a> checks the sidecars of the session (anat,
+func, dwi, swi, fmap, eeg and meg) against the expected series and acquisition parameters of
+the scanner. The expected values are learned from pilot sessions:</p>
+<ol>
+<li>a pilot session (<code>_pilot</code> in the item name, or <code>use-as-pilot</code> on a first regular session of a
+   new scanner) is merged into the <code>pilot</code> branch;</li>
+<li><code>forbids init</code> runs and faire proposes the configuration <code>.forbids/</code> to <code>base</code> as a draft
+   merge request;</li>
+<li>edit it there (tolerances, optional series) and merge; later proposals keep the edits;</li>
+<li>from then on every session is validated against it. The check is not planned before the
+   configuration is merged, and is advisory on pilot sessions.</li>
+</ol>
+<p>The reference protocols are those of <a href="../acquisition-mri.html">MRI sequence</a>.</p>
+<h2 id="image-quality-mriqc">Image quality (MRIQC)<a class="headerlink" href="#image-quality-mriqc" title="Permanent link">&para;</a></h2>
+<p>For MRI sessions, the <code>derivatives/mriqc</code> dataset is a <em>preview</em>: it processes a session as
+soon as it settles in <code>rawbids</code>, so its reports are available during the review. It computes the
+image quality metrics (MRIQC 24.0.2) and an HTML report per session, linked in the merge
+request. It merges only after the raw BIDS session did, and triggers nothing downstream.</p>
+<h2 id="human-review">Human review<a class="headerlink" href="#human-review" title="Permanent link">&para;</a></h2>
+<p>Automated checks do not replace the review of the session merge request:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> blocking checks passed, warnings are understood;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> MRIQC report: motion, artifacts, SNR, no unusable run;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> defacing report of the anatomical images: face removed, brain intact;</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> session content matches the acquisition notes (runs, tasks, events);</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> approve the merge request (not the faire token user), then run <code>merge</code>.</li>
+</ul>
+<p>Derivative sessions (fMRIPrep, sMRIPrep, ...) are reviewed the same way, see
+<a href="preprocessing.html">Preprocessing</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">TODO</p>
+<p>Acceptance thresholds (motion, MRIQC metrics), how rejected runs are annotated, and
+QC for ephys, eye-tracking and behavioral streams beyond BIDS validation.</p>
+</div>
 
 
 

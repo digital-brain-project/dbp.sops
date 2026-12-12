@@ -18,6 +18,8 @@
         <link rel="prev" href="qa-qc.html">
       
       
+        <link rel="next" href="neuralreport.html">
+      
       
         
       
@@ -883,6 +885,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preprocessing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="preprocessing.html" class="md-nav__link md-nav__link--active">
         
   
@@ -900,6 +920,125 @@
 
       </a>
       
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mri-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MRI pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-modalities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other modalities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-a-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing a pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="neuralreport.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation reports (neuralreport)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="data-format.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event data formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -932,6 +1071,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mri-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MRI pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-modalities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other modalities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-a-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing a pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -948,6 +1139,110 @@
 
 
 <h1 id="preprocessing">Preprocessing<a class="headerlink" href="#preprocessing" title="Permanent link">&para;</a></h1>
+<p>Preprocessing is run by faire in CI, on the site's <code>preproc-runner</code>, and nothing is run by hand.
+Each pipeline is a derivative dataset of the study, created from a
+<a href="https://neurofedr8.github.io/faire-bids/">faire-bids</a> template and recorded in the site's
+ma-DMP (see <a href="data-management-setup.html">Setup</a>). Tools run as pinned containers
+(<a href="https://github.com/ReproNim/containers">ReproNim containers</a>, release <code>1.20260903.0</code>), and every
+call is recorded in the git history with <code>datalad run</code>.</p>
+<h2 id="principles">Principles<a class="headerlink" href="#principles" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>One session at a time</strong>: a merge of a session into the raw BIDS <code>dev</code> branch opens a
+  <code>convert/&lt;sample&gt;</code> branch and draft merge request in each derivative; they merge without
+  touching each other's files. sMRIPrep and QSIPrep use a <em>session-wise</em> anatomical
+  reference; fMRIPrep uses the first session of the subject.</li>
+<li><strong>Defaced data only</strong>: derivatives read the raw BIDS dataset, where anatomical images were
+  defaced at conversion. Undefaced images stay in the sensitive store, out of reach of
+  <code>preproc-runner</code>.</li>
+<li><strong>Reviewed like raw data</strong>: each derivative session passes <code>bids-validator</code> and is approved by
+  a person before <code>faire merge</code> (see <a href="qa-qc.html">QA/QC</a>).</li>
+<li><strong>Layout</strong>: raw BIDS at <code>rawbids</code>, derivatives at <code>derivatives/&lt;name&gt;</code>, each with the
+  BIDS-Derivatives <code>SourceDatasets</code> pointing to its sources.</li>
+</ul>
+<h2 id="mri-pipelines">MRI pipelines<a class="headerlink" href="#mri-pipelines" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    raw[(rawbids)] --&gt; mriqc[MRIQC&lt;br/&gt;preview]
+    raw --&gt; smriprep[sMRIPrep&lt;br/&gt;anat]
+    raw --&gt; fmriprep[fMRIPrep&lt;br/&gt;func]
+    raw --&gt; qsiprep[QSIPrep&lt;br/&gt;dwi]
+    qsiprep --&gt; qsirecon[QSIRecon]
+    smriprep -. FreeSurfer .-&gt; qsirecon</code></pre>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Tool (version)</th>
+<th>Input</th>
+<th>Output</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mriqc</code></td>
+<td>MRIQC 24.0.2</td>
+<td>all NIfTI of the session</td>
+<td>image quality metrics and HTML report</td>
+<td>blocking validator; preview</td>
+</tr>
+<tr>
+<td><code>smriprep</code></td>
+<td>sMRIPrep, from fMRIPrep 25.2.5 <code>--anat-only</code></td>
+<td><code>anat</code> (T1w)</td>
+<td>brain extraction, tissue segmentation, spatial normalization, FreeSurfer surfaces, report</td>
+<td>blocking validator</td>
+</tr>
+<tr>
+<td><code>fmriprep</code></td>
+<td>fMRIPrep 25.2.5</td>
+<td><code>anat</code> and <code>func</code> (BOLD)</td>
+<td>preprocessed BOLD (motion, distortion, slice timing, resampling to template space), confounds, report</td>
+<td>blocking validator</td>
+</tr>
+<tr>
+<td><code>qsiprep</code></td>
+<td>QSIPrep 26.0.0</td>
+<td><code>dwi</code></td>
+<td>denoised, motion/distortion-corrected DWI at 2 mm isotropic (<code>output_resolution</code>), report</td>
+<td>blocking validator</td>
+</tr>
+<tr>
+<td><code>qsirecon</code></td>
+<td>QSIRecon 26.0.0</td>
+<td><code>qsiprep</code> + FreeSurfer of <code>smriprep</code></td>
+<td>tractography and microstructure (default spec <code>mrtrix_multishell_msmt_ACT-hsvs</code>)</td>
+<td>advisory validator</td>
+</tr>
+</tbody>
+</table>
+<p>Which derivatives a site runs depends on the MRI data in its plan (<code>anat</code>, <code>func</code>, <code>dwi</code>);
+bootstrap proposes them. Details specific to the DBP acquisitions (3T and 7T, multiband BOLD)
+are in <a href="../acquisition-mri.html">MRI sequence</a>.</p>
+<p>Notes on specific pipelines:</p>
+<ul>
+<li><strong>fMRIPrep</strong> runs with <code>--level resampling</code> and <code>--subject-anatomical-reference first-lex</code>:
+  the anatomical reference of a subject is its first session (lexicographic order), which the
+  other sessions share.</li>
+<li><strong>sMRIPrep</strong> is fMRIPrep's <code>--anat-only</code>, at the same version, so that fMRIPrep can reuse its
+  outputs. FreeSurfer outputs are kept in <code>sourcedata/freesurfer</code> of the dataset.</li>
+<li><strong>FreeSurfer license</strong>: the CI variable <code>FS_LICENSE</code> (type <em>File</em>) on the site group.</li>
+<li><strong>QSIRecon</strong> needs QSIPrep and sMRIPrep; its reconstruction spec is a template answer.</li>
+</ul>
+<h2 id="other-modalities">Other modalities<a class="headerlink" href="#other-modalities" title="Permanent link">&para;</a></h2>
+<p>MEG, EEG and iEEG are converted to BIDS with MNE-BIDS and checked as raw data; no derivative
+pipeline is set up for them yet. The ephys sessions' anatomical MRI (DICOM-only session) is
+processed by sMRIPrep, for source localization.</p>
+<div class="admonition note">
+<p class="admonition-title">TODO</p>
+<p>Preprocessing of MEG/EEG/iEEG, eye-tracking and physiological data; extra derivatives
+(e.g. MRS, retinotopy) and analysis-level outputs; DBP-wide choices for template spaces
+and output resolution.</p>
+</div>
+<h2 id="changing-a-pipeline">Changing a pipeline<a class="headerlink" href="#changing-a-pipeline" title="Permanent link">&para;</a></h2>
+<p>Tool versions and options are set per dataset in <code>.datalad/config</code> on its <code>base</code> branch; the
+<code>update</code> task carries them to the open sessions. Do not edit them per site: propose the change
+in the faire-bids templates, bump the version pinned in each site's <code>dmp.json</code>, and run
+<code>faire init</code> again.</p>
 
 
 
