@@ -2,7 +2,7 @@
 
 !!! note "Why this page"
 
-    For neuralreport to validate a task automatically, it has
+    For [neuralreport](neuralreport.md) to validate a task automatically, it has
     to read that task's events without any study-specific code. This page
     defines the target format every DBP task should converge on, and the
     concrete changes needed to get there. It is a format target, not a
@@ -272,6 +272,8 @@ metadata where identifiers hide.
 
 ## Learn more
 
+- [Neural data validation (neuralreport)](neuralreport.md) — the validation this
+  events format feeds into.
 - [Multi-task battery](mtb-instructions.md),
   [common cognitive tasks](cognitive-tasks.md) and [games](games.md) — the task
   content these events describe.
