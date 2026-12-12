@@ -177,18 +177,44 @@ whether the data meets quality standards.
 
 ## How Neuralreport reads a study { #reading-studies }
 
-Neuralreport always runs a study by a registered name — the `DBP-*` names in the
-table below. Each name is a small study definition that points neuralfetch (the
-suite's BIDS reader) at the dataset. The DBP studies are already defined, so to
-run one you only point it at your copy of the data (step 3).
+Neuralreport always runs a study by a **registered name**, never a bare folder
+path. A study is a small definition that names the dataset and points neuralfetch
+(the suite's BIDS reader) at it. With the public neuralreport release you
+register this study yourself — a few lines of code — and for a well-formed BIDS
+dataset it contains no reading logic: neuralfetch discovers the recordings and
+parses the `_events.tsv` files automatically.
 
-For a well-formed BIDS dataset that definition carries no reading logic of its
-own: neuralfetch discovers the recordings and parses the events automatically.
-A study needs study-specific code only when automatic reading fails — a
-non-standard layout, study-specific events, or a custom label vocabulary — in
-which case that same definition is extended to handle the quirk. See
+The BIDS readers are an optional extra — install them with
+`pip install 'neuralfetch[bids]'`. Then subclass the base for your modality
+(`BidsFmri`, `BidsMeg`, or `BidsIeeg`), give it a name, and say where the data
+lives:
+
+```python
+from neuralfetch import bids
+
+class MyDbpFmri(bids.BidsFmri):
+    def _download(self, overwrite: bool = False) -> None:
+        raise NotImplementedError(
+            "Place the BIDS dataset under NEURALSET_STUDY_FOLDER/MyDbpFmri/"
+        )
+```
+
+Import that module before running (or put it where neuralreport discovers
+studies), then run it by name: `neuralreport MyDbpFmri …`. You add code to the
+class only if automatic reading fails — a non-standard layout, study-specific
+events, or a custom label vocabulary — by overriding `_bids_root()` or
+`_load_timeline_events()`. See
 [neuralfetch › how to add a study](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo#bids-study-bases)
-for the steps.
+for the full reference.
+
+!!! note "The DBP-* names are the project's own studies"
+
+    The `DigitalBrainProject*` / `DBP-*` names in step 4 are the studies the DBP
+    team maintains (the fMRI cognitive tasks read as standard BIDS; the games
+    rely on custom gameplay-event parsing the generic BIDS base does not
+    provide). They resolve only if those studies are present in your
+    neuralreport install; on the public release, register your own study as
+    above.
 
 ## How to run neuralreport
 
@@ -229,11 +255,12 @@ export NEURALSET_STUDY_FOLDER=/path/to/studies            # where the DBP data l
 export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports are written
 ```
 
-**4. Run the validation** for the modality you want. Neuralreport resolves a
-study by its registered name and reads that study's data from
-`NEURALSET_STUDY_FOLDER` (set in step 3, or `--study-folder`); names are matched
-case-insensitively. The entries below are the project's registered study names
-(see [How Neuralreport reads a study](#reading-studies) above).
+**4. Run the validation** for the modality you want, passing the study name you
+registered (step above); names are matched case-insensitively. Neuralreport reads
+that study's data from `NEURALSET_STUDY_FOLDER` (set in step 3, or
+`--study-folder`). The `DBP-*` names in the commands and table below are the
+project's own studies — substitute the name you registered if they are not in
+your install (see [How Neuralreport reads a study](#reading-studies) above).
 
 ```bash
 # fMRI, a quick check on a few subjects, one report per task:
@@ -243,6 +270,8 @@ neuralreport DBP-fMRI --all-event-types --tier light --cluster local
 neuralreport DBP-MEG  --all-event-types --tier light --cluster local
 neuralreport DBP-iEEG --all-event-types --tier light --cluster local
 ```
+
+The project's own study names (resolve only where those studies are installed):
 
 | Study | Study Name | Aliases |
 |---|---|---|
@@ -256,10 +285,10 @@ neuralreport DBP-iEEG --all-event-types --tier light --cluster local
 
 !!! tip "Check it resolves before a full run"
 
-    The DBP studies are already registered, so this resolves as long as the data
-    is present and valid BIDS under `NEURALSET_STUDY_FOLDER`. To confirm
-    neuralreport finds the study and to preview the routed plan *without*
-    computing anything, add `--dry-run` first:
+    Add `--dry-run` to resolve the study and preview the routed plan *without*
+    computing anything — a quick way to confirm neuralreport finds your
+    registered study and that its data is valid BIDS under
+    `NEURALSET_STUDY_FOLDER`:
 
     ```bash
     neuralreport DBP-fMRI --all-event-types --dry-run
