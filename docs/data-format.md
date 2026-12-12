@@ -13,7 +13,7 @@
 The goal is that every task/run ships two things neuralreport can read directly:
 
 1. a BIDS `_events.tsv` — one row per event (stimulus, action, condition,
-   block), on the neural-recording clock; and
+   block), timed relative to the neural-recording onset; and
 2. a dataset-level `events.json` sidecar that declares the categorical
    vocabulary (its `Levels`).
 
@@ -48,7 +48,7 @@ contract.
 
 !!! tip "Types and missing values"
 
-    Onsets must be on the neural-recording clock: the task waits for the
+    Onsets must be relative to the neural-recording onset: the task waits for the
     acquisition sync trigger, and that trigger is t0 — the sync trigger itself
     is not an event row. Follow BIDS column types: `onset` / `duration` and any
     reaction times are numeric (`float`), categorical labels are strings
