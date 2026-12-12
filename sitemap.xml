@@ -2,110 +2,114 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/index.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/acquisition-eye.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/acquisition-ieeg.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/acquisition-meg.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/acquisition-mri.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/acquisition-other.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/changes.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/cognitive-tasks.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/games.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/mtb-instructions.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/naming.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
+    </url>
+    <url>
+         <loc>https://www.nipreps.org/sops-cookiecutter/neuralreport.html</loc>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/preprocessing.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/qa-qc.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/recruitment.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/retinotopy.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/session-design.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/index.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/changes.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/data-collection.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/data-storage.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/post-session.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/preprocessing.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/qa-qc.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/release.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/recruitment-scheduling-screening/index.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/recruitment-scheduling-screening/example1.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
     <url>
          <loc>https://www.nipreps.org/sops-cookiecutter/examples/recruitment-scheduling-screening/example2.html</loc>
-         <lastmod>2026-12-11</lastmod>
+         <lastmod>2026-12-12</lastmod>
     </url>
 </urlset>
