@@ -30,6 +30,8 @@ nav:
       - Naming conventions: data-management/naming.md
       - Quality Assessment and Control: data-management/qa-qc.md
       - Preprocessing: data-management/preprocessing.md
+      - Validation reports (neuralreport): data-management/neuralreport.md
+      - Event data formats: data-management/data-format.md
 theme:
   name: material
   features:
