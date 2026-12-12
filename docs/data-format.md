@@ -43,7 +43,7 @@ contract.
 | `condition` | `str` (categorical) | where applicable | sub-condition, as its own column (not concatenated into `task`) |
 | `event_role` | `str` (categorical) | ✅ | `stimulus` \| `action` \| `instruction` \| `baseline` \| `block` |
 | `stimulus_modality` | `str` (categorical) | where applicable | `visual` \| `audio` \| … |
-| `code` | `int` | optional | stable integer; omit if `events.json` `Levels` are provided |
+| `code` | `int` | optional | stable integer encoding of the paired label column, taken from that column's `events.json` `Levels`; omit if `Levels` are provided (neuralreport derives it) |
 | event-specific extras | varies | as needed | extra columns, e.g. `hand` / `finger` (`str`), `car` / `dir` (`str`), `game` (`str`), `episode_id` (`int`), `correct` (`int`/`bool`), `RT` (`float`) |
 
 !!! tip "Types and missing values"
@@ -53,8 +53,13 @@ contract.
     is not an event row. Follow BIDS column types: `onset` / `duration` and any
     reaction times are numeric (`float`), categorical labels are strings
     with their allowed values declared in `events.json` `Levels`, and `code` is a
-    stable integer. A missing value in any column is the literal `n/a`
-    (BIDS), never an empty cell.
+    stable integer. Every integer-coded field needs a defined mapping: `correct`
+    is `1` (correct) / `0` (incorrect); `slot` is `1`–`4` (per the
+    [response-device legend](#response-devices-and-buttons)); and a `code` takes
+    its value from the paired label column's `Levels`. Plain identifier integers
+    (`episode_id`, `block`, and the like) are sequential IDs, not coded
+    vocabularies. A missing value in any column is the literal `n/a` (BIDS),
+    never an empty cell.
 
 ## Response devices and buttons
 
