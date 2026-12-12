@@ -175,6 +175,20 @@ BIDS-formatted (and preprocessed, for fMRI).
 The executive committee reviews the report as one input when determining
 whether the data meets quality standards.
 
+## How Neuralreport reads a study { #reading-studies }
+
+Neuralreport reads DBP data directly as BIDS: point it at a well-formed BIDS
+dataset and neuralfetch — the suite's BIDS reader — discovers the recordings and
+parses the events automatically, with no study-specific code. Each dataset is
+then available under a registered name (the `DBP-*` names used below).
+
+If automatic reading fails — a non-standard layout, study-specific events, or a
+custom label vocabulary — the study has to be *added* once. Adding a study means
+a small amount of code that tells neuralfetch how to read that particular
+dataset; after that it is available by name like any other study. See
+[neuralfetch › how to add a study](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo#bids-study-bases)
+for the steps.
+
 ## How to run neuralreport
 
 The steps below produce and view a report. Anything beyond them (cluster setup,
@@ -186,9 +200,7 @@ install neuralreport — Python ≥ 3.12, which also pulls in
 [neuralset](https://github.com/facebookresearch/neuroai/tree/main/neuralset-repo)
 (the neuroimaging data-pipeline and feature-extraction toolkit) and
 [neuralfetch](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo)
-(BIDS loading/export and dataset download, built on neuralset). Neuralreport
-reads the DBP data directly as BIDS through neuralfetch's BIDS study bases, so a
-well-formed BIDS dataset needs no study-specific code; see the
+(BIDS loading/export and dataset download, built on neuralset). See the
 [install guide](https://facebookresearch.github.io/neuroai/dev/neuralreport/install.html#source-preview)
 for the authoritative, complete install.
 
@@ -199,19 +211,6 @@ git clone https://github.com/facebookresearch/neuroai.git
 cd neuroai/neuralreport-repo
 python -m pip install -r requirements-source.txt .
 ```
-
-!!! note "Studies are read as BIDS first; add one only if that fails"
-
-    neuralreport assumes a study can be read automatically through
-    neuralfetch's BIDS study bases (mixins): point it at a valid BIDS dataset
-    under `NEURALSET_STUDY_FOLDER` and the base discovers the recordings and
-    parses the events with no study-specific code. If automatic reading fails —
-    a non-standard layout, study-specific events, or a custom label/code
-    vocabulary — a named study must be added by subclassing a BIDS base
-    (`BidsFmri` / `BidsMeg` / `BidsIeeg` / `BidsEeg`) and overriding only what is
-    needed. See
-    [neuralfetch › BIDS study bases](https://github.com/facebookresearch/neuroai/tree/main/neuralfetch-repo#bids-study-bases)
-    for how to add a study.
 
 **2. Activate the environment** (each new shell session).
 
@@ -233,8 +232,8 @@ export NEURALREPORT_OUTPUT_DIR=/path/to/shared/neuralreports  # where reports ar
 study by its registered name and reads that study's data from
 `NEURALSET_STUDY_FOLDER` (set in step 3, or `--study-folder`); names are matched
 case-insensitively. The `DBP-*` entries below are the project's named studies —
-present once a dataset has been added as a named study (a thin BIDS auto-read
-subclass, or one with custom parsing per the note above).
+available once the dataset is being read as BIDS (see
+[How Neuralreport reads a study](#reading-studies) above).
 
 ```bash
 # fMRI, a quick check on a few subjects, one report per task:
