@@ -131,27 +131,26 @@ what results might look like.
 
 The First Wave of DBP data collection includes a battery of cognitive
 tasks (fMRI) and a set of games. The tables below list what is collected
-in this wave and, roughly, what a healthy report looks like for each; task
-durations are approximate fMRI scan time. The point is a clear, above-chance,
-sensibly-localized signal.
+in this wave; task durations are approximate fMRI scan time.
 
-!!! note "These are rough expectations, not pass/fail targets"
+!!! note "Expectations are rough, not pass/fail targets"
 
     We have not seen DBP data yet. What a "good" result looks like will vary
     by recording modality, task, and subject — a degree of individual
-    variability is expected and normal. Read the columns below as *rough*
-    guidance for interpreting a report, not as thresholds a recording must hit.
+    variability is expected and normal. Read the per-event expectations above as
+    *rough* guidance for interpreting a report, not as thresholds a recording
+    must hit.
 
 ### Tasks
 
-| Task | Runs × duration (fMRI) | Roughly what a good result looks like |
-|---|---|---|
-| **MTB – Set A** | 8 runs × ~9.5 min (≈ 77 min) | A battery of 11 localizers; the strong positive controls should read clearly — motor (somatotopic, lateralized), movie & knot (visual cortex), reading (language network). See the [multi-task battery](mtb-instructions.md) page for the per-localizer breakdown. |
-| **Retinotopy** | 6 runs × 5 min (30 min) | Robust visual-cortex response (a visual positive control) |
-| **ARC** (Abstraction & Reasoning Corpus) | 8 runs × 7 min (56 min) | Visual-cortex signal to the grid images; motor signal to the button responses |
-| **Wisconsin card sorting** | 6 runs × 7 min (42 min) | Visual + motor signal; condition decoding where a label varies |
-| **Verbal card sorting** | 6 runs × 7 min (42 min) | Language + motor signal |
-| **Syllogisms** | 8 runs × 7 min (56 min) | Language-network signal to the premises/conclusion text |
+| Task | Runs × duration (fMRI) |
+|---|---|
+| **MTB – Set A** | 8 runs × ~9.5 min (≈ 77 min) |
+| **Retinotopy** | 6 runs × 5 min (30 min) |
+| **ARC** (Abstraction & Reasoning Corpus) | 8 runs × 7 min (56 min) |
+| **Wisconsin card sorting** | 6 runs × 7 min (42 min) |
+| **Verbal card sorting** | 6 runs × 7 min (42 min) |
+| **Syllogisms** | 8 runs × 7 min (56 min) |
 
 MTB localizers are analyzed per event (see the per-event breakdown above);
 Neuralreport coverage of the other cognitive tasks is still being added.
@@ -162,15 +161,15 @@ Every game is checked the same way — button presses (Action) and rendered
 frames (Video), plus any salient in-game events (Stimulus) that are
 logged.
 
-| Game | Salient events logged (if any) | Roughly what a good result looks like |
-|---|---|---|
-| **Rush Hour** | select / move / blocked / solve | Motor + visual; planning (parietal) around solves |
-| **Baba Is Auto** | win / lose | Motor + visual |
-| **VizDoom** | none extracted yet | Motor + visual |
-| **LiquidSort** (`game1`) | level complete, pour move, undo | Motor + visual |
-| **Jetpack** (`game4`) | death, coin | Motor + visual |
-| **TankShooter** (`game7`) | win / lose, enemy killed, pickup | Motor + visual |
-| **BubblePop** (`game8`) | level clear, shot fired, bubble pop | Motor + visual |
+| Game | Salient events logged (if any) |
+|---|---|
+| **Rush Hour** | select / move / blocked / solve |
+| **Baba Is Auto** | win / lose |
+| **VizDoom** | none extracted yet |
+| **LiquidSort** (`game1`) | level complete, pour move, undo |
+| **Jetpack** (`game4`) | death, coin |
+| **TankShooter** (`game7`) | win / lose, enemy killed, pickup |
+| **BubblePop** (`game8`) | level clear, shot fired, bubble pop |
 
 Further video games are planned for later collection waves and are not yet in
 the DBP reader, so they do not appear in reports yet.
