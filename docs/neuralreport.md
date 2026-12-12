@@ -209,12 +209,11 @@ for the full reference.
 
 !!! note "The DBP-* names are the project's own studies"
 
-    The `DigitalBrainProject*` / `DBP-*` names in step 4 are the studies the DBP
-    team maintains (the fMRI cognitive tasks read as standard BIDS; the games
+    The DBP team maintains its own named studies (`DigitalBrainProjectFmri` and
+    the like; the fMRI cognitive tasks read as standard BIDS, while the games
     rely on custom gameplay-event parsing the generic BIDS base does not
-    provide). They resolve only if those studies are present in your
-    neuralreport install; on the public release, register your own study as
-    above.
+    provide). Those resolve only where they are installed; on the public release,
+    register your own study as above.
 
 ## How to run neuralreport
 
@@ -271,15 +270,6 @@ neuralreport MyDbpFmri --all-event-types --tier light --cluster local
 neuralreport MyDbpMeg  --all-event-types --tier light --cluster local
 neuralreport MyDbpIeeg --all-event-types --tier light --cluster local
 ```
-
-For reference, the project's own study names (which resolve only where those
-studies are installed):
-
-| Study | Study Name | Aliases |
-|---|---|---|
-| fMRI | `DigitalBrainProjectFmri` | `DBP-fMRI`, `MT_DBP_pilot` |
-| MEG | `DigitalBrainProjectMeg` | `DBP-MEG` |
-| iEEG | `DigitalBrainProjectIeeg` | `DBP-iEEG` |
 
 - `--all-event-types` gives one report per task/event type (DBP is a multi-task study). Omit it to produce a single representative analysis.
 - `--tier light` runs on a few subjects for a fast turnaround; `--tier full` runs all subjects.
