@@ -127,52 +127,50 @@ These are the PsychoPy tasks in
 Wisconsin Card Sorting (WCST), Verbal Card Sorting (VCST), ARC and Syllogism.
 (Theory of Mind is not implemented yet.)
 
-**Current.** Each run writes a wide `*_results.csv` — one row per *trial*,
-not per event — plus a PsychoPy `.log`. This is not a BIDS `_events.tsv`,
-but it is already well-structured and, crucially, **all times are in seconds on
-the scanner-trigger clock** (trigger = t0) — exactly the contract's clock. Each
-trial row already carries the onsets of its stages (stimulus, response,
-feedback, fixation, ITI), the condition, the correct answer, the chosen
-response, `correct` and `RT`. The response device is abstracted to four slots
-(`1`–`4`); the physical button → slot → label map lives in the task's
-`controls/*.json` file and in the `.log` (`INPUT: mode=… response_keys=…`), not
-in the results rows.
+**Current.** As of the December 2026 data-format update, each run now writes a
+BIDS long `_events.tsv` (one row per event) **and** a dataset-level `events.json`
+sidecar, alongside the legacy wide `*_results.csv` (one row per trial) and the
+PsychoPy `.log`. Onsets are in seconds on the scanner-trigger clock (trigger =
+t0); pre-trigger instruction/button-check screens are written with negative
+onsets, and each stage's `duration` is derived from the next stage's onset. The
+events already carry `event_role`
+(`instruction` / `stimulus` / `action` / `baseline`), `stimulus_modality`
+(`visual`), the condition, and the response — chosen slot and resolved
+button/finger (`chosen_slot`, `response_key`, `response_label`,
+`response_finger`), plus `correct` and `RT` — so response decoding no longer
+depends on parsing the `.log`. The `events.json` declares `Levels` for `task`,
+`event_role` and the other categorical columns, and the four tasks share one
+canonical `task` vocabulary (`wisconsin_card_sorting`, `verbal_card_sorting`,
+`arc`, `syllogism`).
 
-!!! info "These tasks are close to the target"
+!!! info "These tasks now meet most of the target"
 
-    Because onsets are already on the trigger clock and conditions are explicit,
-    the work here is mainly a wide-trial → long-event pivot plus a sidecar —
-    not new instrumentation. This is a much smaller lift than the games.
+    The long-event pivot, the shared sidecar with `Levels`, trigger-relative
+    onsets, and in-events response capture are all in place. What remains is
+    mostly reconciling column names with the common contract below — not new
+    instrumentation.
 
-**Target.** Reshape each wide per-trial row into long, one-row-per-event
-`_events.tsv` (+ the shared `events.json`): a stimulus row, a response row
-(carrying `RT`), and a feedback row, each following the common contract. The
-`duration` of a stage comes from the next stage's onset.
+**Target.** The common contract above. The per-task structure already emitted:
 
-| Task | `task` | condition → `Levels` | event stages (onsets already present) | response semantics |
+| Task | `task` | condition column | event stages | response semantics |
 |---|---|---|---|---|
-| Wisconsin Card Sorting | `wisconsin_card_sorting` | `category` = sorting rule (`color`/`shape`/`number`) | stimulus → response → feedback | slot 1–4 = chosen reference card; `correct`, `RT` |
-| Verbal Card Sorting | `verbal_card_sorting` | `category` (e.g. `semantic_category`) | stimulus → response → feedback | slot 1–4 = chosen card; `correct`, `RT` |
+| Wisconsin Card Sorting | `wisconsin_card_sorting` | `category` = sorting rule (`color`/`shape`/`number`) | stimulus → response → feedback | chosen reference card (slot `1`–`4`); `correct`, `RT` |
+| Verbal Card Sorting | `verbal_card_sorting` | `category` (e.g. `semantic_category`) | stimulus → response → feedback | chosen card (slot `1`–`4`); `correct`, `RT` |
 | ARC | `arc` | `difficulty` (`hard`/…); `task_name` = puzzle id | train1 → train2 → test (stimulus) → response → feedback | slot 1 = accept / 2 = reject vs `answer`; `correct`, `RT` |
 | Syllogism | `syllogism` | `difficulty`; `syllogism_condition` (`neutral`/…); `logic_id` | read premises → query (stimulus) → response → feedback | slot 1 = valid / 2 = invalid vs `is_valid`; `correct`, `RT` |
 
 (All four are `stimulus_modality = visual`.)
 
-!!! note "Changes needed"
+!!! note "Remaining: reconcile names with the common contract"
 
-    1. Emit a BIDS `_events.tsv` per run — a long pivot of `*_results.csv`
-       (the wide CSV can be kept alongside). Each stage onset becomes a row;
-       `duration` is derived from the next onset.
-    2. Add the shared `events.json` with `Levels` for `task` and each
-       condition column (sorting rule, difficulty, syllogism condition).
-    3. Add `event_role` per row (`instruction` for the task-instruction
-       screen, `stimulus`, `action` for the button response, `baseline` for
-       fixation).
-    4. **Record the response in the events** — chosen slot (`1`–`4`), and ideally
-       the resolved button/finger from the `controls` file, plus `correct` and
-       `RT` — so response decoding does not depend on parsing the `.log`.
-    5. Use canonical `task` names shared with the battery vocabulary, so a
-       label like `wisconsin_card_sorting` means the same thing everywhere.
+    1. Align the response/condition column names to the shared contract — e.g.
+       `category` → `condition`, `chosen_slot` → `slot`,
+       `response_finger` → `finger` — so the battery, cognitive tasks and games
+       use one vocabulary.
+    2. Keep stable codes derived from the `events.json` `Levels` (no separate
+       `code` column needed), and keep the single shared sidecar consistent
+       across all four tasks.
+    3. Keep the canonical `task` names aligned with the battery's `task` levels.
 
 ## Games (gameplay)
 
@@ -244,7 +242,7 @@ metadata where identifiers hide.
 - **Wall-clock dates/times** — remove, or consistently date-shift per
   subject:
     - the `{date}` stamp in cognitive-task filenames
-      (`..._<YYYY>_<MM>_<DD>_<HHMMSS>_results.csv`);
+      (`..._<YYYY>_<MM>_<DD>_<HHMMSS>_results.csv` / `_events.tsv`);
     - absolute timestamps in fmri-gym `manifest.json` and PsychoPy `.log`
       headers;
     - `acq_time` in BIDS `*_scans.tsv` and `AcquisitionDateTime` in sidecar JSON.
@@ -272,8 +270,8 @@ metadata where identifiers hide.
 
 - **All three** families — battery, cognitive tasks, games — read through the
   generic BIDS reader; the study-specific gameplay parser and the battery
-  vocabulary class both largely disappear, and the cognitive tasks need only a
-  pivot + sidecar.
+  vocabulary class both largely disappear. The cognitive tasks already emit the
+  long `_events.tsv` + shared `events.json`, so only name reconciliation remains.
 - **Stable, comparable decode codes** derived from `events.json` `Levels`, so
   cohorts and sites stay aligned.
 - neuralreport's existing auto-routing then operates on a principled,
