@@ -56,6 +56,12 @@ derivatives, storage, release) and writes a validated first ma-DMP:
 faire bootstrap https://github.com/neurofedr8/faire-bids.git dmp.json
 ```
 
+or alternatively with apptainer:
+
+```sh
+apptainer run docker://ghcr.io/neurofedr8/faire:latest https://github.com/neurofedr8/faire-bids.git dmp.json
+```
+
 | Question | DBP answer |
 |---|---|
 | title, contact | site's DBP data management plan, its data steward |
@@ -102,8 +108,14 @@ derivatives, study dataset) under the site group, with protected branches and CI
 
 ```sh
 export FAIRE_GITLAB_TOKEN=<token>
-export HF_TOKEN=<token allowed to create repositories>
 faire init dmp.json --platform gitlab --platform-url https://dbp.fedr8.org \
+    --group digital-brain-project/<site> --workdir ./<site>-faire --dry-run
+```
+
+or alternatively with apptainer:
+
+```sh
+apptainer run -B /path/to/storage docker://ghcr.io/neurofedr8/faire:latest init dmp.json --platform gitlab --platform-url https://dbp.fedr8.org \
     --group digital-brain-project/<site> --workdir ./<site>-faire --dry-run
 ```
 
@@ -134,8 +146,14 @@ the site group:
 export FAIRE_GITLAB_TOKEN=<group access token>
 faire runners https://github.com/neurofedr8/faire-bids.git /srv/faire-runners \
     --platform gitlab --platform-url https://dbp.fedr8.org --group digital-brain-project/<site>
-cd /srv/faire-runners && docker compose up -d
 ```
+
+or alternatively with apptainer:
+
+```sh
+apptainer run -B /path/to/storage docker://ghcr.io/neurofedr8/faire:latest runners https://github.com/neurofedr8/faire-bids.git /srv/faire-runners \
+    --platform gitlab --platform-url https://dbp.fedr8.org --group digital-brain-project/<site>
+``` 
 
 It asks which roles the host serves, and the paths of the stores:
 
@@ -156,3 +174,21 @@ A single host may serve every role.
 
 See the faire-bids [platform setup](https://neurofedr8.github.io/faire-bids/setup/)
 for details on storage and runners.
+
+
+### Starting the site runners:
+
+Now that we have created the runners config, we can start these either:
+
+
+- with docker-compose:
+
+```sh
+cd /srv/faire-runners && docker compose up -d
+```
+
+- or with apptainer:
+
+```
+TODO: create a container that ships gitlab-runner with the apptainer-slurm runtime. 
+```
