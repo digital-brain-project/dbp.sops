@@ -18,3 +18,9 @@ OUTPUT_FILE = docs/changes.md
 # Target: Update the changelog
 update_changelog:
 	$(GIT_CHANGELOG) -bTr --sections $(SECTION_LIST) -c $(COMMIT_CONVENTION) -t $(CHANGELIST_TEMPLATE) -o $(OUTPUT_FILE)
+
+# Target: Serve the documentation locally with live reload
+serve:
+	mkdocs serve
+
+.PHONY: update_changelog serve
