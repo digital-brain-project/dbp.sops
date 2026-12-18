@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -69,7 +69,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -736,6 +736,34 @@
   
   
     <li class="md-nav__item">
+      <a href="overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="data-management-setup.html" class="md-nav__link">
         
   
@@ -959,6 +987,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Naming on the MRI console: ReproIn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#participant-name-on-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Participant name on the console
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1241,6 +1286,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Naming on the MRI console: ReproIn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#participant-name-on-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Participant name on the console
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1324,10 +1386,15 @@
 <h3 id="tasks">Tasks<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h3>
 <p>For each task we need to decide a short name (eg. <code>task-baba</code>). </p>
 <h3 id="run">Run<a class="headerlink" href="#run" title="Permanent link">&para;</a></h3>
-<p>Run are incremented for each task  <code>run-1</code>, .. <code>run-n</code></p>
+<p>Runs are incremented for each task, 2-zero-padded: <code>run-01</code>, .. <code>run-nn</code></p>
 <h2 id="naming-on-the-mri-console-reproin">Naming on the MRI console: ReproIn<a class="headerlink" href="#naming-on-the-mri-console-reproin" title="Permanent link">&para;</a></h2>
 <p>Use <a href="https://npacore.github.io/reproin-namer/">reproin-namer</a> to build the name</p>
 <p>In fMRI the pattern is  <code>func-bold_task-&lt;task_name&gt;_run-&lt;run_id&gt;</code> ,  eg. <code>func-bold_task-baba_run-01</code>.</p>
+<h3 id="participant-name-on-the-console">Participant name on the console<a class="headerlink" href="#participant-name-on-the-console" title="Permanent link">&para;</a></h3>
+<p>The participant name (DICOM <code>PatientName</code>) must be <code>sub-&lt;subject&gt;_ses-&lt;session&gt;</code>, e.g.
+<code>sub-bc01_ses-001</code>, with the suffix <code>_pilot</code> for a pilot session (<code>sub-bc99_ses-001_pilot</code>).
+<a href="data-indexing.html">Data indexing</a> reads the subject and session from it: a different name lands
+the data in the wrong session.</p>
 <h2 id="behavioral-data">Behavioral data:<a class="headerlink" href="#behavioral-data" title="Permanent link">&para;</a></h2>
 <p>Task software should output BIDS-valid event files `sub-<sub-id>_ses-<ses-id>_task-<task_name>_run-<run_id>_events.tsv.
 These event files, can reference other files in their specific column, relative to the events file path.</p>

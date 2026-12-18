@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://www.nipreps.org/sops-cookiecutter/data-management/data-management-setup.html">
       
       
-        <link rel="prev" href="../session-design.html">
+        <link rel="prev" href="overview.html">
       
       
         <link rel="next" href="data-indexing.html">
@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -69,7 +69,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -733,6 +733,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -889,7 +917,7 @@
   <a href="#starting-the-site-runners" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Starting the site runners:
+        Starting the site runners
       
     </span>
   </a>
@@ -1233,7 +1261,7 @@
   <a href="#starting-the-site-runners" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Starting the site runners:
+        Starting the site runners
       
     </span>
   </a>
@@ -1263,27 +1291,17 @@
 
 
 <h1 id="data-management-setup">Data management setup<a class="headerlink" href="#data-management-setup" title="Permanent link">&para;</a></h1>
-<p>Each site manages its data with <a href="https://neurofedr8.github.io/faire/">faire</a>, driven by a
-machine-actionable Data Management Plan (ma-DMP) built from the
-<a href="https://neurofedr8.github.io/faire-bids/">faire-bids</a> template collection.
-Orchestration is central, on the DBP GitLab (<a href="https://dbp.fedr8.org">https://dbp.fedr8.org</a>);
-data stays on-site, where the site's GitLab runners process it.</p>
-<pre class="mermaid"><code>flowchart LR
-    inst([scanner, MEG, task PC]) -- faire index --&gt; streams[(sourcedata streams)]
-    streams --&gt; rawbids[(raw BIDS)] --&gt; deriv[(derivatives)]
-    deriv --&gt; study[[study dataset / release]]
-    gitlab -. pipelines .-&gt; runners[site runners]
-    runners -. read/write .-&gt; streams &amp; rawbids &amp; deriv</code></pre>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <h3 id="data-host">Data host<a class="headerlink" href="#data-host" title="Permanent link">&para;</a></h3>
 <p>Data management runs on a <strong>data host</strong> at the site, which holds the data stores and runs the
 runners. It needs:</p>
 <ul>
 <li>Linux with <a href="https://git-scm.com/">git</a>, <a href="https://git-annex.branchable.com/install/">git-annex</a>,
-  <a href="https://docs.docker.com/engine/install/">Docker</a> with Compose, and Apptainer (used by the
-  runners, in privileged containers);</li>
+  and either <a href="https://docs.docker.com/engine/install/">Docker</a> with Compose or Apptainer, to run
+  the runners (see <a href="#3-deploy-the-site-runners">step 3</a>);</li>
 <li>faire, installed with <code>uv tool install git+https://github.com/neurofedr8/faire</code>;</li>
-<li>storage space for the two stores described in <a href="#1-bootstrap-the-sites-dmp">step 1</a>; that storage need to be persistent, redundant and ideally backed-up.</li>
+<li>storage space for the two stores described in <a href="#1-bootstrap-the-sites-dmp">step 1</a>; this
+  storage must be persistent, redundant and ideally backed up;</li>
 <li>network access to <a href="https://dbp.fedr8.org">dbp.fedr8.org</a> and, for the release,
   huggingface.co, and to the instruments (or their receivers, see <a href="data-indexing.html">indexing</a>).</li>
 </ul>
@@ -1293,7 +1311,7 @@ non-interactive (key-based) SSH access to the stores.</p>
 <h3 id="accounts-and-tokens">Accounts and tokens<a class="headerlink" href="#accounts-and-tokens" title="Permanent link">&para;</a></h3>
 <p>On <a href="https://dbp.fedr8.org">dbp.fedr8.org</a>:</p>
 <ul>
-<li>the site's root group, <code>digital-brain-project/&lt;site&gt;</code> (created by an admin);</li>
+<li>the site's root group, <code>digital-brain-project/site-&lt;acronym&gt;</code>, with the site <a href="naming.html#site">acronym</a> (created by an admin);</li>
 <li>a group access token with the <code>api</code> scope and the Owner role (<code>create_runner</code> scope as well to
   register the runners), exported as <code>FAIRE_GITLAB_TOKEN</code>.</li>
 </ul>
@@ -1307,7 +1325,7 @@ derivatives, storage, release) and writes a validated first ma-DMP:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>faire<span class="w"> </span>bootstrap<span class="w"> </span>https://github.com/neurofedr8/faire-bids.git<span class="w"> </span>dmp.json
 </span></code></pre></div>
 <p>or alternatively with apptainer:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>apptainer<span class="w"> </span>run<span class="w"> </span>docker://ghcr.io/neurofedr8/faire:latest<span class="w"> </span>https://github.com/neurofedr8/faire-bids.git<span class="w"> </span>dmp.json
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>apptainer<span class="w"> </span>run<span class="w"> </span>docker://ghcr.io/neurofedr8/faire:latest<span class="w"> </span>https://github.com/neurofedr8/faire-bids.git<span class="w"> </span>bootstrap<span class="w"> </span>dmp.json
 </span></code></pre></div>
 <table>
 <thead>
@@ -1327,7 +1345,7 @@ derivatives, storage, release) and writes a validated first ma-DMP:</p>
 </tr>
 <tr>
 <td>instruments</td>
-<td><code>&lt;instrument id&gt;@&lt;site&gt;</code>; for MRI, <code>ManufacturerModelName</code> + <code>DeviceSerialNumber</code> (e.g. <code>Prisma166193@BC</code>)</td>
+<td><code>&lt;instrument id&gt;@&lt;acronym&gt;</code>; for MRI, <code>ManufacturerModelName</code> + <code>DeviceSerialNumber</code> (e.g. <code>Prisma166193@bc</code>)</td>
 </tr>
 <tr>
 <td>session sets</td>
@@ -1343,7 +1361,7 @@ derivatives, storage, release) and writes a validated first ma-DMP:</p>
 </tr>
 <tr>
 <td>public release URL</td>
-<td><code>https://huggingface.co/datasets/digital-brain-project/&lt;site&gt;.{dataset_id}</code>, with <code>&lt;site&gt;</code> the short site acronym; type <code>{dataset_id}</code> literally, faire replaces it by each dataset's name (<code>bids</code>, <code>fmriprep</code>, ...)</td>
+<td><code>https://huggingface.co/datasets/digital-brain-project/&lt;acronym&gt;.{dataset_id}</code>, with <code>&lt;acronym&gt;</code> the site acronym; type <code>{dataset_id}</code> literally, faire replaces it by each dataset's name (<code>bids</code>, <code>fmriprep</code>, ...)</td>
 </tr>
 </tbody>
 </table>
@@ -1362,7 +1380,7 @@ the items are refused. Read it from any DICOM file of the scanner:</p>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="s">print(clean(ds.ManufacturerModelName) + clean(ds.DeviceSerialNumber))</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s">PY</span>
 </span></code></pre></div>
-<p>For a Prisma with serial number 166193 this prints <code>Prisma166193</code>: answer <code>Prisma166193@&lt;site&gt;</code>.</p>
+<p>For a Prisma with serial number 166193 this prints <code>Prisma166193</code>: answer <code>Prisma166193@&lt;acronym&gt;</code> (the site acronym is lowercase, see <a href="naming.html#site">naming</a>).</p>
 <p>Answers are kept in <code>dmp.answers.yml</code>; rerun the same command to resume. Then edit <code>dmp.json</code>
 (replace any <code>TODO</code> / <code>example.org</code> value) and check it:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>faire<span class="w"> </span>validate<span class="w"> </span>dmp.json
@@ -1372,11 +1390,11 @@ the items are refused. Read it from any DICOM file of the scanner:</p>
 derivatives, study dataset) under the site group, with protected branches and CI:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FAIRE_GITLAB_TOKEN</span><span class="o">=</span>&lt;token&gt;
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>faire<span class="w"> </span>init<span class="w"> </span>dmp.json<span class="w"> </span>--platform<span class="w"> </span>gitlab<span class="w"> </span>--platform-url<span class="w"> </span>https://dbp.fedr8.org<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>--group<span class="w"> </span>digital-brain-project/&lt;site&gt;<span class="w"> </span>--workdir<span class="w"> </span>./&lt;site&gt;-faire<span class="w"> </span>--dry-run
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>--group<span class="w"> </span>digital-brain-project/site-&lt;acronym&gt;<span class="w"> </span>--workdir<span class="w"> </span>./&lt;acronym&gt;-faire<span class="w"> </span>--dry-run
 </span></code></pre></div>
 <p>or alternatively with apptainer:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>apptainer<span class="w"> </span>run<span class="w"> </span>-B<span class="w"> </span>/path/to/storage<span class="w"> </span>docker://ghcr.io/neurofedr8/faire:latest<span class="w"> </span>init<span class="w"> </span>dmp.json<span class="w"> </span>--platform<span class="w"> </span>gitlab<span class="w"> </span>--platform-url<span class="w"> </span>https://dbp.fedr8.org<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--group<span class="w"> </span>digital-brain-project/&lt;site&gt;<span class="w"> </span>--workdir<span class="w"> </span>./&lt;site&gt;-faire<span class="w"> </span>--dry-run
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--group<span class="w"> </span>digital-brain-project/site-&lt;acronym&gt;<span class="w"> </span>--workdir<span class="w"> </span>./&lt;acronym&gt;-faire<span class="w"> </span>--dry-run
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -1413,19 +1431,32 @@ again to reconcile the projects with the plan.</p>
 </tr>
 </tbody>
 </table>
+<p><code>faire runners</code> (step 3) also creates the group variable <code>COMMAND_OPTIONS_SBATCH</code>, the default
+<code>sbatch</code> options of the jobs, when you run the runners through Slurm and the group has none. It
+never overwrites an existing value; add your <code>--partition</code> or <code>--account</code> there.</p>
 <h2 id="3-deploy-the-site-runners">3. Deploy the site runners<a class="headerlink" href="#3-deploy-the-site-runners" title="Permanent link">&para;</a></h2>
-<p>The runners do all the work on data, so they run on-site, next to the storage.
-<code>faire runners</code> renders a Docker Compose deployment for one host and registers its runners in
-the site group:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FAIRE_GITLAB_TOKEN</span><span class="o">=</span>&lt;group<span class="w"> </span>access<span class="w"> </span>token&gt;
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>faire<span class="w"> </span>runners<span class="w"> </span>https://github.com/neurofedr8/faire-bids.git<span class="w"> </span>/srv/faire-runners<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>--platform<span class="w"> </span>gitlab<span class="w"> </span>--platform-url<span class="w"> </span>https://dbp.fedr8.org<span class="w"> </span>--group<span class="w"> </span>digital-brain-project/&lt;site&gt;
+<p>The runners do all the work on data, so they run on the data host, next to the storage.
+<code>faire runners</code> renders their deployment for one host and registers them in the site group. It
+asks which roles the host serves, the name of the host and the paths of the stores, and renders
+two ways of running them (see <a href="#starting-the-site-runners">below</a>); use one.</p>
+<p>Choose where to keep the runners' configuration:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GITLAB_RUNNER_CONFIG_PATH</span><span class="o">=</span>/srv/faire-runners
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>$GITLAB_RUNNER_CONFIG_PATH</code> holds the runner tokens: keep it out of git, readable by its
+owner only. Whoever reaches the Docker socket controls the host; give <code>sensitive-runner</code> a
+host of its own when possible.</p>
+</div>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FAIRE_GITLAB_TOKEN</span><span class="o">=</span>&lt;group<span class="w"> </span>access<span class="w"> </span>token&gt;
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>faire<span class="w"> </span>runners<span class="w"> </span>https://github.com/neurofedr8/faire-bids.git<span class="w"> </span><span class="si">${</span><span class="nv">GITLAB_RUNNER_CONFIG_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>--platform<span class="w"> </span>gitlab<span class="w"> </span>--platform-url<span class="w"> </span>https://dbp.fedr8.org<span class="w"> </span>--group<span class="w"> </span>digital-brain-project/site-&lt;acronym&gt;
 </span></code></pre></div>
 <p>or alternatively with apptainer:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>apptainer<span class="w"> </span>run<span class="w"> </span>-B<span class="w"> </span>/path/to/storage<span class="w"> </span>docker://ghcr.io/neurofedr8/faire:latest<span class="w"> </span>runners<span class="w"> </span>https://github.com/neurofedr8/faire-bids.git<span class="w"> </span>/srv/faire-runners<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--platform<span class="w"> </span>gitlab<span class="w"> </span>--platform-url<span class="w"> </span>https://dbp.fedr8.org<span class="w"> </span>--group<span class="w"> </span>digital-brain-project/&lt;site&gt;
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>apptainer<span class="w"> </span>run<span class="w"> </span>-B<span class="w"> </span><span class="si">${</span><span class="nv">GITLAB_RUNNER_CONFIG_PATH</span><span class="si">}</span><span class="w"> </span>docker://ghcr.io/neurofedr8/faire:latest<span class="w"> </span>runners<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>https://github.com/neurofedr8/faire-bids.git<span class="w"> </span><span class="si">${</span><span class="nv">GITLAB_RUNNER_CONFIG_PATH</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span>--platform<span class="w"> </span>gitlab<span class="w"> </span>--platform-url<span class="w"> </span>https://dbp.fedr8.org<span class="w"> </span>--group<span class="w"> </span>digital-brain-project/site-&lt;acronym&gt;
 </span></code></pre></div>
-<p>It asks which roles the host serves, and the paths of the stores:</p>
 <table>
 <thead>
 <tr>
@@ -1462,27 +1493,29 @@ the site group:</p>
 </tr>
 </tbody>
 </table>
-<p>A single host may serve every role.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><code>/srv/faire-runners</code> holds the runner tokens: keep it out of git, readable by its owner only.
-Whoever reaches the Docker socket controls the host; give <code>sensitive-runner</code> a host of its
-own when possible.</p>
-</div>
-<p>See the faire-bids <a href="https://neurofedr8.github.io/faire-bids/setup/">platform setup</a>
-for details on storage and runners.</p>
-<h3 id="starting-the-site-runners">Starting the site runners:<a class="headerlink" href="#starting-the-site-runners" title="Permanent link">&para;</a></h3>
-<p>Now that we have created the runners config, we can start these either:</p>
-<ul>
-<li>with docker-compose:</li>
-</ul>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">cd</span><span class="w"> </span>/srv/faire-runners<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<p>A single host may serve every role. See the faire-bids
+<a href="https://neurofedr8.github.io/faire-bids/setup/">platform setup</a> for details on storage and
+runners.</p>
+<h3 id="starting-the-site-runners">Starting the site runners<a class="headerlink" href="#starting-the-site-runners" title="Permanent link">&para;</a></h3>
+<p><strong>With Docker</strong>: the jobs run in privileged containers.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">GITLAB_RUNNER_CONFIG_PATH</span><span class="si">}</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </span></code></pre></div>
+<p><strong>With Apptainer</strong> (e.g. an HPC login node): a custom executor runs each job in an Apptainer
+container, through Slurm if you answered <code>apptainer_slurm</code> (only the heavy jobs, those of
+<code>sensitive-runner</code> and <code>preproc-runner</code>; the other runners stay on the host). It needs:</p>
 <ul>
-<li>or with apptainer:</li>
+<li>Apptainer (<code>install-apptainer.sh</code>, in the runners directory, installs it without root);</li>
+<li>the scripts of <code>gitlab-ci-custom-executor-slurm-enroot_apptainer</code> in <code>/opt/apptainer-runner/src</code>;</li>
+<li>a work directory for its cache and workspace (the <code>apptainer_workdir</code> answer).</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>TODO: create a container that ships gitlab-runner with the apptainer-slurm runtime. 
+<p>Then start the runners, which run from the <code>faire:latest-runner</code> image with the host's Slurm
+client bound in:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">GITLAB_RUNNER_CONFIG_PATH</span><span class="si">}</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>bash<span class="w"> </span>start_runner_slurm_apptainer.sh
 </span></code></pre></div>
+<p>The script finds <code>sbatch</code> in the <code>PATH</code> (or <code>SLURM_BIN_DIR</code>) and exits without it: on a host
+without Slurm, start the runners yourself with
+<code>gitlab-runner run --config config.apptainer.toml</code>.</p>
 
 
 
