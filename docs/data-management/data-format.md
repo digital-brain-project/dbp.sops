@@ -237,7 +237,7 @@ metadata where identifiers hide.
     removed or shifted is any absolute wall-clock date/time that records
     *when* a participant was scanned.
 
-- **Subject IDs** — study-assigned pseudonyms only (e.g. `sub-W01`). Never names,
+- **Subject IDs** — study-assigned pseudonyms only (e.g. `sub-bc01`). Never names,
   initials, MRN, or date of birth. See [naming conventions](naming.md).
 - **Wall-clock dates/times** — remove, or consistently date-shift per
   subject:
