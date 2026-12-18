@@ -55,9 +55,12 @@ than the `git-only-runner` must be where the URL of the local data storage is ac
 ### Recurrent operations
 
 - **Index the raw data** of each sample (session) as it is acquired, manually or from a data
-  receiver: `faire index https://dbp.fedr8.org/digital-brain-project/site-<acronym>/sourcedata/<stream>/<instance>.git <directory>`
+  receiver: `faire index https://dbp.fedr8.org/digital-brain-project/site-<acronym>/sourcedata/<stream>/<instrument>.git <directory>`
   (see [data indexing](data-indexing.md)).
 - **Review the sessions** converted and checked by the pipelines on the GitLab, then merge them
-  (see [data curation](data-curation.md) and [quality assessment and control](qa-qc.md)).
+  (see [data curation](data-curation.md) and [quality assessment and control](qa-qc.md); the
+  conversion rules and checks are described in the faire-bids
+  [conversion and checks](https://neurofedr8.github.io/faire-bids/conversion/) page).
 - **Follow the derivatives** (fMRIPrep, ...) that are processed from the merged sessions
-  (see [preprocessing](preprocessing.md)).
+  (see [preprocessing](preprocessing.md); the pipelines are described in the faire-bids
+  [derivatives](https://neurofedr8.github.io/faire-bids/derivatives/) page).
