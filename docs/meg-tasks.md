@@ -13,7 +13,6 @@ As of the 2026-12-17, the following programs are available:
 | MEG-spatial-working-memory | 5.9–6.5 min (RT 0.5–1.5 s)               | 6.9 min       |
 | MEG-visual-search          | ≈4.7 min (RT ≈1 s)                       | 8.0 min       |
 | MEG-verbal-working-memory  | 5.5–6.2 min (RT 0.5–1.5 s)               | 7.5 min       |
-| MEG-theory-of-mind         | 8–9 min                                  | 9.2 min       |
 | MEG-movie                  | 4.0 min                                  | 4.0 min       |
 | MEG-Intuitive-Physics      | 8.2 min                                  | 8.4 min       |
 | MEG-Mental-Rotation        | ≈5.4 min (RT 2–3 s)                      | 9.6 min       |
