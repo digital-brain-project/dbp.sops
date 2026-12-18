@@ -1266,12 +1266,15 @@ than the <code>git-only-runner</code> must be where the URL of the local data st
 <h3 id="recurrent-operations">Recurrent operations<a class="headerlink" href="#recurrent-operations" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Index the raw data</strong> of each sample (session) as it is acquired, manually or from a data
-  receiver: <code>faire index https://dbp.fedr8.org/digital-brain-project/site-&lt;acronym&gt;/sourcedata/&lt;stream&gt;/&lt;instance&gt;.git &lt;directory&gt;</code>
+  receiver: <code>faire index https://dbp.fedr8.org/digital-brain-project/site-&lt;acronym&gt;/sourcedata/&lt;stream&gt;/&lt;instrument&gt;.git &lt;directory&gt;</code>
   (see <a href="data-indexing.html">data indexing</a>).</li>
 <li><strong>Review the sessions</strong> converted and checked by the pipelines on the GitLab, then merge them
-  (see <a href="data-curation.html">data curation</a> and <a href="qa-qc.html">quality assessment and control</a>).</li>
+  (see <a href="data-curation.html">data curation</a> and <a href="qa-qc.html">quality assessment and control</a>; the
+  conversion rules and checks are described in the faire-bids
+  <a href="https://neurofedr8.github.io/faire-bids/conversion/">conversion and checks</a> page).</li>
 <li><strong>Follow the derivatives</strong> (fMRIPrep, ...) that are processed from the merged sessions
-  (see <a href="preprocessing.html">preprocessing</a>).</li>
+  (see <a href="preprocessing.html">preprocessing</a>; the pipelines are described in the faire-bids
+  <a href="https://neurofedr8.github.io/faire-bids/derivatives/">derivatives</a> page).</li>
 </ul>
 
 
