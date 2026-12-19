@@ -9,8 +9,8 @@
     ---
 
     Raw data from the instruments cannot leave the site. De-identified data often have to stay
-    local too, until legal clearance for an external transfer. This calls for a federated
-    solution that gives central observability of the data collection without access to the data.
+    local too, until legal clearance for an external transfer. A federated
+    solution gives central observability of the data collection without access to the data.
 
 -   :material-lock-question:{ .lg .middle } **"As open as possible, as closed as necessary"**
 
