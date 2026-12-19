@@ -1305,7 +1305,8 @@ data stays on-site, where the site's GitLab runners process it.</p>
     streams --&gt; rawbids[(raw BIDS)] --&gt; deriv[(derivatives)]
     deriv --&gt; study[[study dataset / release]]
     gitlab -. pipelines .-&gt; runners[site runners]
-    runners -. read/write .-&gt; streams &amp; rawbids &amp; deriv</code></pre>
+    runners -. read/write .-&gt; streams &amp; rawbids &amp; deriv
+    rawbids &amp; deriv --&gt; repo[(external repository)]</code></pre>
 <h2 id="what-the-site-has-to-do">What the site has to do<a class="headerlink" href="#what-the-site-has-to-do" title="Permanent link">&para;</a></h2>
 <p>All the steps are detailed in the <a href="data-management-setup.html">setup</a>.</p>
 <h3 id="create-a-data-management-plan-dmp">Create a data management plan (DMP)<a class="headerlink" href="#create-a-data-management-plan-dmp" title="Permanent link">&para;</a></h3>
