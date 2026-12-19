@@ -818,17 +818,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#goals-of-the-federated-data-management-infrastructure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Goals of the federated data management infrastructure
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#what-the-site-has-to-do" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1178,17 +1167,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#goals-of-the-federated-data-management-infrastructure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Goals of the federated data management infrastructure
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#what-the-site-has-to-do" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1271,15 +1249,28 @@
 <div class="grid cards">
 <ul>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68zm-13 5-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg></span> <strong>Quality at scale</strong></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"/></svg></span> <strong>Sensitive data stay local</strong></p>
 <hr />
-<p>Keeping data quality high and consistent is hard with many instruments on many sites.</p>
+<p>Raw data from the instruments cannot leave the site. De-identified data often have to stay
+local too, until legal clearance for an external transfer. A federated
+solution gives central observability of the data collection without access to the data.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5m0 1.9c1.71 0 3.1 1.39 3.1 3.1v2H8.9V6c0-1.71 1.39-3.1 3.1-3.1m.19 7.6c.94 0 1.69.21 2.23.62q.81.63.81 1.68c0 .44-.15.83-.44 1.2-.29.36-.67.64-1.13.85-.26.15-.43.3-.52.47-.09.18-.14.4-.14.68h-2c0-.5.1-.84.29-1.08.21-.24.55-.52 1.07-.84.26-.14.47-.32.64-.54.14-.21.22-.46.22-.74 0-.3-.09-.52-.27-.69-.18-.18-.45-.26-.76-.26-.27 0-.49.07-.69.21-.16.14-.26.35-.26.63H9.27c-.05-.69.23-1.29.78-1.65.54-.36 1.25-.54 2.14-.54M11 17h2v2h-2z"/></svg></span> <strong>"As open as possible, as closed as necessary"</strong></p>
+<hr />
+<p>When the data cannot be shared publicly, in whole or in part, rich non-identifiable
+metadata can still be shared at the file level.</p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.06 13c-1.86 0-3.42 1.33-3.82 3.1-.95-.41-1.82-.3-2.48-.01C10.35 14.31 8.79 13 6.94 13 4.77 13 3 14.79 3 17s1.77 4 3.94 4c2.06 0 3.74-1.62 3.9-3.68.34-.24 1.23-.69 2.32.02.18 2.05 1.84 3.66 3.9 3.66 2.17 0 3.94-1.79 3.94-4s-1.77-4-3.94-4M6.94 19.86c-1.56 0-2.81-1.28-2.81-2.86s1.26-2.86 2.81-2.86c1.56 0 2.81 1.28 2.81 2.86s-1.25 2.86-2.81 2.86m10.12 0c-1.56 0-2.81-1.28-2.81-2.86s1.25-2.86 2.81-2.86 2.82 1.28 2.82 2.86-1.27 2.86-2.82 2.86M22 10.5H2V12h20zm-6.47-7.87c-.22-.49-.78-.75-1.31-.58L12 2.79l-2.23-.74-.05-.01c-.53-.15-1.09.13-1.29.64L6 9h12l-2.44-6.32z"/></svg></span> <strong>Anonymization</strong></p>
 <hr />
 <p>Acquisition dates, or proxies for them, can hide in file formats, metadata and filesystem
 timestamps. Removing them takes strict, automated checks.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68zm-13 5-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg></span> <strong>Quality at scale</strong></p>
+<hr />
+<p>Keeping data quality high and consistent is hard with many instruments on many sites.</p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 0 1-6-6c0-1 .25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12a8 8 0 0 0 8 8v3l4-4-4-4m0-11V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12a8 8 0 0 0-8-8"/></svg></span> <strong>Continuous curation</strong></p>
@@ -1293,6 +1284,13 @@ dense neuroimaging is not "set and forget".</p>
 <hr />
 <p>Versioning data and recording which software produced what needs an integrated data layer.
 As tracking can reveal acquisition dates, this layer must also fake commit dates.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23.5 17-5 5-3.5-3.5 1.5-1.5 2 2 3.5-3.5zM6 2a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h7.81c-.36-.62-.61-1.3-.73-2H6V4h7v5h5v4.08c.33-.05.67-.08 1-.08.34 0 .67.03 1 .08V8l-6-6M8 12v2h8v-2m-8 4v2h5v-2Z"/></svg></span> <strong>Data management plan</strong></p>
+<hr />
+<p>Funders and open-science policies require a structured data management plan. Here it is
+machine-actionable: it drives the infrastructure and documents where the data flows over
+its lifecycle.</p>
 </li>
 </ul>
 </div>
@@ -1308,14 +1306,6 @@ data stays on-site, where the site's GitLab runners process it.</p>
     deriv --&gt; study[[study dataset / release]]
     gitlab -. pipelines .-&gt; runners[site runners]
     runners -. read/write .-&gt; streams &amp; rawbids &amp; deriv</code></pre>
-<h2 id="goals-of-the-federated-data-management-infrastructure">Goals of the federated data management infrastructure<a class="headerlink" href="#goals-of-the-federated-data-management-infrastructure" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Keep the raw and sensitive data local.</li>
-<li>Keep all data local until they have been reviewed and released.</li>
-<li>Give observability of the data collection process.</li>
-<li>Process the data continuously.</li>
-<li>Enable central support on data curation without access to the data.</li>
-</ul>
 <h2 id="what-the-site-has-to-do">What the site has to do<a class="headerlink" href="#what-the-site-has-to-do" title="Permanent link">&para;</a></h2>
 <p>All the steps are detailed in the <a href="data-management-setup.html">setup</a>.</p>
 <h3 id="create-a-data-management-plan-dmp">Create a data management plan (DMP)<a class="headerlink" href="#create-a-data-management-plan-dmp" title="Permanent link">&para;</a></h3>
