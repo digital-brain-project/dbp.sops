@@ -10,13 +10,6 @@
 
     Keeping data quality high and consistent is hard with many instruments on many sites.
 
--   :material-incognito:{ .lg .middle } **Anonymization**
-
-    ---
-
-    Acquisition dates, or proxies for them, can hide in file formats, metadata and filesystem
-    timestamps. Removing them takes strict, automated checks.
-
 -   :material-sync:{ .lg .middle } **Continuous curation**
 
     ---
@@ -31,6 +24,27 @@
 
     Versioning data and recording which software produced what needs an integrated data layer.
     As tracking can reveal acquisition dates, this layer must also fake commit dates.
+
+-   :material-file-document-check-outline:{ .lg .middle } **Data Management Plan**
+
+    ---
+
+    Funding agency and open-science require reporting data management practice in a structured plan.
+
+-   :material-incognito:{ .lg .middle } **Anonymization**
+
+    ---
+
+    Acquisition dates, or proxies for them, can hide in file formats, metadata and filesystem
+    timestamps. Removing them takes strict, automated checks.
+
+-   :material-domain:{ .lg .middle } **Sensitive data have to stay local**
+
+    ---
+
+    Sensitive data, raw directly out of the instruments can't leave the building.
+    Often de-identified data have to stay local initially until legal clear external transfer.
+    Centralized data management cannot support continuous data curation from the start with these constraints.
 
 </div>
 
@@ -50,14 +64,6 @@ flowchart LR
     gitlab{{dbp.fedr8.org}} -. pipelines .-> runners[site runners]
     runners -. read/write .-> streams & rawbids & deriv
 ```
-
-## Goals of the federated data management infrastructure
-
-- Keep the raw and sensitive data local.
-- Keep all data local until they have been reviewed and released.
-- Give observability of the data collection process.
-- Process the data continuously.
-- Enable central support on data curation without access to the data.
 
 ## What the site has to do
 
