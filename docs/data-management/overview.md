@@ -1,5 +1,14 @@
 # Overview
 
+## Rationale:
+
+- Making good quality and robust data is challenging, even so more with many instruments, on many sites.
+- Properly anonymizing data is difficult: it requires strict checks (eg. dates of acquisition (DoAs), or proxy of DoAs can be hidden in file formats, metadata, filesystem).
+- Curating data, while the team is busy with dense acquisition schedule, troubleshooting of instruments etc. is often delayed, while doing it continuously can detects errors, help fix these while it is fresh in memory and improve operating procedure. Dense-neuroimaging is not a one-time set-and-go, it must adopt agile strategy to continuously improve methods.
+- Properly versioning data and tracking software execution requires an integrated data layer. Tracking also clashes with anonymization when running continuous data curation, we need a data layer that support faking date of commit/records.
+
+## Suggested infrastructure
+
 Each site manages its data with [faire](https://neurofedr8.github.io/faire/), driven by a
 machine-actionable Data Management Plan (ma-DMP) built from the
 [faire-bids](https://neurofedr8.github.io/faire-bids/) template collection.
