@@ -72,6 +72,7 @@ flowchart LR
     deriv --> study[[study dataset / release]]
     gitlab{{dbp.fedr8.org}} -. pipelines .-> runners[site runners]
     runners -. read/write .-> streams & rawbids & deriv
+    rawbids & deriv --> repo[(external repository)]
 ```
 
 ## What the site has to do
