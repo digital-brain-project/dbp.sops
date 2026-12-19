@@ -9,8 +9,14 @@
     ---
 
     Raw data from the instruments cannot leave the site. De-identified data often have to stay
-    local too, until legal clearance for an external transfer. Central support must therefore
-    work without access to the data.
+    local too, until legal clearance for an external transfer. This requires a decentralized federated solution that gives observability of the data without access to it.
+
+-   :material-lock-question:{ .lg .middle } **"As open as possible, as closed as necessary"**
+
+    ---
+
+    If you can't share all/part of the data publicly, you can publicly share rich non-identifiable metadata at the file level.
+
 
 -   :material-incognito:{ .lg .middle } **Anonymization**
 
@@ -45,7 +51,7 @@
     ---
 
     Funders and open-science policies require a structured data management plan. Here it is
-    machine-actionable and drives the infrastructure.
+    machine-actionable and drives the infrastructure, and maps where data is flowing during it's lifecycle.
 
 </div>
 
