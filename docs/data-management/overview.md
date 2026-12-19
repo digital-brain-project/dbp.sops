@@ -1,11 +1,38 @@
 # Overview
 
-## Rationale:
+## Rationale
 
-- Making good quality and robust data is challenging, even so more with many instruments, on many sites.
-- Properly anonymizing data is difficult: it requires strict checks (eg. dates of acquisition (DoAs), or proxy of DoAs can be hidden in file formats, metadata, filesystem).
-- Curating data, while the team is busy with dense acquisition schedule, troubleshooting of instruments etc. is often delayed, while doing it continuously can detects errors, help fix these while it is fresh in memory and improve operating procedure. Dense-neuroimaging is not a one-time set-and-go, it must adopt agile strategy to continuously improve methods.
-- Properly versioning data and tracking software execution requires an integrated data layer. Tracking also clashes with anonymization when running continuous data curation, we need a data layer that support faking date of commit/records.
+<div class="grid cards" markdown>
+
+-   :material-check-decagram:{ .lg .middle } **Quality at scale**
+
+    ---
+
+    Keeping data quality high and consistent is hard with many instruments on many sites.
+
+-   :material-incognito:{ .lg .middle } **Anonymization**
+
+    ---
+
+    Acquisition dates, or proxies for them, can hide in file formats, metadata and filesystem
+    timestamps. Removing them takes strict, automated checks.
+
+-   :material-sync:{ .lg .middle } **Continuous curation**
+
+    ---
+
+    Curation falls behind when the team is busy acquiring and troubleshooting. Doing it
+    continuously catches errors while they are fresh in memory and improves the procedures:
+    dense neuroimaging is not "set and forget".
+
+-   :material-source-branch:{ .lg .middle } **Versioning and provenance**
+
+    ---
+
+    Versioning data and recording which software produced what needs an integrated data layer.
+    As tracking can reveal acquisition dates, this layer must also fake commit dates.
+
+</div>
 
 ## Suggested infrastructure
 
