@@ -24,6 +24,7 @@ nav:
       - Retinotopic localizer: retinotopy.md
     - Session design: session-design.md
     - Data management: # BASILE
+      - Overview: data-management/overview.md
       - Setup: data-management/data-management-setup.md
       - Data indexing: data-management/data-indexing.md
       - Data curation: data-management/data-curation.md
@@ -55,6 +56,7 @@ plugins:
 markdown_extensions:
   - admonition
   - attr_list
+  - md_in_html
   - footnotes
   - toc:
       permalink: true

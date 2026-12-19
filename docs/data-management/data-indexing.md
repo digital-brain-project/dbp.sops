@@ -2,7 +2,7 @@
 
 Indexing adds the files received from an instrument to a **stream instance**: one repository
 per stream and instrument, created by `faire init`, e.g.
-`digital-brain-project/<site>/sourcedata/dicoms/<site>_<instrument id>`. `faire index` stores the content in the
+`digital-brain-project/site-<acronym>/sourcedata/dicoms/<acronym>_<instrument id>`. `faire index` stores the content in the
 site's sensitive store, pushes the history to GitLab, and the push opens (or updates) the
 session for curation (see [Data curation](data-curation.md)).
 
@@ -13,8 +13,8 @@ stream's heuristic, which matches `sub-<subject>_ses-<session>[_pilot]`:
 
 | Stream | Matched against | Example |
 |---|---|---|
-| MRI DICOMs | DICOM `PatientName`, entered at the console | `sub-W01_ses-01` |
-| other streams | the item name | `sub-W01_ses-01/`, `sub-W01_ses-01_pilot.edf` |
+| MRI DICOMs | DICOM `PatientName`, entered at the console | `sub-bc01_ses-001` |
+| other streams | the item name | `sub-bc01_ses-001/`, `sub-bc01_ses-001_pilot.edf` |
 
 The instrument is read from the DICOM headers (MRI) or is the stream's only one; items from
 another instrument are refused. See [Naming conventions](naming.md).
@@ -29,7 +29,7 @@ From any machine of the site that reaches the received files and the sensitive s
 
 ```sh
 export FAIRE_GITLAB_TOKEN=<token allowed to push to the stream>
-faire index https://dbp.fedr8.org/digital-brain-project/<site>/sourcedata/<stream>/<instance>.git \
+faire index https://dbp.fedr8.org/digital-brain-project/site-<acronym>/sourcedata/<stream>/<instance>.git \
     /path/to/a/new/session_data/ --item --dry-run
 ```
 
@@ -45,7 +45,7 @@ storescp --output-directory /data/incoming \
     --sort-on-study-uid study \
     --eostudy-timeout 60 \
     --exec-on-eostudy "faire index --item --clone /data/faire/<instance> \
-        https://dbp.fedr8.org/digital-brain-project/<site>/sourcedata/dicoms/<instance>.git #p" \
+        https://dbp.fedr8.org/digital-brain-project/site-<acronym>/sourcedata/dicoms/<instance>.git #p" \
     <port>
 ```
 

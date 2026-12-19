@@ -27,13 +27,20 @@ For each task we need to decide a short name (eg. `task-baba`).
 
 ### Run
 
-Run are incremented for each task  `run-1`, .. `run-n`
+Runs are incremented for each task, 2-zero-padded: `run-01`, .. `run-nn`
 
 ## Naming on the MRI console: ReproIn
 
 Use [reproin-namer](https://npacore.github.io/reproin-namer/) to build the name
 
 In fMRI the pattern is  `func-bold_task-<task_name>_run-<run_id>` ,  eg. `func-bold_task-baba_run-01`.
+
+### Participant name on the console
+
+The participant name (DICOM `PatientName`) must be `sub-<subject>_ses-<session>`, e.g.
+`sub-bc01_ses-001`, with the suffix `_pilot` for a pilot session (`sub-bc99_ses-001_pilot`).
+[Data indexing](data-indexing.md) reads the subject and session from it: a different name lands
+the data in the wrong session.
 
 ## Behavioral data:
 
