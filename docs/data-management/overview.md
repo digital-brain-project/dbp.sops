@@ -4,6 +4,21 @@
 
 <div class="grid cards" markdown>
 
+-   :material-domain:{ .lg .middle } **Sensitive data stay local**
+
+    ---
+
+    Raw data from the instruments cannot leave the site. De-identified data often have to stay
+    local too, until legal clearance for an external transfer. Central support must therefore
+    work without access to the data.
+
+-   :material-incognito:{ .lg .middle } **Anonymization**
+
+    ---
+
+    Acquisition dates, or proxies for them, can hide in file formats, metadata and filesystem
+    timestamps. Removing them takes strict, automated checks.
+
 -   :material-check-decagram:{ .lg .middle } **Quality at scale**
 
     ---
@@ -25,26 +40,12 @@
     Versioning data and recording which software produced what needs an integrated data layer.
     As tracking can reveal acquisition dates, this layer must also fake commit dates.
 
--   :material-file-document-check-outline:{ .lg .middle } **Data Management Plan**
+-   :material-file-document-check-outline:{ .lg .middle } **Data management plan**
 
     ---
 
-    Funding agency and open-science require reporting data management practice in a structured plan.
-
--   :material-incognito:{ .lg .middle } **Anonymization**
-
-    ---
-
-    Acquisition dates, or proxies for them, can hide in file formats, metadata and filesystem
-    timestamps. Removing them takes strict, automated checks.
-
--   :material-domain:{ .lg .middle } **Sensitive data have to stay local**
-
-    ---
-
-    Sensitive data, raw directly out of the instruments can't leave the building.
-    Often de-identified data have to stay local initially until legal clear external transfer.
-    Centralized data management cannot support continuous data curation from the start with these constraints.
+    Funders and open-science policies require a structured data management plan. Here it is
+    machine-actionable and drives the infrastructure.
 
 </div>
 
