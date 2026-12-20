@@ -102,10 +102,16 @@ flowchart LR
     style public fill:#328f46,stroke:#000,stroke-width:2px,color:#000
 ```
 
-- Instruments data get indexed locally (either manually called or triggered from site-specific data receiver), it pushes the data to a local configured storage and git structure to the hub.
-- The hub orchestrate the conversion and curation pipelines.
-- Locally deployed runners get jobs from the hub: fetch local data, run a container, push back output to the local storage and update git repos on the hub, which triggers next steps.
-- When the release stage is triggered on the hub, data is transferred from local storage to DMP-defined external repositories (private or public accessible).
+- **Index**: the data of the instruments is indexed locally, manually or triggered by a
+  site-specific data receiver, schedule or hook. The content goes to the site's configured storage and the git
+  structure to the hub.
+- **Orchestrate**: the hub orchestrates the conversion and curation pipelines.
+  Light jobs that don't require data can run on central infrastructure.
+- **Run**: runners deployed on-site get their jobs from the hub. They fetch the local data, run a
+  container, write the output to the local storage and update the git repositories on the hub,
+  which triggers the next pipeline steps.
+- **Release**: when the release stage is triggered on the hub, the data is transferred from the
+  local storage to the external repositories defined in the DMP (with private/embargoed or public access).
 
 ## What the site has to do
 
