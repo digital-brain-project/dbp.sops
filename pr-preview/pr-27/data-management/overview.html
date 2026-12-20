@@ -1295,7 +1295,7 @@ its lifecycle.</p>
 </ul>
 </div>
 <h2 id="suggested-infrastructure">Suggested infrastructure<a class="headerlink" href="#suggested-infrastructure" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart LR
+<pre class="mermaid"><code>flowchart TB
     subgraph Site1["🏢 Site 1"]
         instrument1["🧲〰️ Instruments&lt;br/&gt;(e.g. MRI)"]
         compute1["⚙️ compute / indexer *"]
@@ -1308,15 +1308,16 @@ its lifecycle.</p>
         storage2[("🖥️ storage&lt;br/&gt;(e.g. POSIX 💾)")]
     end
 
-    subgraph Hub["☁️ Hub"]
-        gitlab["🦊 GitLab&lt;br/&gt;• private git repositories&lt;br/&gt;• QC and preprocessing reports&lt;br/&gt;• orchestrates the pipelines"]
-        compute_hub["⚙️ light compute&lt;br/&gt;• metadata jobs"]
-    end
-
     subgraph public["☁️ Public repositories"]
         openneuro["OpenNeuro / other"]
         github["GitHub"]
     end
+
+    subgraph Hub["☁️ Hub"]
+        gitlab["🦊 GitLab&lt;br/&gt;• private git repos&lt;br/&gt;• QC &amp; preproc reports&lt;br/&gt;• pipelining"]
+        compute_hub["⚙️ light compute&lt;br/&gt;• metadata jobs"]
+    end
+
 
     instrument1 ==&gt;|"index"| compute1
     instrument2 ==&gt;|"index"| compute2
@@ -1325,7 +1326,7 @@ its lifecycle.</p>
     compute1 &amp; compute2 ==&gt;|"jobs, git repos"| gitlab
     compute_hub ==&gt;|"jobs, git repos"| gitlab
     compute1 &amp; compute2 -.-&gt;|"release data"| openneuro
-    compute_hub -.-&gt;|"release repo"| github
+    gitlab -.-&gt;|"release repo"| github
 
     classDef box fill:#ffffff,stroke:#7f9aa3,stroke-width:1px,color:#1f2d33
     classDef site fill:#dcedf1,stroke:#4c95a6,stroke-width:2px,color:#1f2d33
