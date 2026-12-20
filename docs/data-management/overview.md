@@ -60,7 +60,7 @@
 ## Suggested infrastructure
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Site1["🏢 Site 1"]
         instrument1["🧲〰️ Instruments<br/>(e.g. MRI)"]
         compute1["⚙️ compute / indexer *"]
@@ -73,15 +73,16 @@ flowchart LR
         storage2[("🖥️ storage<br/>(e.g. POSIX 💾)")]
     end
 
-    subgraph Hub["☁️ Hub"]
-        gitlab["🦊 GitLab<br/>• private git repositories<br/>• QC and preprocessing reports<br/>• orchestrates the pipelines"]
-        compute_hub["⚙️ light compute<br/>• metadata jobs"]
-    end
-
     subgraph public["☁️ Public repositories"]
         openneuro["OpenNeuro / other"]
         github["GitHub"]
     end
+
+    subgraph Hub["☁️ Hub"]
+        gitlab["🦊 GitLab<br/>• private git repos<br/>• QC & preproc reports<br/>• pipelining"]
+        compute_hub["⚙️ light compute<br/>• metadata jobs"]
+    end
+
 
     instrument1 ==>|"index"| compute1
     instrument2 ==>|"index"| compute2
@@ -90,7 +91,7 @@ flowchart LR
     compute1 & compute2 ==>|"jobs, git repos"| gitlab
     compute_hub ==>|"jobs, git repos"| gitlab
     compute1 & compute2 -.->|"release data"| openneuro
-    compute_hub -.->|"release repo"| github
+    gitlab -.->|"release repo"| github
 
     classDef box fill:#ffffff,stroke:#7f9aa3,stroke-width:1px,color:#1f2d33
     classDef site fill:#dcedf1,stroke:#4c95a6,stroke-width:2px,color:#1f2d33
