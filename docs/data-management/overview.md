@@ -47,11 +47,11 @@
     Versioning data and recording which software produced what needs an integrated data layer.
     As tracking can reveal acquisition dates, this layer must also fake commit dates.
 
--   :material-file-document-check-outline:{ .lg .middle } **Data management plan**
+-   :material-file-document-check-outline:{ .lg .middle } **Data management plan (DMP)**
 
     ---
 
-    Funders and open-science policies require a structured data management plan. Here it is
+    Funders and open-science policies require a structured DMP. Here it is
     machine-actionable: it drives the infrastructure and documents where the data flows over
     its lifecycle.
 
@@ -59,21 +59,61 @@
 
 ## Suggested infrastructure
 
-Each site manages its data with [faire](https://neurofedr8.github.io/faire/), driven by a
-machine-actionable Data Management Plan (ma-DMP) built from the
-[faire-bids](https://neurofedr8.github.io/faire-bids/) template collection.
-Orchestration is central, on the DBP GitLab ([https://dbp.fedr8.org](https://dbp.fedr8.org));
-data stays on-site, where the site's GitLab runners process it.
-
 ```mermaid
-flowchart LR
-    inst([scanner, MEG, task PC]) -- faire index --> streams[(sourcedata streams)]
-    streams --> rawbids[(raw BIDS)] --> deriv[(derivatives)]
-    deriv --> study[[study dataset / release]]
-    gitlab{{dbp.fedr8.org}} -. pipelines .-> runners[site runners]
-    runners -. read/write .-> streams & rawbids & deriv
-    rawbids & deriv --> repo[(external repository)]
+graph LR
+   subgraph Site2["🏢 Site n"]
+      instrument2["🧠〰️ Instrument (eg. iEEG)"]
+      storage2["🖥️storage (eg. posix 💾) "]
+      compute2["⚙ compute / indexer *"]
+   end
+
+
+      direction TD
+      subgraph Hub["☁️ Hub"]
+         gitlab["🦊 Gitlab <p style="text-align: left;"><br/>1. store:<br/>- private git repositories<br/>- qc|preproc reports<br/>2. orchestrates pipelines</p>"]
+         compute_hub["⚙ light compute<p style="text-align: left;">- metadata jobs</p>"]
+      end
+
+      subgraph public["☁️ Public repo(s)"]
+         openneuro["OpenNeuro/other"]
+         github["github"]
+      end
+
+
+  classDef box fill:#fefefe,stroke#000
+  class instrument1,instrument2,storage1,storage2,compute1,compute2,gitlab,compute_hub,openneuro,github box
+  classDef site fill:#4c95a6,stroke:#000,stroke-width:2px
+  class Site1, Site2 site
+
+   style Hub fill:#e6967a,stroke:#000,stroke-width:4px
+   style gitlab fill:#7a3e28,stroke:#000,stroke-width:2px
+   style public fill:#328f46,stroke:#000,stroke-width:2px
+
+
+   subgraph Site1["🏢 Site 1"]
+      instrument1["🧲〰️ Instruments (eg. MRI)"]
+      storage1["🖥️storage (eg. S3 🪣)"]
+      compute1["⚙ compute / indexer *"]
+   end
+
+   compute1 & compute2 ==>|"job/repos"| gitlab
+   instrument1 ==>|"index 1..*"| compute1
+   instrument2 ==>|"index 1..*"| compute2
+
+   compute1 ==>|"data"| storage1
+   compute2 ==>|"data"| storage2
+   compute_hub ==>|"job/repos"| gitlab
+
+   compute2 ==>|"release data"| openneuro
+   compute_hub ==>|"release repo"| github
+
+
 ```
+
+- Instruments data get indexed locally (either manually called or triggered from site-specific data receiver), it pushes the data to a local configured storage and git structure to the hub.
+- The hub orchestrate the conversion and curation pipelines.
+- Locally deployed runners get jobs from the hub: fetch local data, run a container, push back output to the local storage and update git repos on the hub, which triggers next steps.
+- When the release stage is triggered on the hub, data is transferred from local storage to DMP-defined external repositories (private or public accessible).
 
 ## What the site has to do
 
