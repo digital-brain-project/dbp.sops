@@ -1327,14 +1327,17 @@ its lifecycle.</p>
     compute1 &amp; compute2 -.-&gt;|"release data"| openneuro
     compute_hub -.-&gt;|"release repo"| github
 
-    classDef box fill:#fefefe,stroke:#000,color:#000
-    classDef site fill:#4c95a6,stroke:#000,stroke-width:2px,color:#000
+    classDef box fill:#ffffff,stroke:#7f9aa3,stroke-width:1px,color:#1f2d33
+    classDef site fill:#dcedf1,stroke:#4c95a6,stroke-width:2px,color:#1f2d33
     class instrument1,instrument2,storage1,storage2,compute1,compute2,compute_hub,openneuro,github box
     class Site1,Site2 site
 
-    style Hub fill:#e6967a,stroke:#000,stroke-width:4px,color:#000
-    style gitlab fill:#7a3e28,stroke:#000,stroke-width:2px,color:#fff
-    style public fill:#328f46,stroke:#000,stroke-width:2px,color:#000</code></pre>
+    style Hub fill:#fbe6dc,stroke:#e6967a,stroke-width:2px,color:#1f2d33
+    style gitlab fill:#f6cdbb,stroke:#c9714f,stroke-width:2px,color:#1f2d33
+    style public fill:#dff0e3,stroke:#5aa56e,stroke-width:2px,color:#1f2d33
+
+    linkStyle default stroke:#5b6b73,stroke-width:4px
+    linkStyle 7,8,9 stroke:#2e8b57,stroke-width:4px</code></pre>
 <ul>
 <li><strong>Index</strong>: the data of the instruments is indexed locally, manually or triggered by a
   site-specific data receiver, schedule or hook. The content goes to the site's configured storage and the git
