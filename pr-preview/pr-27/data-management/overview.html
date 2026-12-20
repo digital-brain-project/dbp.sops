@@ -1329,8 +1329,8 @@ its lifecycle.</p>
    end
 
    compute1 &amp; compute2 ==&gt;|"job/repos"| gitlab
-   instrument1 ==&gt;|"index 1..*"| storage1
-   instrument2 ==&gt;|"index 1..*"| storage2
+   instrument1 ==&gt;|"index 1..*"| compute1
+   instrument2 ==&gt;|"index 1..*"| compute2
 
    compute1 ==&gt;|"data"| storage1
    compute2 ==&gt;|"data"| storage2
