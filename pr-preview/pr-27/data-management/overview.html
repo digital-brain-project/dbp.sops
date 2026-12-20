@@ -1295,59 +1295,57 @@ its lifecycle.</p>
 </ul>
 </div>
 <h2 id="suggested-infrastructure">Suggested infrastructure<a class="headerlink" href="#suggested-infrastructure" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>graph LR
-   subgraph Site2["🏢 Site n"]
-      instrument2["🧠〰️ Instrument (eg. iEEG)"]
-      storage2["🖥️storage (eg. posix 💾) "]
-      compute2["⚙ compute / indexer *"]
-   end
+<pre class="mermaid"><code>flowchart LR
+    subgraph Site1["🏢 Site 1"]
+        instrument1["🧲〰️ Instruments&lt;br/&gt;(e.g. MRI)"]
+        compute1["⚙️ compute / indexer *"]
+        storage1[("🖥️ storage&lt;br/&gt;(e.g. S3 🪣)")]
+    end
 
+    subgraph Site2["🏢 Site n"]
+        instrument2["🧠〰️ Instruments&lt;br/&gt;(e.g. iEEG)"]
+        compute2["⚙️ compute / indexer *"]
+        storage2[("🖥️ storage&lt;br/&gt;(e.g. POSIX 💾)")]
+    end
 
-      direction TD
-      subgraph Hub["☁️ Hub"]
-         gitlab["🦊 Gitlab &lt;p style="text-align: left;"&gt;&lt;br/&gt;1. store:&lt;br/&gt;- private git repositories&lt;br/&gt;- qc|preproc reports&lt;br/&gt;2. orchestrates pipelines&lt;/p&gt;"]
-         compute_hub["⚙ light compute&lt;p style="text-align: left;"&gt;- metadata jobs&lt;/p&gt;"]
-      end
+    subgraph Hub["☁️ Hub"]
+        gitlab["🦊 GitLab&lt;br/&gt;• private git repositories&lt;br/&gt;• QC and preprocessing reports&lt;br/&gt;• orchestrates the pipelines"]
+        compute_hub["⚙️ light compute&lt;br/&gt;• metadata jobs"]
+    end
 
-      subgraph public["☁️ Public repo(s)"]
-         openneuro["OpenNeuro/other"]
-         github["github"]
-      end
+    subgraph public["☁️ Public repositories"]
+        openneuro["OpenNeuro / other"]
+        github["GitHub"]
+    end
 
+    instrument1 ==&gt;|"index"| compute1
+    instrument2 ==&gt;|"index"| compute2
+    compute1 ==&gt;|"data"| storage1
+    compute2 ==&gt;|"data"| storage2
+    compute1 &amp; compute2 ==&gt;|"jobs, git repos"| gitlab
+    compute_hub ==&gt;|"jobs, git repos"| gitlab
+    compute1 &amp; compute2 -.-&gt;|"release data"| openneuro
+    compute_hub -.-&gt;|"release repo"| github
 
-  classDef box fill:#fefefe,stroke#000
-  class instrument1,instrument2,storage1,storage2,compute1,compute2,gitlab,compute_hub,openneuro,github box
-  classDef site fill:#4c95a6,stroke:#000,stroke-width:2px
-  class Site1, Site2 site
+    classDef box fill:#fefefe,stroke:#000,color:#000
+    classDef site fill:#4c95a6,stroke:#000,stroke-width:2px,color:#000
+    class instrument1,instrument2,storage1,storage2,compute1,compute2,compute_hub,openneuro,github box
+    class Site1,Site2 site
 
-   style Hub fill:#e6967a,stroke:#000,stroke-width:4px
-   style gitlab fill:#7a3e28,stroke:#000,stroke-width:2px
-   style public fill:#328f46,stroke:#000,stroke-width:2px
-
-
-   subgraph Site1["🏢 Site 1"]
-      instrument1["🧲〰️ Instruments (eg. MRI)"]
-      storage1["🖥️storage (eg. S3 🪣)"]
-      compute1["⚙ compute / indexer *"]
-   end
-
-   compute1 &amp; compute2 ==&gt;|"job/repos"| gitlab
-   instrument1 ==&gt;|"index 1..*"| compute1
-   instrument2 ==&gt;|"index 1..*"| compute2
-
-   compute1 ==&gt;|"data"| storage1
-   compute2 ==&gt;|"data"| storage2
-   compute_hub ==&gt;|"job/repos"| gitlab
-
-   compute2 ==&gt;|"release data"| openneuro
-   compute_hub ==&gt;|"release repo"| github
-
-</code></pre>
+    style Hub fill:#e6967a,stroke:#000,stroke-width:4px,color:#000
+    style gitlab fill:#7a3e28,stroke:#000,stroke-width:2px,color:#fff
+    style public fill:#328f46,stroke:#000,stroke-width:2px,color:#000</code></pre>
 <ul>
-<li>Instruments data get indexed locally (either manually called or triggered from site-specific data receiver), it pushes the data to a local configured storage and git structure to the hub.</li>
-<li>The hub orchestrate the conversion and curation pipelines.</li>
-<li>Locally deployed runners get jobs from the hub: fetch local data, run a container, push back output to the local storage and update git repos on the hub, which triggers next steps.</li>
-<li>When the release stage is triggered on the hub, data is transferred from local storage to DMP-defined external repositories (private or public accessible).</li>
+<li><strong>Index</strong>: the data of the instruments is indexed locally, manually or triggered by a
+  site-specific data receiver, schedule or hook. The content goes to the site's configured storage and the git
+  structure to the hub.</li>
+<li><strong>Orchestrate</strong>: the hub orchestrates the conversion and curation pipelines.
+  Light jobs that don't require data can run on central infrastructure.</li>
+<li><strong>Run</strong>: runners deployed on-site get their jobs from the hub. They fetch the local data, run a
+  container, write the output to the local storage and update the git repositories on the hub,
+  which triggers the next pipeline steps.</li>
+<li><strong>Release</strong>: when the release stage is triggered on the hub, the data is transferred from the
+  local storage to the external repositories defined in the DMP (with private/embargoed or public access).</li>
 </ul>
 <h2 id="what-the-site-has-to-do">What the site has to do<a class="headerlink" href="#what-the-site-has-to-do" title="Permanent link">&para;</a></h2>
 <p>All the steps are detailed in the <a href="data-management-setup.html">setup</a>.</p>
