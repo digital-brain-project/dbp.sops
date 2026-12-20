@@ -60,54 +60,46 @@
 ## Suggested infrastructure
 
 ```mermaid
-graph LR
-   subgraph Site1["🏢 Site 1"]
-      instrument1["🧲〰️ Instruments (eg. MRI)"]
-      storage1["🖥️storage (eg. S3 🪣)"]
-      compute1["⚙ compute / indexer *"]
-   end
+flowchart LR
+    subgraph Site1["🏢 Site 1"]
+        instrument1["🧲〰️ Instruments<br/>(e.g. MRI)"]
+        compute1["⚙️ compute / indexer *"]
+        storage1[("🖥️ storage<br/>(e.g. S3 🪣)")]
+    end
 
-   subgraph Site2["🏢 Site n"]
-      instrument2["🧠〰️ Instrument (eg. iEEG)"]
-      storage2["🖥️storage (eg. posix 💾) "]
-      compute2["⚙ compute / indexer *"]
-   end
+    subgraph Site2["🏢 Site n"]
+        instrument2["🧠〰️ Instruments<br/>(e.g. iEEG)"]
+        compute2["⚙️ compute / indexer *"]
+        storage2[("🖥️ storage<br/>(e.g. POSIX 💾)")]
+    end
 
+    subgraph Hub["☁️ Hub"]
+        gitlab["🦊 GitLab<br/>• private git repositories<br/>• QC and preprocessing reports<br/>• orchestrates the pipelines"]
+        compute_hub["⚙️ light compute<br/>• metadata jobs"]
+    end
 
-      direction TD
-      subgraph Hub["☁️ Hub"]
-         gitlab["🦊 Gitlab <p style="text-align: left;"><br/>1. store:<br/>- private git repositories<br/>- qc|preproc reports<br/>2. orchestrates pipelines</p>"]
-         compute_hub["⚙ light compute<p style="text-align: left;">- metadata jobs</p>"]
-      end
+    subgraph public["☁️ Public repositories"]
+        openneuro["OpenNeuro / other"]
+        github["GitHub"]
+    end
 
-      subgraph public["☁️ Public repo(s)"]
-         openneuro["OpenNeuro/other"]
-         github["github"]
-      end
+    instrument1 ==>|"index"| compute1
+    instrument2 ==>|"index"| compute2
+    compute1 ==>|"data"| storage1
+    compute2 ==>|"data"| storage2
+    compute1 & compute2 ==>|"jobs, git repos"| gitlab
+    compute_hub ==>|"jobs, git repos"| gitlab
+    compute1 & compute2 -.->|"release data"| openneuro
+    compute_hub -.->|"release repo"| github
 
+    classDef box fill:#fefefe,stroke:#000,color:#000
+    classDef site fill:#4c95a6,stroke:#000,stroke-width:2px,color:#000
+    class instrument1,instrument2,storage1,storage2,compute1,compute2,compute_hub,openneuro,github box
+    class Site1,Site2 site
 
-  classDef box fill:#fefefe,stroke:#000
-  class instrument1,instrument2,storage1,storage2,compute1,compute2,gitlab,compute_hub,openneuro,github box
-  classDef site fill:#4c95a6,stroke:#000,stroke-width:2px
-  class Site1,Site2 site
-
-   style Hub fill:#e6967a,stroke:#000,stroke-width:4px
-   style gitlab fill:#7a3e28,stroke:#000,stroke-width:2px
-   style public fill:#328f46,stroke:#000,stroke-width:2px
-
-
-   compute1 & compute2 ==>|"job/repos"| gitlab
-   instrument1 ==>|"index 1..*"| compute1
-   instrument2 ==>|"index 1..*"| compute2
-
-   compute1 ==>|"data"| storage1
-   compute2 ==>|"data"| storage2
-   compute_hub ==>|"job/repos"| gitlab
-
-   compute2 ==>|"release data"| openneuro
-   compute_hub ==>|"release repo"| github
-
-
+    style Hub fill:#e6967a,stroke:#000,stroke-width:4px,color:#000
+    style gitlab fill:#7a3e28,stroke:#000,stroke-width:2px,color:#fff
+    style public fill:#328f46,stroke:#000,stroke-width:2px,color:#000
 ```
 
 - Instruments data get indexed locally (either manually called or triggered from site-specific data receiver), it pushes the data to a local configured storage and git structure to the hub.
