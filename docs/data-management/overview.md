@@ -61,6 +61,12 @@
 
 ```mermaid
 graph LR
+   subgraph Site1["🏢 Site 1"]
+      instrument1["🧲〰️ Instruments (eg. MRI)"]
+      storage1["🖥️storage (eg. S3 🪣)"]
+      compute1["⚙ compute / indexer *"]
+   end
+
    subgraph Site2["🏢 Site n"]
       instrument2["🧠〰️ Instrument (eg. iEEG)"]
       storage2["🖥️storage (eg. posix 💾) "]
@@ -80,21 +86,15 @@ graph LR
       end
 
 
-  classDef box fill:#fefefe,stroke#000
+  classDef box fill:#fefefe,stroke:#000
   class instrument1,instrument2,storage1,storage2,compute1,compute2,gitlab,compute_hub,openneuro,github box
   classDef site fill:#4c95a6,stroke:#000,stroke-width:2px
-  class Site1, Site2 site
+  class Site1,Site2 site
 
    style Hub fill:#e6967a,stroke:#000,stroke-width:4px
    style gitlab fill:#7a3e28,stroke:#000,stroke-width:2px
    style public fill:#328f46,stroke:#000,stroke-width:2px
 
-
-   subgraph Site1["🏢 Site 1"]
-      instrument1["🧲〰️ Instruments (eg. MRI)"]
-      storage1["🖥️storage (eg. S3 🪣)"]
-      compute1["⚙ compute / indexer *"]
-   end
 
    compute1 & compute2 ==>|"job/repos"| gitlab
    instrument1 ==>|"index 1..*"| compute1
