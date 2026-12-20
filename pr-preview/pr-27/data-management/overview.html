@@ -1343,7 +1343,7 @@ its lifecycle.</p>
 <ul>
 <li>Instruments data get indexed locally (either manually called or triggered from site-specific data receiver), it pushes the data to a local configured storage and git structure to the hub.</li>
 <li>The hub orchestrate the conversion and curation pipelines.</li>
-<li>Locally deployed runners get jobs from the hub: fetch local data, run softwares, push back output to the local storage and update git repos on the hub, which triggers next steps.</li>
+<li>Locally deployed runners get jobs from the hub: fetch local data, run a container, push back output to the local storage and update git repos on the hub, which triggers next steps.</li>
 <li>When the release stage is triggered on the hub, data is transferred from local storage to DMP-defined external repositories (private or public accessible).</li>
 </ul>
 <h2 id="what-the-site-has-to-do">What the site has to do<a class="headerlink" href="#what-the-site-has-to-do" title="Permanent link">&para;</a></h2>
