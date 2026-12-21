@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -69,7 +69,7 @@
     
       <link rel="stylesheet" href="stylesheets/extra.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -558,6 +558,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#repronim-naming-at-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repronim naming at the console:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mri-bids-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected BIDS output for fMRI
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -933,7 +955,35 @@
   
   
     <li class="md-nav__item">
-      <a href="data-management/data-management-setup.html" class="md-nav__link">
+      <a href="data-management/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="data-management/setup.html" class="md-nav__link">
         
   
   
@@ -1333,6 +1383,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#repronim-naming-at-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repronim naming at the console:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mri-bids-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected BIDS output for fMRI
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1359,6 +1431,7 @@
 <li>TR between 1.2-1.5s </li>
 <li>Multi-band acceleration factor between 2-4</li>
 <li>In-slice acceleration when necessary </li>
+<li>CMRR sequence with export of SBRef and of magnitude+phase data.</li>
 </ul>
 <h3 id="coverage-orientation">Coverage / orientation<a class="headerlink" href="#coverage-orientation" title="Permanent link">&para;</a></h3>
 <p>A slightly tilted slice upward titled slice acquisition is recommended. </p>
@@ -1427,6 +1500,73 @@
 <h2 id="diffusion-sequences">Diffusion sequences<a class="headerlink" href="#diffusion-sequences" title="Permanent link">&para;</a></h2>
 <h3 id="3t-sequences_2">3T sequences<a class="headerlink" href="#3t-sequences_2" title="Permanent link">&para;</a></h3>
 <h3 id="7t-sequences_2">7T sequences<a class="headerlink" href="#7t-sequences_2" title="Permanent link">&para;</a></h3>
+<h2 id="repronim-naming-at-the-console">Repronim naming at the console:<a class="headerlink" href="#repronim-naming-at-the-console" title="Permanent link">&para;</a></h2>
+<p>Follow ReproIn convention for setting ProtocolName at the console.
+Use their <a href="https://npacore.github.io/reproin-namer/">tool</a> to craft the names.</p>
+<p>The main sequences should be:
+- anat-T1w (or anat-MP2RAGE on 7T)
+- fmap-epi_dir-<AP|PA>
+- func-bold_task-<task_name></p>
+<h2 id="mri-bids-output">Expected BIDS output for fMRI<a class="headerlink" href="#mri-bids-output" title="Permanent link">&para;</a></h2>
+<p>Each functional run is delivered in <a href="https://bids-specification.readthedocs.io">BIDS</a> format
+(converted by <a href="data-management/setup.html">faire</a>, see
+<a href="data-management/overview.html">Data management</a>) with, for the CMRR sequence:</p>
+<ul>
+<li>the BOLD series, as <strong>magnitude and phase</strong> parts (<code>part-mag</code>, <code>part-phase</code>);</li>
+<li>the <strong>SBRef</strong> (single-band reference) of each, also magnitude and phase;</li>
+<li>the <strong>events</strong> file of the task, written by the behavioral conversion, one per run;</li>
+<li>the <strong>physiological recordings</strong> of the run, when acquired.</li>
+</ul>
+<p>Example for a session with two runs of one task (<code>&lt;label&gt;</code> is the task name, see
+<a href="data-management/naming.html">Naming conventions</a>); every <code>.nii.gz</code> has a <code>.json</code> sidecar:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sub-bc01/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>└── ses-001/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    ├── sub-bc01_ses-001_scans.tsv
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    └── func/
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-mag_bold.nii.gz
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-mag_bold.json
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-phase_bold.nii.gz
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-phase_bold.json
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-mag_sbref.nii.gz
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-mag_sbref.json
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-phase_sbref.nii.gz
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_part-phase_sbref.json
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_events.tsv
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_physio.tsv.gz
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_physio.json
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-02_part-mag_bold.nii.gz
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        ├── ...                                   (same files for run-02)
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        └── sub-bc01_ses-001_task-&lt;label&gt;_run-02_physio.json
+</span></code></pre></div>
+<p>With a <strong>multi-echo</strong> sequence, the BOLD series and the SBRef have one set of files per echo,
+identified by the <code>echo</code> entity (placed between <code>run</code> and <code>part</code>). Events and physiological
+recordings are acquired once per run, not per echo:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sub-bc01/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>└── ses-001/
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    └── func/
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-mag_bold.nii.gz
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-mag_bold.json
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-phase_bold.nii.gz
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-phase_bold.json
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-mag_sbref.nii.gz
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-mag_sbref.json
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-phase_sbref.nii.gz
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_echo-1_part-phase_sbref.json
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        ├── ...                                   (same files for echo-2 ... echo-N)
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_events.tsv
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        ├── sub-bc01_ses-001_task-&lt;label&gt;_run-01_physio.tsv.gz
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        └── sub-bc01_ses-001_task-&lt;label&gt;_run-01_physio.json
+</span></code></pre></div>
+<p>Each echo's sidecar holds its own <code>EchoTime</code>.</p>
+<ul>
+<li>The same entities (<code>sub</code>, <code>ses</code>, <code>task</code>, <code>run</code>) name all the files of a run, with <code>part-mag</code> /
+  <code>part-phase</code> before the <code>bold</code> / <code>sbref</code> suffix.</li>
+<li><code>events.tsv</code> has the <code>onset</code> and <code>duration</code> columns required by BIDS, and <code>trial_type</code>; a session
+  cannot be merged if the events of a functional run are missing (see
+  <a href="data-management/qa-qc.html">Quality Assessment and Control</a>).</li>
+<li>The <code>_dup-*</code> files that heudiconv produces for a series converted twice, this
+  layout follows, are not part of the expected output: the validator ignores them.</li>
+</ul>
 
 
 

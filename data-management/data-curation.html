@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -69,7 +69,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -736,7 +736,35 @@
   
   
     <li class="md-nav__item">
-      <a href="data-management-setup.html" class="md-nav__link">
+      <a href="overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="setup.html" class="md-nav__link">
         
   
   
@@ -1117,11 +1145,11 @@
 
 
 <h1 id="data-curation">Data curation<a class="headerlink" href="#data-curation" title="Permanent link">&para;</a></h1>
-<p>Curation happens on the DBP GitLab, <a href="https://dbp.fedr8.org/digital-brain-project/&lt;site&gt;">https://dbp.fedr8.org</a>: each
+<p>Curation happens on the DBP GitLab, <a href="https://dbp.fedr8.org/digital-brain-project/site-&lt;acronym&gt;">https://dbp.fedr8.org</a>: each
 session is converted and checked on its own branch and reaches the dataset only after a human
 review. Nobody merges through the GitLab interface; faire does, once the session is approved.</p>
 <h2 id="session-merge-requests">Session merge requests<a class="headerlink" href="#session-merge-requests" title="Permanent link">&para;</a></h2>
-<p>Once a session is indexed, the raw BIDS project of the site (<code>digital-brain-project/&lt;site&gt;/rawbids</code>) opens a
+<p>Once a session is indexed, the raw BIDS project of the site (<code>digital-brain-project/site-&lt;acronym&gt;/rawbids</code>) opens a
 branch <code>convert/&lt;sample&gt;</code> (<code>convert-pilot/&lt;sample&gt;</code> for pilots) with a draft merge request.
 Its pipeline:</p>
 <ol>
