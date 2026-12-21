@@ -2,23 +2,36 @@
 
 ## Prerequisites
 
-### Data host
+### Compute
 
-Data management runs on a **data host** at the site, which holds the data stores and runs the
-runners. It needs:
+Data management runs on a **data host** at the site, which runs the runners. It needs:
 
-- Linux with [git](https://git-scm.com/), [git-annex](https://git-annex.branchable.com/install/),
-  and either [Docker](https://docs.docker.com/engine/install/) with Compose or Apptainer, to run
-  the runners (see [step 3](#3-deploy-the-site-runners));
-- faire, installed with `uv tool install git+https://github.com/neurofedr8/faire`;
-- storage space for the two stores described in [step 1](#1-bootstrap-the-sites-dmp); this
-  storage must be persistent, redundant and ideally backed up;
-- network access to [dbp.fedr8.org](https://dbp.fedr8.org) and, for the release,
-  huggingface.co, and to the instruments (or their receivers, see [indexing](data-indexing.md)).
+- Linux with [git](https://git-scm.com/) and [git-annex](https://git-annex.branchable.com/install/)
+  (not needed on the host if faire runs through a container)
+- a container runtime:
+    - [Docker](https://docs.docker.com/engine/install/) with Compose (Podman has not been tested)
+    - Apptainer (can also submit large jobs to a Slurm scheduler)
+- faire, installed with `uv tool install git+https://github.com/neurofedr8/faire` or run through
+  Apptainer or Docker
+- at least ~20 GB of storage for the container cache and ~40 GB for the computations, depending
+  on the acquisition types
+- network access to [dbp.fedr8.org](https://dbp.fedr8.org), GitHub and ghcr.io, to huggingface.co
+  (for the release), and to the instruments or their receivers (see [indexing](data-indexing.md))
 
-With local stores (`ria+file://`), `faire init`, `faire index` and the runners must all be deployed on
-this host. With `ria+ssh://` stores runners can be deployed on different machines that have
-non-interactive (key-based) SSH access to the stores.
+### Storage
+
+- The storage must be persistent, redundant (e.g. RAID, ZFS or erasure coding) and ideally backed
+  up
+- Two stores are needed: a **sensitive** one (the streams and undefaced images) and an **open**
+  one (de-identified data), see [step 1](#1-bootstrap-the-sites-dmp)
+- Any storage supported by git-annex works; two schemes have been tested:
+    - POSIX file storage, directly accessible (`ria+file:///<path>`) or over SSH
+      (`ria+ssh://<host>/<path>`, which needs non-interactive, key-based access)
+    - S3 object store, with two separate buckets (sensitive and open), each with its own
+      credentials and a policy that allows at least read and write (`s3:GetObject`,
+      `s3:PutObject`)
+- With local stores (`ria+file://`), `faire init`, `faire index` and the runners must all run on
+  the same host
 
 ### Accounts and tokens
 
@@ -106,7 +119,7 @@ apptainer run -B /path/to/storage docker://ghcr.io/neurofedr8/faire:latest init 
 ```
 
 !!! warning
-    With local stores (`ria+file://`), run this step on the [data host](#data-host): the same
+    With local stores (`ria+file://`), run this step on the [data host](#compute): the same
     machine must receive and index the data, and run the runners that process it.
 
 Remove `--dry-run` once the report looks right. After editing `dmp.json`, run `faire init`
@@ -162,13 +175,12 @@ apptainer run -B ${GITLAB_RUNNER_CONFIG_PATH} docker://ghcr.io/neurofedr8/faire:
 |---|---|---|
 | `git-only-runner` | faire's git jobs, validators, protocol checks | git only |
 | `faire-runner` | sync, release, verify | both stores |
-| `sensitive-runner` | conversion to BIDS, defacing | both stores |
+| `sensitive-runner` | conversion to BIDS, defacing (with its preparatory steps) | both stores |
 | `preproc-runner` | derivatives (fMRIPrep, sMRIPrep, MRIQC, ...) | open store only |
 | `cache-runner` | local container cache | cache store, read-write |
 
 A single host may serve every role. See the faire-bids
-[platform setup](https://neurofedr8.github.io/faire-bids/setup/) for details on storage and
-runners.
+[platform setup](https://neurofedr8.github.io/faire-bids/setup/) for details on storage and runners.
 
 ### Starting the site runners
 

@@ -61,6 +61,11 @@
 
 ```mermaid
 flowchart TB
+    subgraph Hub["☁️ Hub"]
+        gitlab["🦊 GitLab<br/>• private git repos<br/>• QC & preproc reports<br/>• pipelining"]
+        compute_hub["⚙️ light compute<br/>• metadata jobs"]
+    end
+
     subgraph Site1["🏢 Site 1"]
         instrument1["🧲〰️ Instruments<br/>(e.g. MRI)"]
         compute1["⚙️ compute / indexer *"]
@@ -78,20 +83,15 @@ flowchart TB
         github["GitHub"]
     end
 
-    subgraph Hub["☁️ Hub"]
-        gitlab["🦊 GitLab<br/>• private git repos<br/>• QC & preproc reports<br/>• pipelining"]
-        compute_hub["⚙️ light compute<br/>• metadata jobs"]
-    end
-
-
     instrument1 ==>|"index"| compute1
     instrument2 ==>|"index"| compute2
     compute1 ==>|"data"| storage1
     compute2 ==>|"data"| storage2
-    compute1 & compute2 ==>|"jobs, git repos"| gitlab
-    compute_hub ==>|"jobs, git repos"| gitlab
+    compute1 & compute2 ==>|"get jobs, push repos"| gitlab
+    compute_hub ==>|"get jobs, push repos"| gitlab
     compute1 & compute2 -.->|"release data"| openneuro
     gitlab -.->|"release repo"| github
+    github ~~~ openneuro
 
     classDef box fill:#ffffff,stroke:#7f9aa3,stroke-width:1px,color:#1f2d33
     classDef site fill:#dcedf1,stroke:#4c95a6,stroke-width:2px,color:#1f2d33
@@ -104,6 +104,7 @@ flowchart TB
 
     linkStyle default stroke:#5b6b73,stroke-width:4px
     linkStyle 7,8,9 stroke:#2e8b57,stroke-width:4px
+    linkStyle 10 stroke:transparent,stroke-width:0px,fill:none
 ```
 
 - **Index**: the data of the instruments is indexed locally, manually or triggered by a
@@ -125,9 +126,9 @@ All the steps are detailed in the [setup](data-management-setup.md).
 
 One-time, then editable. It formalizes:
 
-- where the data is going to be stored;
+- where the data is stored at each stage of the study lifecycle;
 - the streams of data collected (e.g. dicoms, behavior, eyetracking, meg ...) and their instruments;
-- the "sample" entities: for a multi-session study, this is subject and session
+- the "sample" entities: for a multi-session study, this is `subject` and `session`
   (see [naming conventions](naming.md));
 - what a typical session contains as streams: *e.g. a multi-session study might collect
   anat-only MRI, fMRI+behavior+eyetracking and MEG+behavior+eyetracking sessions*.

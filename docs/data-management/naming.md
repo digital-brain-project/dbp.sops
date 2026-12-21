@@ -4,7 +4,21 @@
 
 ### Site
 
-Each site should choose a 2-4 letters acronym: eg. Neurospin->ns, Western->uwo, Boston-College→ bc , usc, gat, gla, hfar …. 
+Each site chooses a 2–4-letter lowercase acronym. It is used in the subject names, the GitLab
+group (`site-<acronym>`) and the instrument IDs of the site.
+
+| Institution / team | Shortname | Acronym |
+|---|---|---|
+| Boston College | bostoncollege | `bc` |
+| CEA NeuroSpin | neurospin | `ns` |
+| Columbia University | columbia | `cu` |
+| Georgia Institute of Technology (Georgia Tech) | gatech | `gat` |
+| Hôpital Fondation Adolphe de Rothschild | rothschild | `hfar` |
+| Massachusetts General Hospital | mgh | `mgh` |
+| University of Geneva | unige | `ug` |
+| University of Glasgow | glasgow | `gla` |
+| University of Southern California | usc | `usc` |
+| Western University | western | `uwo` |
 
 ### Subject
 
