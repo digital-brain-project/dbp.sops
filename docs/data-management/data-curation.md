@@ -1,12 +1,12 @@
 # Data curation { #data-curation }
 
-Curation happens on the DBP GitLab, [https://dbp.fedr8.org](https://dbp.fedr8.org/digital-brain-project/<site>): each
+Curation happens on the DBP GitLab, [https://dbp.fedr8.org](https://dbp.fedr8.org/digital-brain-project/site-<acronym>): each
 session is converted and checked on its own branch and reaches the dataset only after a human
 review. Nobody merges through the GitLab interface; faire does, once the session is approved.
 
 ## Session merge requests
 
-Once a session is indexed, the raw BIDS project of the site (`digital-brain-project/<site>/rawbids`) opens a
+Once a session is indexed, the raw BIDS project of the site (`digital-brain-project/site-<acronym>/rawbids`) opens a
 branch `convert/<sample>` (`convert-pilot/<sample>` for pilots) with a draft merge request.
 Its pipeline:
 

@@ -3,7 +3,7 @@
 Preprocessing is run by faire in CI, on the site's `preproc-runner`, and nothing is run by hand.
 Each pipeline is a derivative dataset of the study, created from a
 [faire-bids](https://neurofedr8.github.io/faire-bids/) template and recorded in the site's
-ma-DMP (see [Setup](data-management-setup.md)). Tools run as pinned containers
+ma-DMP (see [Setup](setup.md)). Tools run as pinned containers
 ([ReproNim containers](https://github.com/ReproNim/containers), release `1.20260903.0`), and every
 call is recorded in the git history with `datalad run`.
 
