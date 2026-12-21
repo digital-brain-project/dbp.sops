@@ -1296,6 +1296,11 @@ its lifecycle.</p>
 </div>
 <h2 id="suggested-infrastructure">Suggested infrastructure<a class="headerlink" href="#suggested-infrastructure" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TB
+    subgraph Hub["☁️ Hub"]
+        gitlab["🦊 GitLab&lt;br/&gt;• private git repos&lt;br/&gt;• QC &amp; preproc reports&lt;br/&gt;• pipelining"]
+        compute_hub["⚙️ light compute&lt;br/&gt;• metadata jobs"]
+    end
+
     subgraph Site1["🏢 Site 1"]
         instrument1["🧲〰️ Instruments&lt;br/&gt;(e.g. MRI)"]
         compute1["⚙️ compute / indexer *"]
@@ -1313,20 +1318,15 @@ its lifecycle.</p>
         github["GitHub"]
     end
 
-    subgraph Hub["☁️ Hub"]
-        gitlab["🦊 GitLab&lt;br/&gt;• private git repos&lt;br/&gt;• QC &amp; preproc reports&lt;br/&gt;• pipelining"]
-        compute_hub["⚙️ light compute&lt;br/&gt;• metadata jobs"]
-    end
-
-
     instrument1 ==&gt;|"index"| compute1
     instrument2 ==&gt;|"index"| compute2
     compute1 ==&gt;|"data"| storage1
     compute2 ==&gt;|"data"| storage2
-    compute1 &amp; compute2 ==&gt;|"jobs, git repos"| gitlab
-    compute_hub ==&gt;|"jobs, git repos"| gitlab
+    compute1 &amp; compute2 ==&gt;|"get jobs, push repos"| gitlab
+    compute_hub ==&gt;|"get jobs, push repos"| gitlab
     compute1 &amp; compute2 -.-&gt;|"release data"| openneuro
     gitlab -.-&gt;|"release repo"| github
+    github ~~~ openneuro
 
     classDef box fill:#ffffff,stroke:#7f9aa3,stroke-width:1px,color:#1f2d33
     classDef site fill:#dcedf1,stroke:#4c95a6,stroke-width:2px,color:#1f2d33
@@ -1338,7 +1338,8 @@ its lifecycle.</p>
     style public fill:#dff0e3,stroke:#5aa56e,stroke-width:2px,color:#1f2d33
 
     linkStyle default stroke:#5b6b73,stroke-width:4px
-    linkStyle 7,8,9 stroke:#2e8b57,stroke-width:4px</code></pre>
+    linkStyle 7,8,9 stroke:#2e8b57,stroke-width:4px
+    linkStyle 10 stroke:transparent,stroke-width:0px,fill:none</code></pre>
 <ul>
 <li><strong>Index</strong>: the data of the instruments is indexed locally, manually or triggered by a
   site-specific data receiver, schedule or hook. The content goes to the site's configured storage and the git
@@ -1356,9 +1357,9 @@ its lifecycle.</p>
 <h3 id="create-a-data-management-plan-dmp">Create a data management plan (DMP)<a class="headerlink" href="#create-a-data-management-plan-dmp" title="Permanent link">&para;</a></h3>
 <p>One-time, then editable. It formalizes:</p>
 <ul>
-<li>where the data is going to be stored;</li>
+<li>where the data is stored at each stage of the study lifecycle;</li>
 <li>the streams of data collected (e.g. dicoms, behavior, eyetracking, meg ...) and their instruments;</li>
-<li>the "sample" entities: for a multi-session study, this is subject and session
+<li>the "sample" entities: for a multi-session study, this is <code>subject</code> and <code>session</code>
   (see <a href="naming.html">naming conventions</a>);</li>
 <li>what a typical session contains as streams: <em>e.g. a multi-session study might collect
   anat-only MRI, fMRI+behavior+eyetracking and MEG+behavior+eyetracking sessions</em>.</li>

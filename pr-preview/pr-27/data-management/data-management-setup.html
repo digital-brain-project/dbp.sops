@@ -836,10 +836,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#data-host" class="md-nav__link">
+  <a href="#compute" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data host
+        Compute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
       
     </span>
   </a>
@@ -1180,10 +1191,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#data-host" class="md-nav__link">
+  <a href="#compute" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data host
+        Compute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
       
     </span>
   </a>
@@ -1292,22 +1314,40 @@
 
 <h1 id="data-management-setup">Data management setup<a class="headerlink" href="#data-management-setup" title="Permanent link">&para;</a></h1>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
-<h3 id="data-host">Data host<a class="headerlink" href="#data-host" title="Permanent link">&para;</a></h3>
-<p>Data management runs on a <strong>data host</strong> at the site, which holds the data stores and runs the
-runners. It needs:</p>
+<h3 id="compute">Compute<a class="headerlink" href="#compute" title="Permanent link">&para;</a></h3>
+<p>Data management runs on a <strong>data host</strong> at the site, which runs the runners. It needs:</p>
 <ul>
-<li>Linux with <a href="https://git-scm.com/">git</a>, <a href="https://git-annex.branchable.com/install/">git-annex</a>,
-  and either <a href="https://docs.docker.com/engine/install/">Docker</a> with Compose or Apptainer, to run
-  the runners (see <a href="#3-deploy-the-site-runners">step 3</a>);</li>
-<li>faire, installed with <code>uv tool install git+https://github.com/neurofedr8/faire</code>;</li>
-<li>storage space for the two stores described in <a href="#1-bootstrap-the-sites-dmp">step 1</a>; this
-  storage must be persistent, redundant and ideally backed up;</li>
-<li>network access to <a href="https://dbp.fedr8.org">dbp.fedr8.org</a> and, for the release,
-  huggingface.co, and to the instruments (or their receivers, see <a href="data-indexing.html">indexing</a>).</li>
+<li>Linux with <a href="https://git-scm.com/">git</a> and <a href="https://git-annex.branchable.com/install/">git-annex</a>
+  (not needed on the host if faire runs through a container)</li>
+<li>a container runtime:<ul>
+<li><a href="https://docs.docker.com/engine/install/">Docker</a> with Compose (Podman has not been tested)</li>
+<li>Apptainer (can also submit large jobs to a Slurm scheduler)</li>
 </ul>
-<p>With local stores (<code>ria+file://</code>), <code>faire init</code>, <code>faire index</code> and the runners must all be deployed on
-this host. With <code>ria+ssh://</code> stores runners can be deployed on different machines that have
-non-interactive (key-based) SSH access to the stores.</p>
+</li>
+<li>faire, installed with <code>uv tool install git+https://github.com/neurofedr8/faire</code> or run through
+  Apptainer or Docker</li>
+<li>at least ~20 GB of storage for the container cache and ~40 GB for the computations, depending
+  on the acquisition types</li>
+<li>network access to <a href="https://dbp.fedr8.org">dbp.fedr8.org</a>, GitHub and ghcr.io, to huggingface.co
+  (for the release), and to the instruments or their receivers (see <a href="data-indexing.html">indexing</a>)</li>
+</ul>
+<h3 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The storage must be persistent, redundant (e.g. RAID, ZFS or erasure coding) and ideally backed
+  up</li>
+<li>Two stores are needed: a <strong>sensitive</strong> one (the streams and undefaced images) and an <strong>open</strong>
+  one (de-identified data), see <a href="#1-bootstrap-the-sites-dmp">step 1</a></li>
+<li>Any storage supported by git-annex works; two schemes have been tested:<ul>
+<li>POSIX file storage, directly accessible (<code>ria+file:///&lt;path&gt;</code>) or over SSH
+  (<code>ria+ssh://&lt;host&gt;/&lt;path&gt;</code>, which needs non-interactive, key-based access)</li>
+<li>S3 object store, with two separate buckets (sensitive and open), each with its own
+  credentials and a policy that allows at least read and write (<code>s3:GetObject</code>,
+  <code>s3:PutObject</code>)</li>
+</ul>
+</li>
+<li>With local stores (<code>ria+file://</code>), <code>faire init</code>, <code>faire index</code> and the runners must all run on
+  the same host</li>
+</ul>
 <h3 id="accounts-and-tokens">Accounts and tokens<a class="headerlink" href="#accounts-and-tokens" title="Permanent link">&para;</a></h3>
 <p>On <a href="https://dbp.fedr8.org">dbp.fedr8.org</a>:</p>
 <ul>
@@ -1398,7 +1438,7 @@ derivatives, study dataset) under the site group, with protected branches and CI
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>With local stores (<code>ria+file://</code>), run this step on the <a href="#data-host">data host</a>: the same
+<p>With local stores (<code>ria+file://</code>), run this step on the <a href="#compute">data host</a>: the same
 machine must receive and index the data, and run the runners that process it.</p>
 </div>
 <p>Remove <code>--dry-run</code> once the report looks right. After editing <code>dmp.json</code>, run <code>faire init</code>
@@ -1478,7 +1518,7 @@ host of its own when possible.</p>
 </tr>
 <tr>
 <td><code>sensitive-runner</code></td>
-<td>conversion to BIDS, defacing</td>
+<td>conversion to BIDS, defacing (with its preparatory steps)</td>
 <td>both stores</td>
 </tr>
 <tr>
@@ -1494,8 +1534,7 @@ host of its own when possible.</p>
 </tbody>
 </table>
 <p>A single host may serve every role. See the faire-bids
-<a href="https://neurofedr8.github.io/faire-bids/setup/">platform setup</a> for details on storage and
-runners.</p>
+<a href="https://neurofedr8.github.io/faire-bids/setup/">platform setup</a> for details on storage and runners.</p>
 <h3 id="starting-the-site-runners">Starting the site runners<a class="headerlink" href="#starting-the-site-runners" title="Permanent link">&para;</a></h3>
 <p><strong>With Docker</strong>: the jobs run in privileged containers.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">GITLAB_RUNNER_CONFIG_PATH</span><span class="si">}</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
