@@ -1315,17 +1315,16 @@
 <h1 id="data-management-setup">Data management setup<a class="headerlink" href="#data-management-setup" title="Permanent link">&para;</a></h1>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <h3 id="compute">Compute<a class="headerlink" href="#compute" title="Permanent link">&para;</a></h3>
-<p>Data management runs on a <strong>data host</strong> at the site, which runs the runners. It needs:</p>
+<p>Data management runs at the site, using deployed gitlab CI runners. It needs:</p>
 <ul>
-<li>Linux with <a href="https://git-scm.com/">git</a> and <a href="https://git-annex.branchable.com/install/">git-annex</a>
-  (not needed on the host if faire runs through a container)</li>
+<li>Linux with <a href="https://git-scm.com/">git</a>, <a href="https://git-annex.branchable.com/install/">git-annex</a>
+  and faire, installed with <code>uv tool install git+https://github.com/neurofedr8/faire</code> 
+  for the setup (if not running through a container)</li>
 <li>a container runtime:<ul>
 <li><a href="https://docs.docker.com/engine/install/">Docker</a> with Compose (Podman has not been tested)</li>
 <li>Apptainer (can also submit large jobs to a Slurm scheduler)</li>
 </ul>
 </li>
-<li>faire, installed with <code>uv tool install git+https://github.com/neurofedr8/faire</code> or run through
-  Apptainer or Docker</li>
 <li>at least ~20 GB of storage for the container cache and ~40 GB for the computations, depending
   on the acquisition types</li>
 <li>network access to <a href="https://dbp.fedr8.org">dbp.fedr8.org</a>, GitHub and ghcr.io, to huggingface.co
@@ -1335,9 +1334,10 @@
 <ul>
 <li>The storage must be persistent, redundant (e.g. RAID, ZFS or erasure coding) and ideally backed
   up</li>
+<li>Space/quota large enough to store all the data of the study.</li>
 <li>Two stores are needed: a <strong>sensitive</strong> one (the streams and undefaced images) and an <strong>open</strong>
   one (de-identified data), see <a href="#1-bootstrap-the-sites-dmp">step 1</a></li>
-<li>Any storage supported by git-annex works; two schemes have been tested:<ul>
+<li>Any storage type supported by git-annex works; two schemes have been tested:<ul>
 <li>POSIX file storage, directly accessible (<code>ria+file:///&lt;path&gt;</code>) or over SSH
   (<code>ria+ssh://&lt;host&gt;/&lt;path&gt;</code>, which needs non-interactive, key-based access)</li>
 <li>S3 object store, with two separate buckets (sensitive and open), each with its own

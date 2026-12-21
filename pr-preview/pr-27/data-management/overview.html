@@ -1368,11 +1368,10 @@ its lifecycle.</p>
 stream or session, or you push data to a new repository.</p>
 <h3 id="initialize-the-datasets">Initialize the datasets<a class="headerlink" href="#initialize-the-datasets" title="Permanent link">&para;</a></h3>
 <p>One-time. From the DMP, <code>faire init</code> creates the repositories (self-hosted GitLab for now) with
-all the required automation, and the storage that tracks them. With local storage it has to be
-run on the site, where the data will be processed.</p>
+all the required automation, and the storage that tracks them.</p>
 <h3 id="create-the-runners">Create the runners<a class="headerlink" href="#create-the-runners" title="Permanent link">&para;</a></h3>
 <p>One-time per host. The runners can be created several times, in different places; those other
-than the <code>git-only-runner</code> must be where the URL of the local data storage is accessible.</p>
+than the <code>git-only-runner</code> must be deployed where the URL of the local data storage is accessible.</p>
 <h3 id="recurrent-operations">Recurrent operations<a class="headerlink" href="#recurrent-operations" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Index the raw data</strong> of each sample (session) as it is acquired, manually or from a data
