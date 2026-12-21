@@ -98,7 +98,7 @@ All technical details can be found in the accompanying PDF (see, `anat-T1w` and 
 ## Expected BIDS output for fMRI { #mri-bids-output }
 
 Each functional run is delivered in [BIDS](https://bids-specification.readthedocs.io) format
-(converted by [faire](data-management/data-management-setup.md), see
+(converted by [faire](data-management/setup.md), see
 [Data management](data-management/overview.md)) with, for the CMRR sequence:
 
 * the BOLD series, as **magnitude and phase** parts (`part-mag`, `part-phase`);

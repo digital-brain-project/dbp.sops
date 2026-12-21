@@ -120,7 +120,7 @@ flowchart TB
 
 ## What the site has to do
 
-All the steps are detailed in the [setup](data-management-setup.md).
+All the steps are detailed in the [setup](setup.md).
 
 ### Create a data management plan (DMP)
 
