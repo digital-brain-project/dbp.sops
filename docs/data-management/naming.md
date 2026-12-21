@@ -22,7 +22,7 @@ group (`site-<acronym>`) and the instrument IDs of the site.
 
 ### Subject
 
-Subject will be named: sub-{site-acronym}0x with a 2-zero-padded number.
+Subject will be named: sub-{acronym}0x with a 2-zero-padded number.
 
 ### Session
 

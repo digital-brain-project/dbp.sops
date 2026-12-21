@@ -4,15 +4,14 @@
 
 ### Compute
 
-Data management runs on a **data host** at the site, which runs the runners. It needs:
+Data management runs at the site, using deployed gitlab CI runners. It needs:
 
-- Linux with [git](https://git-scm.com/) and [git-annex](https://git-annex.branchable.com/install/)
-  (not needed on the host if faire runs through a container)
+- Linux with [git](https://git-scm.com/), [git-annex](https://git-annex.branchable.com/install/)
+  and faire, installed with `uv tool install git+https://github.com/neurofedr8/faire` 
+  for the setup (if not running through a container)
 - a container runtime:
     - [Docker](https://docs.docker.com/engine/install/) with Compose (Podman has not been tested)
     - Apptainer (can also submit large jobs to a Slurm scheduler)
-- faire, installed with `uv tool install git+https://github.com/neurofedr8/faire` or run through
-  Apptainer or Docker
 - at least ~20 GB of storage for the container cache and ~40 GB for the computations, depending
   on the acquisition types
 - network access to [dbp.fedr8.org](https://dbp.fedr8.org), GitHub and ghcr.io, to huggingface.co
@@ -22,9 +21,10 @@ Data management runs on a **data host** at the site, which runs the runners. It 
 
 - The storage must be persistent, redundant (e.g. RAID, ZFS or erasure coding) and ideally backed
   up
+- Space/quota large enough to store all the data of the study.
 - Two stores are needed: a **sensitive** one (the streams and undefaced images) and an **open**
   one (de-identified data), see [step 1](#1-bootstrap-the-sites-dmp)
-- Any storage supported by git-annex works; two schemes have been tested:
+- Any storage type supported by git-annex works; two schemes have been tested:
     - POSIX file storage, directly accessible (`ria+file:///<path>`) or over SSH
       (`ria+ssh://<host>/<path>`, which needs non-interactive, key-based access)
     - S3 object store, with two separate buckets (sensitive and open), each with its own

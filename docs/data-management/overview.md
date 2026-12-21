@@ -139,13 +139,12 @@ stream or session, or you push data to a new repository.
 ### Initialize the datasets
 
 One-time. From the DMP, `faire init` creates the repositories (self-hosted GitLab for now) with
-all the required automation, and the storage that tracks them. With local storage it has to be
-run on the site, where the data will be processed.
+all the required automation, and the storage that tracks them.
 
 ### Create the runners
 
 One-time per host. The runners can be created several times, in different places; those other
-than the `git-only-runner` must be where the URL of the local data storage is accessible.
+than the `git-only-runner` must be deployed where the URL of the local data storage is accessible.
 
 ### Recurrent operations
 

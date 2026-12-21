@@ -94,6 +94,15 @@ All technical details can be found in the accompanying PDF (see, `anat-T1w` and 
 
 ### 7T sequences
 
+## Repronim naming at the console:
+
+Follow ReproIn convention for setting ProtocolName at the console.
+Use their [tool](https://npacore.github.io/reproin-namer/) to craft the names.
+
+The main sequences should be:
+- anat-T1w (or anat-MP2RAGE on 7T)
+- fmap-epi_dir-<AP|PA>
+- func-bold_task-<task_name>
 
 ## Expected BIDS output for fMRI { #mri-bids-output }
 
