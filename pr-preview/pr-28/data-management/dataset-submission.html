@@ -734,7 +734,35 @@
   
   
     <li class="md-nav__item">
-      <a href="data-management-setup.html" class="md-nav__link">
+      <a href="overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="setup.html" class="md-nav__link">
         
   
   
@@ -1253,20 +1281,21 @@
 
 
 <h1 id="dataset-submission">Preparing and submitting your site’s data<a class="headerlink" href="#dataset-submission" title="Permanent link">&para;</a></h1>
-<p><strong>Draft for DBP review.</strong> This page is for the site <strong>Data Champion</strong>. You coordinate the checks, make sure the right people sign off, and upload the approved files. You do not need to run the software yourself. Ask your site’s technical contact to prepare the files and help with the transfer; ask your QC reviewer to check the data and your site’s data steward to confirm what may leave the site.</p>
-<p><strong>In order:</strong> save and check each session → put it in the standard DBP format → start fMRI processing as soon as the first usable session is ready → review the results → check the exact files you plan to send → upload and verify. Do quality control (QC) as you go, not just at the end.</p>
+<p>This guide is for your site's <strong>Data Champion</strong>. It walks you through checking each recording session, formatting and processing the data, and uploading approved, anonymized files to the Digital Brain Project. It explains what to check at each step, which files can leave your site, and how to verify the upload.</p>
+<p><strong>In order:</strong> save and check each session → put it in the standard DBP format → start fMRI processing as soon as the first usable session is ready → check the exact files you plan to send → upload and verify. Do quality control (QC) as you go, not just at the end.</p>
 <div class="admonition warning">
 <p class="admonition-title">A private bucket is still an external transfer</p>
-<p>Treat every upload, including a pilot during the <a href="#embargo">embargo</a>, as a transfer outside your institution. <strong>Only fully anonymized files may be uploaded.</strong> The embargo limits who can see the data; it does not relax the checks below.</p>
+<p>Treat every upload, including a pilot during the <a href="#embargo">embargo</a>, as a transfer outside your institution. <strong>Only fully anonymized files may be uploaded.</strong> The embargo limits who can see the data; it does not relax requirements for external transfers.</p>
 </div>
 <h2 id="1-save-and-check-each-session">1. Save and check each session<a class="headerlink" href="#1-save-and-check-each-session" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Keep the original scanner and instrument exports in your site’s restricted storage. Keep the list linking DBP study IDs to participants separately. Neither goes to Hugging Face.</li>
-<li>After each session, check that the expected scans or recordings, task logs, and timing signals are present and open. Check that they belong to the right participant study ID, session, task, and run. Record anything missing, repeated, or unusable; don’t reuse a failed session’s ID.</li>
-<li>Ask your technical contact to register the session in the site’s data system. <strong>Registering a session is not uploading it to the DBP bucket.</strong></li>
+<li>Keep the raw data and instrument exports in your site's restricted storage. Keep the list linking DBP study IDs to participants separate. Neither goes to Hugging Face.</li>
+<li>At scan time, enter the DBP participant study ID, session, task, and run directly on the scanner console wherever it supports those fields. Follow the <a href="naming.html">DBP naming conventions</a> and use the study ID, not the participant's name, in DBP labels. Recording these labels at the source makes BIDS conversion much easier and reduces the chance of matching a scan to the wrong task log.</li>
+<li>After each session, check that the expected scans or recordings, task logs, and timing signals are present and can open. Check that they belong to the right participant study ID, session, task, and run. Record anything missing, repeated, or unusable; don't reuse a failed session's ID.</li>
+<li>Confirm that your site's processing system has picked up the session and started its checks. If it hasn't, ask your technical contact for help. This happens on-site; it doesn't upload anything to the DBP bucket.</li>
 </ul>
 <h2 id="2-review-the-standard-format-files">2. Review the standard-format files<a class="headerlink" href="#2-review-the-standard-format-files" title="Permanent link">&para;</a></h2>
-<p><strong>BIDS</strong> is the standard way DBP names and organizes recordings, task events, and the files that describe them. A scan can be in BIDS format and still not be safe to share.</p>
+<p><strong>BIDS</strong> is the standard way DBP names and organizes recordings, task events, and the files that describe them. A scan can be in BIDS format and still not be ready to share.</p>
 <table>
 <thead>
 <tr>
@@ -1343,7 +1372,7 @@
 <p>During the embargo, only authorized DBP recipients may review the data in the private bucket. Don’t change the bucket’s visibility, share the data beyond those recipients, or publish it independently. The embargo ends on the public release date DBP sets <strong>after the initial paper</strong>. June is tentative. An upload for private review is not approval to publish.</p>
 <h2 id="notes-for-the-technical-contact">Notes for the technical contact<a class="headerlink" href="#notes-for-the-technical-contact" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>What triggers QC:</strong> DataLad tracks files and processing history; <code>faire</code> and GitLab CI start jobs on the site’s own runners. See <a href="data-management-setup.html">setup</a> and <a href="data-indexing.html">indexing</a>. The raw BIDS session runs the metadata and full-payload BIDS validators, stream completeness, and <code>forbids</code> when the pilot configuration is in place. MRIQC is a preview for human review. The manual merge into <code>rawbids</code> <code>dev</code> triggers the configured derivatives; their session outputs have their own review.</li>
+<li><strong>What triggers QC:</strong> DataLad tracks files and processing history; <code>faire</code> and GitLab CI start jobs on the site’s own runners. See <a href="data-management-setup.md">setup</a> and <a href="data-indexing.html">indexing</a>. The raw BIDS session runs the metadata and full-payload BIDS validators, stream completeness, and <code>forbids</code> when the pilot configuration is in place. MRIQC is a preview for human review. The manual merge into <code>rawbids</code> <code>dev</code> triggers the configured derivatives; their session outputs have their own review.</li>
 <li><strong>Checks to keep:</strong> Follow <a href="naming.html">DBP naming</a> and the <a href="data-format.html">event format guide</a>. Check field-map links, run identity, event clock offsets and drift, dummy volumes, and, for games, episode times, button labels, and stimulus alignment. Use the pinned <a href="preprocessing.html">fMRIPrep settings</a>, confirm the anatomical reference and output spaces, then check volume counts, TR, confound rows, masks, registration, and surfaces. Record the input version, tools, settings, and output spaces. Check the exact exported headers, file timestamps, sidecars, reports, and embedded media again; a BIDS validation pass is not an anonymization check.</li>
 <li><strong>Packaging and transfer:</strong> Keep brain-masked images in the derivative dataset; never relabel them as raw scans. Preserve derivative metadata and check that task and stimulus references resolve in the upload copy. Export real files, not DataLad pointers or links back to local storage. Validate each BIDS dataset folder separately. For bulk transfer, use <a href="https://huggingface.co/docs/hub/en/storage-buckets#syncing-directories"><code>hf buckets sync --dry-run</code></a> on the clean export, review the planned paths, then sync without <code>--delete</code>. Put relative paths, byte sizes, and SHA-256 checksums in <code>manifest.tsv</code>; check paths and sizes for the full upload, and verify downloaded checksums for the pilot and at least a representative sample of a larger submission.</li>
 </ul>

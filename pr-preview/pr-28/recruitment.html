@@ -981,7 +981,35 @@
   
   
     <li class="md-nav__item">
-      <a href="data-management/data-management-setup.html" class="md-nav__link">
+      <a href="data-management/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="data-management/setup.html" class="md-nav__link">
         
   
   
@@ -1491,14 +1519,13 @@
 <li>Information and informed consent form presented and signed</li>
 <li>Normal or corrected-to-normal vision</li>
 <li>Fluent in the study/site language (native or non-native; e.g., French-speaking at French sites)</li>
-<li>No history of neurological or psychiatric disorders</li>
-<li>No hearing, language, or learning disorders</li>
 <li>No history of medication or drug abuse</li>
 <li>Prior experience with video games (familiar but non-expert, see below)</li>
 </ul>
 <h3 id="exclusion-criteria">Exclusion criteria<a class="headerlink" href="#exclusion-criteria" title="Permanent link">&para;</a></h3>
 <p>All of the following criteria must be answered <strong>No</strong>:</p>
 <ul>
+<li>Neurological or psychiatric disorder that substantially impairs task performance or ability to play the games</li>
 <li>Severe motor impairment likely to interfere with behavioral responses (such as pressing a button)</li>
 <li>Severe sensory or cognitive impairment preventing understanding of the experimental instructions</li>
 <li>MRI contraindication such as claustrophobia, cardiac pacemaker, or unknown metallic objects in the body (see separate local MRI safety screening form)</li>
@@ -1557,17 +1584,17 @@
 </ul>
 <h4 id="identifying-participants-with-tokens">Identifying participants with tokens<a class="headerlink" href="#identifying-participants-with-tokens" title="Permanent link">&para;</a></h4>
 <p>To avoid asking for names or emails inside the survey, each participant receives a personalised link containing a pseudonymous token. <br>Tokens have the form SITE-XXXXXXXX (e.g.: https://<your-survey-link>?token=GVA-7KQ2M9TX). <br>The site prefix guarantees that two sites can never generate the same token, even when they run the script independently.</p>
-<div class="language-text highlight"><pre><span></span><code>1. Set up the survey (once). In Qualtrics, open Survey flow, add an Embedded data element at the very top, 
+<div class="language-text highlight"><pre><span></span><code>1. Set up the survey (once). In Qualtrics, open Survey flow, add an Embedded data element at the very top,
 and create a field named token (exactly that, lowercase). Qualtrics will then record the token from the link with every response.
 
 2. List your participants. Create a file emails.csv with one column named email.
 
-3. Generate the links. Download make_survey_links.R, set site_code and base_url at the top of the script, 
+3. Generate the links. Download make_survey_links.R, set site_code and base_url at the top of the script,
 and run it from the folder containing emails.csv. It writes id_table.csv (email, token, link).
 
 4. Send each participant their own link.
 
-5. Adding participants later: add them to emails.csv and run the script again. 
+5. Adding participants later: add them to emails.csv and run the script again.
 Existing participants keep their token; only new people get a new one.
 </code></pre></div>
 <h2 id="modality-specific-screening">Modality-specific screening<a class="headerlink" href="#modality-specific-screening" title="Permanent link">&para;</a></h2>
