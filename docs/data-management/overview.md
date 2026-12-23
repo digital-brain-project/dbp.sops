@@ -78,7 +78,7 @@ flowchart TB
         storage2[("🖥️ storage<br/>(e.g. POSIX 💾)")]
     end
 
-    subgraph public["☁️ Public repositories"]
+    subgraph public["🌐 Public repositories"]
         openneuro["OpenNeuro / other"]
         github["GitHub"]
     end

@@ -30,7 +30,7 @@ Data management runs at the site, using deployed gitlab CI runners. It needs:
     - S3 object store, with two separate buckets (sensitive and open), each with its own
       credentials and a policy that allows at least read and write (`s3:GetObject`,
       `s3:PutObject`)
-- With local stores (`ria+file://`), `faire init`, `faire index` and the runners must all run on
+- With local stores (`ria+file:///`), `faire init`, `faire index` and the runners must all run on
   the same host
 
 ### Accounts and tokens
@@ -40,11 +40,6 @@ On [dbp.fedr8.org](https://dbp.fedr8.org):
 - the site's root group, `digital-brain-project/site-<acronym>`, with the site [acronym](naming.md#site) (created by an admin);
 - a group access token with the `api` scope and the Owner role (`create_runner` scope as well to
   register the runners), exported as `FAIRE_GITLAB_TOKEN`.
-
-On [Hugging Face](https://huggingface.co), a token with write access to the
-`digital-brain-project` organization, **with the right to create repositories**, exported as
-`HF_TOKEN` when running `faire init`: init creates the (private) release repositories. The CI
-needs another token for pushing only (see [step 2](#2-initialize-the-sites-datasets)).
 
 ## 1. Bootstrap the site's DMP
 
