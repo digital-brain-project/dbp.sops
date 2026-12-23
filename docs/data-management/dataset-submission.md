@@ -1,21 +1,22 @@
 # Preparing and submitting your site’s data { #dataset-submission }
 
-**Draft for DBP review.** This page is for the site **Data Champion**. You coordinate the checks, make sure the right people sign off, and upload the approved files. You do not need to run the software yourself. Ask your site’s technical contact to prepare the files and help with the transfer; ask your QC reviewer to check the data and your site’s data steward to confirm what may leave the site.
+This guide is for your site's **Data Champion**. It walks you through checking each recording session, formatting and processing the data, and uploading approved, anonymized files to the Digital Brain Project. It explains what to check at each step, which files can leave your site, and how to verify the upload.
 
-**In order:** save and check each session → put it in the standard DBP format → start fMRI processing as soon as the first usable session is ready → review the results → check the exact files you plan to send → upload and verify. Do quality control (QC) as you go, not just at the end.
+**In order:** save and check each session → put it in the standard DBP format → start fMRI processing as soon as the first usable session is ready → check the exact files you plan to send → upload and verify. Do quality control (QC) as you go, not just at the end.
 
 !!! warning "A private bucket is still an external transfer"
-    Treat every upload, including a pilot during the [embargo](#embargo), as a transfer outside your institution. **Only fully anonymized files may be uploaded.** The embargo limits who can see the data; it does not relax the checks below.
+    Treat every upload, including a pilot during the [embargo](#embargo), as a transfer outside your institution. **Only fully anonymized files may be uploaded.** The embargo limits who can see the data; it does not relax requirements for external transfers.
 
 ## 1. Save and check each session
 
-- Keep the original scanner and instrument exports in your site’s restricted storage. Keep the list linking DBP study IDs to participants separately. Neither goes to Hugging Face.
-- After each session, check that the expected scans or recordings, task logs, and timing signals are present and open. Check that they belong to the right participant study ID, session, task, and run. Record anything missing, repeated, or unusable; don’t reuse a failed session’s ID.
-- Ask your technical contact to register the session in the site’s data system. **Registering a session is not uploading it to the DBP bucket.**
+- Keep the raw data and instrument exports in your site's restricted storage. Keep the list linking DBP study IDs to participants separate. Neither goes to Hugging Face.
+- At scan time, enter the DBP participant study ID, session, task, and run directly on the scanner console wherever it supports those fields. Follow the [DBP naming conventions](naming.md) and use the study ID, not the participant's name, in DBP labels. Recording these labels at the source makes BIDS conversion much easier and reduces the chance of matching a scan to the wrong task log.
+- After each session, check that the expected scans or recordings, task logs, and timing signals are present and can open. Check that they belong to the right participant study ID, session, task, and run. Record anything missing, repeated, or unusable; don't reuse a failed session's ID.
+- Confirm that your site's processing system has picked up the session and started its checks. If it hasn't, ask your technical contact for help. This happens on-site; it doesn't upload anything to the DBP bucket.
 
 ## 2. Review the standard-format files
 
-**BIDS** is the standard way DBP names and organizes recordings, task events, and the files that describe them. A scan can be in BIDS format and still not be safe to share.
+**BIDS** is the standard way DBP names and organizes recordings, task events, and the files that describe them. A scan can be in BIDS format and still not be ready to share.
 
 | What happens automatically at a configured site | What needs a person |
 |---|---|
