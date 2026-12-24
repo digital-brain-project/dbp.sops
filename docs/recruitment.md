@@ -18,8 +18,6 @@ All of the following criteria must be answered **Yes**:
 - Information and informed consent form presented and signed
 - Normal or corrected-to-normal vision
 - Fluent in the study/site language (native or non-native; e.g., French-speaking at French sites)
-- No history of neurological or psychiatric disorders
-- No hearing, language, or learning disorders
 - No history of medication or drug abuse
 - Prior experience with video games (familiar but non-expert, see below)
 
@@ -27,6 +25,7 @@ All of the following criteria must be answered **Yes**:
 
 All of the following criteria must be answered **No**:
 
+- Neurological or psychiatric disorder that substantially impairs task performance or ability to play the games
 - Severe motor impairment likely to interfere with behavioral responses (such as pressing a button)
 - Severe sensory or cognitive impairment preventing understanding of the experimental instructions
 - MRI contraindication such as claustrophobia, cardiac pacemaker, or unknown metallic objects in the body (see separate local MRI safety screening form)
@@ -82,24 +81,24 @@ Video game familiarity assessment is available as a ready-to-use Qualtrics surve
 - **Preview the questionnaire (PDF)**: [dbp-screening-survey.pdf](assets/pdfs/dbp-screening-survey.pdf)
 - **Live survey (reference version)**: https://fpse.qualtrics.com/jfe/form/SV_b8aPATNcVDmwQgS
 - **Copy for your own Qualtrics account**: [dbp-screening-survey.qsf](assets/qualtrics/dbp-screening-survey.qsf)
-  
+
       In Qualtrics, choose Create project → Survey → From a file and upload the .qsf.
       Responses are then stored in your own institution's account.
-    
+
 #### Identifying participants with tokens
 To avoid asking for names or emails inside the survey, each participant receives a personalised link containing a pseudonymous token. <br>Tokens have the form SITE-XXXXXXXX (e.g.: https://<your-survey-link>?token=GVA-7KQ2M9TX). <br>The site prefix guarantees that two sites can never generate the same token, even when they run the script independently.
 
-    1. Set up the survey (once). In Qualtrics, open Survey flow, add an Embedded data element at the very top, 
+    1. Set up the survey (once). In Qualtrics, open Survey flow, add an Embedded data element at the very top,
     and create a field named token (exactly that, lowercase). Qualtrics will then record the token from the link with every response.
-    
+
     2. List your participants. Create a file emails.csv with one column named email.
-    
-    3. Generate the links. Download make_survey_links.R, set site_code and base_url at the top of the script, 
-    and run it from the folder containing emails.csv. It writes id_table.csv (email, token, link). 
-    
+
+    3. Generate the links. Download make_survey_links.R, set site_code and base_url at the top of the script,
+    and run it from the folder containing emails.csv. It writes id_table.csv (email, token, link).
+
     4. Send each participant their own link.
-    
-    5. Adding participants later: add them to emails.csv and run the script again. 
+
+    5. Adding participants later: add them to emails.csv and run the script again.
     Existing participants keep their token; only new people get a new one.
 
 ## Modality-specific screening

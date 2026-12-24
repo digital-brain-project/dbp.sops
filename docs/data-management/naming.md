@@ -4,11 +4,25 @@
 
 ### Site
 
-Each site should choose a 2-4 letters acronym: eg. Neurospin->ns, Western->uwo, Boston-College→ bc , usc, gat, gla, hfar …. 
+Each site chooses a 2–4-letter lowercase acronym. It is used in the subject names, the GitLab
+group (`site-<acronym>`) and the instrument IDs of the site.
+
+| Institution / team | Shortname | Acronym |
+|---|---|---|
+| Boston College | bostoncollege | `bc` |
+| CEA NeuroSpin | neurospin | `ns` |
+| Columbia University | columbia | `cu` |
+| Georgia Institute of Technology (Georgia Tech) | gatech | `gat` |
+| Hôpital Fondation Adolphe de Rothschild | rothschild | `hfar` |
+| Massachusetts General Hospital | mgh | `mgh` |
+| University of Geneva | unige | `ug` |
+| University of Glasgow | glasgow | `gla` |
+| University of Southern California | usc | `usc` |
+| Western University | western | `uwo` |
 
 ### Subject
 
-Subject will be named: sub-{site-acronym}0x with a 2-zero-padded number.
+Subject will be named: sub-{acronym}0x with a 2-zero-padded number.
 
 ### Session
 
@@ -27,13 +41,20 @@ For each task we need to decide a short name (eg. `task-baba`).
 
 ### Run
 
-Run are incremented for each task  `run-1`, .. `run-n`
+Runs are incremented for each task, 2-zero-padded: `run-01`, .. `run-nn`
 
 ## Naming on the MRI console: ReproIn
 
 Use [reproin-namer](https://npacore.github.io/reproin-namer/) to build the name
 
 In fMRI the pattern is  `func-bold_task-<task_name>_run-<run_id>` ,  eg. `func-bold_task-baba_run-01`.
+
+### Participant name on the console
+
+The participant name (DICOM `PatientName`) must be `sub-<subject>_ses-<session>`, e.g.
+`sub-bc01_ses-001`, with the suffix `_pilot` for a pilot session (`sub-bc99_ses-001_pilot`).
+[Data indexing](data-indexing.md) reads the subject and session from it: a different name lands
+the data in the wrong session.
 
 ## Behavioral data:
 
