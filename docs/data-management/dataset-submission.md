@@ -116,7 +116,7 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
 
 ## Embargo period and public release { #embargo }
 
-**Keep the upload private until DBP coordinates public release.** During the embargo, only authorized DBP recipients may access the data. DBP will set the release date after the initial paper; June is tentative.
+**Keep the upload private until DBP coordinates public release.** Even an upload to your site's private DBP bucket on Hugging Face is an **external transfer**. During the embargo, only authorized DBP recipients may access the data. DBP will set the release date after the initial paper; June is tentative.
 
 ## Notes for the technical contact
 
