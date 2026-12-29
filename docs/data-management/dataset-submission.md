@@ -1,6 +1,6 @@
 # Preparing and submitting your site's data { #dataset-submission }
 
-This guide walks your site's **Data Champion** through checking, formatting, and uploading data for the Digital Brain Project. Use the bold instructions as a checklist and open the details as needed.
+This guide walks your site's **Data Champion** through checking, formatting, and uploading data for the Digital Brain Project. Use the instructions as a checklist and open the details as needed.
 
 ## Process at a glance
 
