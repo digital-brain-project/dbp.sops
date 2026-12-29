@@ -62,7 +62,7 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
 **Review the exact files in the upload folder with your QC reviewer.** Leave out any file you can't verify and note what was withheld.
 
 - **Confirm that MRI images are defaced and the brain is intact.** Check surfaces and report images for visible facial features, too.
-- **Remove participant identifiers, dates, and absolute recording times.** Use DBP study IDs only. Remove dates rather than shifting them. Check filenames, metadata, logs, reports, and media. Keep timing needed for analysis, such as seconds from recording start and the interval between MRI volumes (TR).
+- **Remove participant identifiers, dates, and absolute recording times.** Use DBP study IDs only. Remove dates rather than shifting them. Check filenames, metadata, logs, reports, and media. Keep relative timing and TR.
 - **Leave out recordings of participants.** This includes voice, face, and eye-camera footage, even if embedded in another file. Eye-tracking measurements, such as gaze and pupil size, can be included without the footage.
 - **Keep task and gameplay videos silent unless they contain only audio played to the participant.** If you can't verify the full audio track, remove it. Never include room or microphone audio.
 - **Include only files needed for review and reuse.** Send processed data, matching task events, QC reports, and any unprocessed BIDS that meets this checklist. Leave out original exports, working folders, and caches.
