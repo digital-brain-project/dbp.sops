@@ -1421,19 +1421,20 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    README.md                 # what's included, what's missing, and how to use it
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    manifest.tsv              # file list used to verify the upload
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    derivatives/fmriprep/     # processed fMRI and matching files
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    rawbids/                  # optional: de-identified BIDS recordings before preprocessing
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>      participants.tsv        # recommended: one row per included participant
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>      phenotype/              # optional questionnaire measures
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>      sub-.../ses-.../func/    # fMRI and matching BIDS files, including eye tracking
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>      sub-.../ses-.../meg/     # MEG, including OPM-MEG, and matching files
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>      sub-.../ses-.../ieeg/    # iEEG and matching files
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>      stimuli/                # files referenced by BIDS task events
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    extras/                   # optional companion files outside the BIDS dataset
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>      events/                 # event files when the matching BIDS recording stays on-site
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>      eyetracking/            # separate eye-tracking measurements
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>      physio/                 # pulse, breathing, or similar measurements
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>      stimuli/                # gameplay frames.h5 or other stimulus-only video
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    qc/                       # cleaned quality checks, exceptions, and report status
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    rawbids/                  # optional BIDS dataset; example folder name
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>      dataset_description.json  # identifies the BIDS dataset root
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>      participants.tsv        # recommended: one row per included participant
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>      phenotype/              # optional questionnaire measures
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>      sub-.../ses-.../func/    # fMRI and matching BIDS files, including eye tracking
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>      sub-.../ses-.../meg/     # MEG, including OPM-MEG, and matching files
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>      sub-.../ses-.../ieeg/    # iEEG and matching files
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>      stimuli/                # files referenced by BIDS task events
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    extras/                   # optional companion files outside the BIDS dataset
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>      events/                 # event files when the matching BIDS recording stays on-site
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>      eyetracking/            # separate eye-tracking measurements
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>      physio/                 # pulse, breathing, or similar measurements
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>      stimuli/                # gameplay frames.h5 or other stimulus-only video
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    qc/                       # cleaned quality checks, exceptions, and report status
 </span></code></pre></div>
 </details>
 <details class="note">
@@ -1446,7 +1447,7 @@
 <details class="note">
 <summary>Where to put the participant list and questionnaire data</summary>
 <ul>
-<li><strong>List participants by study ID in <code>rawbids/participants.tsv</code>.</strong> BIDS <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/data-summary-files.html#participants-file">recommends this file</a> with one row per included participant and a <code>participant_id</code> column. An ID-only file is fine. If cleared for transfer, add fields such as <code>handedness</code> (e.g., <code>sub-db01</code>, <code>left</code>) and describe any extra columns in <code>participants.json</code>. A separate participant list is optional for processed-only uploads.</li>
+<li><strong>Put <code>participants.tsv</code> at the BIDS dataset root.</strong> Place it next to <code>dataset_description.json</code> and the <code>sub-.../</code> folders. In this upload example that root is named <code>rawbids/</code>; BIDS does not require that name. This folder holds de-identified BIDS recordings before preprocessing, not original instrument exports. BIDS <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/data-summary-files.html#participants-file">recommends <code>participants.tsv</code></a> with one row per included participant and a <code>participant_id</code> column for study IDs. An ID-only file is fine. If cleared for transfer, add fields such as <code>handedness</code> (e.g., <code>sub-db01</code>, <code>left</code>) and describe any extra columns in <code>participants.json</code>. A separate participant list is optional for processed-only uploads.</li>
 <li><strong>Put any questionnaire measures you share in a separate BIDS assessment table.</strong> The <a href="../recruitment.html#demographic-information">Recruitment and Screening SOP</a> says what to collect, not what to upload. Use a <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/phenotypic-and-assessment-data.html">BIDS <code>phenotype/</code> table</a> with the same <code>participant_id</code> values. For example, put <a href="../recruitment.html#video-game-familiarity-assessment">game familiarity</a> in <code>rawbids/phenotype/game_familiarity.tsv</code> with a matching JSON file describing questions and units. Keep original forms and survey tokens on-site.</li>
 </ul>
 </details>
