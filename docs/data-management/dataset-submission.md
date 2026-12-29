@@ -29,8 +29,9 @@ This guide walks your site's **Data Champion** through checking, formatting, and
 ### Start with one session per stream
 
 - **Index one representative session for each kind of data your site collects.** A stream is a kind of data, such as fMRI, MEG, task logs or toolbox outputs, physiological measurements, or OBS screen recordings. Use the same session for streams recorded together. Check that the files match by study ID, session, task, and run.
-- **Check the conversion after indexing.** On-site indexing does not wait for BIDS validation; the GitLab checks run afterward. Index task logs in parallel even if their converters still need work. Ask your technical contact to track any corrections to filenames, folders, or conversion in Git so they can be reviewed and repeated.
-- **Process the remaining sessions once a stream passes review.** If a stream fails, fix and rerun the pilot session before processing the rest of that stream.
+- **Check the BIDS files produced after `faire` indexes the session.** Indexing starts conversion on your site's computers. For example, scanner DICOMs are converted to NIfTI images and JSON files and organized in BIDS. GitLab then checks whether the converted files follow BIDS rules.
+- **Index a sample of the task logs alongside the recordings.** If a task already produces a BIDS-compatible `_events.tsv` table, the conversion may just need to name it and put it in the right folder. Others need a script to turn their logs into that table, for example by turning button presses in a game's `events.jsonl` log into timed event rows. You can index the pilot logs before that script is ready. See the [event formatting guide](data-format.md).
+- **Process the remaining sessions once a stream passes review.** If a stream fails, ask your technical contact to track the fix in Git and rerun the pilot before processing the rest of the stream.
 
 ## 2. Review the standard-format files
 
