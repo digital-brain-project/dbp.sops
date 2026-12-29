@@ -28,7 +28,7 @@ This guide walks your site's **Data Champion** through checking, formatting, and
 
 ### Start with one session per stream
 
-- **Index one representative session for each kind of data your site collects.** A stream is a kind of data, such as fMRI, MEG, task logs or toolbox outputs, physiological measurements, or OBS screen recordings. Use the same session for streams recorded together. Check that the files match by study ID, session, task, and run.
+- **Index one representative session for each kind of data your site collects.** A stream is a kind of data, such as fMRI, MEG (including OPM-MEG), intracranial EEG (iEEG), task logs or toolbox outputs, physiological measurements, or OBS screen recordings. Use the same session for streams recorded together. Check that the files match by study ID, session, task, and run.
 - **Check the BIDS files produced after `faire` indexes the session.** Indexing starts conversion on your site's computers. For example, scanner DICOMs are converted to NIfTI images and JSON files and organized in BIDS. GitLab then checks whether the converted files follow BIDS rules.
 - **Index a sample of the task logs alongside the recordings.** If a task already produces a BIDS-compatible `_events.tsv` table, the conversion may just need to name it and put it in the right folder. Others need a script to turn their logs into that table, for example by turning button presses in a game's `events.jsonl` log into timed event rows. You can index the pilot logs before that script is ready. See the [event formatting guide](data-format.md).
 - **Process the remaining sessions once a stream passes review.** If a stream fails, ask your technical contact to track the fix in Git and rerun the pilot before processing the rest of the stream.
@@ -84,6 +84,8 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
           participants.tsv        # recommended: one row per included participant
           phenotype/              # optional questionnaire measures
           sub-.../ses-.../func/    # fMRI and matching BIDS files, including eye tracking
+          sub-.../ses-.../meg/     # MEG, including OPM-MEG, and matching files
+          sub-.../ses-.../ieeg/    # iEEG and matching files
           stimuli/                # files referenced by BIDS task events
         extras/                   # optional companion files outside the BIDS dataset
           events/                 # event files when the raw recording stays on-site
@@ -108,7 +110,7 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
 
 ## 6. Upload, verify, and tell DBP
 
-1. **Send fMRI and MEG with their matching task events first.** For fMRI, prefer reviewed fMRIPrep outputs. If DBP needs an early check, send a pilot without waiting for streams that still need work, such as OBS video.
+1. **Send neural recordings and their matching task events first.** This includes fMRI, MEG (including OPM-MEG), and iEEG, depending on what your site collects. For fMRI, prefer reviewed fMRIPrep outputs. If DBP needs an early check, send a pilot without waiting for streams that still need work, such as OBS video.
 2. **Upload the reviewed folder to your site's assigned private bucket.** Find it in the [DBP Hugging Face bucket directory](https://huggingface.co/buckets/digital-brain-project). Ask your technical contact to help with large transfers.
 3. **Verify the upload before telling DBP it is ready.** Compare the upload with the file list and download and open a representative run, its events, and its processed files. Tell DBP the exact bucket folder and version. Use a new version for corrections or additions.
 
