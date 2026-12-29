@@ -16,7 +16,7 @@ This guide walks your site's **Data Champion** through checking, formatting, and
 
 ## 1. Save and check each session
 
-- **Keep original recordings and instrument exports on-site.** Store them, including original DICOMs and undefaced scans, separately from the list linking study IDs to participants.
+- **Keep original recordings and instrument exports on-site.** Store them, including original DICOMs and raw scans, separately from the list linking study IDs to participants.
 - **Enter the study ID, session, task, and run on the scanner console whenever possible.** Follow the [DBP naming conventions](naming.md) and use the study ID, not the participant's name, in DBP labels. Recording these labels at the source makes BIDS conversion easier and reduces the chance of matching a scan to the wrong task log.
 - **Check that the files for each session are complete and readable.** Look for scans or recordings, task logs, and timing signals. Verify the study ID, session, task, and run. Record anything missing, repeated, or unusable; don't reuse a failed session's ID.
 - **Confirm that the session appears on your site's DBP GitLab review page.** If it doesn't appear or the checks haven't started, ask your technical contact to confirm that the files arrived and that `faire` indexed them.
