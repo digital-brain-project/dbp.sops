@@ -65,7 +65,8 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
 - **Remove participant identifiers, dates, and absolute recording times.** Use DBP study IDs only. Remove dates rather than shifting them. Check filenames, metadata, logs, reports, and media. Keep relative timing and TR.
 - **Leave out recordings of participants' voices or faces.** Also omit eye-camera footage, even if embedded in another file. Brain recordings and behavioral measurements, such as button presses, gaze, and pupil size, can be included if they meet the rest of this checklist.
 - **Keep task and gameplay videos silent unless they contain only audio played to the participant.** If you can't verify the full audio track, remove it. Never include room or microphone audio.
-- **Include only files needed for review and reuse.** Send processed data, matching task events, QC reports, and any unprocessed BIDS that meets this checklist. Leave out original exports, working folders, and caches.
+- **De-identify recordings before uploading them, even if they haven't been preprocessed.** You can upload BIDS-converted recordings before preprocessing once they meet this checklist. BIDS conversion alone does not remove faces, dates, or other identifying information.
+- **Include only files needed for review and reuse.** Send the relevant recordings, matching task events, and QC reports. Leave out original exports, working folders, and caches.
 
 ## 5. Put the files in the right folders { #folder-layout }
 
@@ -80,7 +81,7 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
         README.md                 # what's included, what's missing, and how to use it
         manifest.tsv              # file list used to verify the upload
         derivatives/fmriprep/     # processed fMRI and matching files
-        rawbids/                  # optional: unprocessed BIDS
+        rawbids/                  # optional: de-identified BIDS recordings before preprocessing
           participants.tsv        # recommended: one row per included participant
           phenotype/              # optional questionnaire measures
           sub-.../ses-.../func/    # fMRI and matching BIDS files, including eye tracking
@@ -88,7 +89,7 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
           sub-.../ses-.../ieeg/    # iEEG and matching files
           stimuli/                # files referenced by BIDS task events
         extras/                   # optional companion files outside the BIDS dataset
-          events/                 # event files when the raw recording stays on-site
+          events/                 # event files when the matching BIDS recording stays on-site
           eyetracking/            # separate eye-tracking measurements
           physio/                 # pulse, breathing, or similar measurements
           stimuli/                # gameplay frames.h5 or other stimulus-only video
@@ -104,8 +105,8 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
     - **Put any questionnaire measures you share in a separate BIDS assessment table.** The [Recruitment and Screening SOP](../recruitment.md#demographic-information) says what to collect, not what to upload. Use a [BIDS `phenotype/` table](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/phenotypic-and-assessment-data.html) with the same `participant_id` values. For example, put [game familiarity](../recruitment.md#video-game-familiarity-assessment) in `rawbids/phenotype/game_familiarity.tsv` with a matching JSON file describing questions and units. Keep original forms and survey tokens on-site.
 
 ??? note "Where to put eye tracking, physiology, and gameplay video"
-    - **Put eye-tracking measurements beside the matching BIDS run.** For fMRI, use `func/` with a `_physio.tsv.gz` table and matching `_physio.json`. See [BIDS eye tracking](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking). If the raw run stays on-site, use `extras/eyetracking/` and describe the matching run and timing in the README.
-    - **Put pulse and breathing measurements beside the matching BIDS run.** Use the [BIDS physiological recording format](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html), or `extras/physio/` if the raw run stays on-site. Preserve the timing needed to align the measurements to the run.
+    - **Put eye-tracking measurements beside the matching BIDS run.** For fMRI, use `func/` with a `_physio.tsv.gz` table and matching `_physio.json`. See [BIDS eye tracking](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking). If the matching BIDS run stays on-site, use `extras/eyetracking/` and describe the matching run and timing in the README.
+    - **Put pulse and breathing measurements beside the matching BIDS run.** Use the [BIDS physiological recording format](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html), or `extras/physio/` if the matching BIDS run stays on-site. Preserve the timing needed to align the measurements to the run.
     - **Put stimulus-only gameplay or screen recordings in `extras/stimuli/`.** Keep rendered gameplay in `frames.h5`, separate from the event table; see the [event formatting SOP](data-format.md#games-gameplay). For OBS, use a copy showing only the task or game as presented, with no identifying overlays. Name the folder for the matching subject, session, task, and run, and explain the video timing in the README.
 
 ## 6. Upload, verify, and tell DBP
@@ -121,7 +122,7 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
 ## Notes for the technical contact
 
 ??? note "Technical checks and transfer details"
-    - **Check that the automated jobs ran for the session.** DataLad tracks files and processing history; `faire` and GitLab CI start jobs on the site's own runners. See [setup](setup.md) and [indexing](data-indexing.md). Raw BIDS checks cover metadata, full files, stream completeness, and `forbids` when the pilot configuration is in place. MRIQC is a preview for human review. The manual merge into `rawbids` `dev` triggers the configured derivatives, which have their own review.
+    - **Check that the automated jobs ran for the session.** DataLad tracks files and processing history; `faire` and GitLab CI start jobs on the site's own runners. See [setup](setup.md) and [indexing](data-indexing.md). Before preprocessing, BIDS checks cover metadata, full files, and stream completeness. The `forbids` protocol check runs once the pilot configuration is in place. MRIQC is a preview for human review. The manual merge into `rawbids` `dev` triggers the configured derivatives, which have their own review.
     - **Verify run identity, timing, and the preprocessing results.** Follow [DBP naming](naming.md) and the [event format guide](data-format.md). Check field-map links, clock offsets and drift, dummy volumes, and, for games, episode times, button labels, and stimulus alignment. Use the pinned [fMRIPrep settings](preprocessing.md). Confirm the anatomical reference and output spaces; check volume counts, TR, confound rows, masks, registration, and surfaces. Record input versions, tools, settings, and output spaces.
     - **Check metadata and references in the actual upload copy.** Review headers, file timestamps, sidecars, reports, and embedded media. A BIDS pass is not an anonymization check. Keep brain-masked images in the derivative dataset, preserve derivative metadata, and validate each BIDS dataset folder separately. Export real files, not DataLad pointers or links to local storage.
     - **Preview the bulk transfer and verify the uploaded files.** Use [`hf buckets sync --dry-run`](https://huggingface.co/docs/hub/en/storage-buckets#syncing-directories) on the clean export, review the planned paths, then sync without `--delete`. Put relative paths, byte sizes, and SHA-256 checksums in `manifest.tsv`. Check paths and sizes for the full upload and verify downloaded checksums for the pilot and a representative sample of a larger submission.
