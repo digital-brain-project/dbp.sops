@@ -1584,19 +1584,19 @@
 </ul>
 <h4 id="identifying-participants-with-tokens">Identifying participants with tokens<a class="headerlink" href="#identifying-participants-with-tokens" title="Permanent link">&para;</a></h4>
 <p>To avoid asking for names or emails inside the survey, each participant receives a personalised link containing a pseudonymous token. <br>Tokens have the form SITE-XXXXXXXX (e.g.: https://<your-survey-link>?token=GVA-7KQ2M9TX). <br>The site prefix guarantees that two sites can never generate the same token, even when they run the script independently.</p>
-<div class="language-text highlight"><pre><span></span><code>1. Set up the survey (once). In Qualtrics, open Survey flow, add an Embedded data element at the very top,
-and create a field named token (exactly that, lowercase). Qualtrics will then record the token from the link with every response.
-
-2. List your participants. Create a file emails.csv with one column named email.
-
-3. Generate the links. Download make_survey_links.R, set site_code and base_url at the top of the script,
-and run it from the folder containing emails.csv. It writes id_table.csv (email, token, link).
-
-4. Send each participant their own link.
-
-5. Adding participants later: add them to emails.csv and run the script again.
-Existing participants keep their token; only new people get a new one.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. Set up the survey (once). In Qualtrics, open Survey flow, add an Embedded data element at the very top,
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>and create a field named token (exactly that, lowercase). Qualtrics will then record the token from the link with every response.
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>2. List your participants. Create a file emails.csv with one column named email.
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>3. Generate the links. Download make_survey_links.R, set site_code and base_url at the top of the script,
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>and run it from the folder containing emails.csv. It writes id_table.csv (email, token, link).
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>4. Send each participant their own link.
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>5. Adding participants later: add them to emails.csv and run the script again.
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Existing participants keep their token; only new people get a new one.
+</span></code></pre></div>
 <h2 id="modality-specific-screening">Modality-specific screening<a class="headerlink" href="#modality-specific-screening" title="Permanent link">&para;</a></h2>
 <h3 id="mri-check">MRI check<a class="headerlink" href="#mri-check" title="Permanent link">&para;</a></h3>
 <ul>
