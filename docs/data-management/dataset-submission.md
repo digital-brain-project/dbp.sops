@@ -4,12 +4,12 @@ This guide walks your site's **Data Champion** through checking, formatting, and
 
 ## Process at a glance
 
-1. **Save and check each session as you go.**
-2. **Review the BIDS conversion and flag any problems.**
-3. **Confirm that fMRIPrep starts early for fMRI.**
-4. **Check every file for identifying information.**
-5. **Put the files in a separate upload folder.**
-6. **Upload to your site's Hugging Face bucket and verify the transfer.**
+1. Save and check each session as you go.
+2. Review the BIDS conversion and flag any problems.
+3. Confirm that fMRIPrep starts early for fMRI.
+4. Check every file for identifying information.
+5. Put the files in a separate upload folder.
+6. Upload to your site's Hugging Face bucket and verify the transfer.
 
 !!! warning "A private bucket is still an external transfer"
     **Upload only fully anonymized files, even for a pilot during the [embargo](#embargo).**
