@@ -33,6 +33,7 @@ nav:
       - Preprocessing: data-management/preprocessing.md
       - Validation reports (neuralreport): data-management/neuralreport.md
       - Event data formats: data-management/data-format.md
+      - Preparing and submitting site data: data-management/dataset-submission.md
 theme:
   name: material
   features:
