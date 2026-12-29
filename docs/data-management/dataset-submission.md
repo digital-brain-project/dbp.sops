@@ -70,7 +70,7 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
 
 ## 5. Put the files in the right folders { #folder-layout }
 
-- **Ask your technical contact to create a clean upload folder.** Use your site's assigned bucket. Never copy the whole scanner export, local data store, or processing folder. Use only the folders that apply; a pilot can use the same layout with fewer files.
+- **Ask your technical contact to create a clean upload folder.** If you're including BIDS recordings before preprocessing, use the upload folder itself as the BIDS root. Put subject folders directly inside it, with `func/`, `meg/`, or `ieeg/` inside the subject or session folders. Use only the folders that apply; a pilot can use the same layout with fewer files. Never copy the whole scanner export, local data store, or processing folder.
 - **Write a README that explains what's in the upload.** List the included sessions by study ID, what stayed on-site, and whether any streams or reviews are pending. Explain how companion files match the recordings. Don't include participant dates.
 
 ??? example "Example upload folder layout"
@@ -80,17 +80,15 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
       submissions/v001/           # first reviewed batch; use v002 for a correction
         README.md                 # what's included, what's missing, and how to use it
         manifest.tsv              # file list used to verify the upload
-        participants.tsv          # for processed-only uploads; otherwise put it in rawbids/
+        participants.tsv          # one row per participant, even for processed-only uploads
+        dataset_description.json  # identifies the BIDS root if sharing recordings before preprocessing
+        phenotype/                # optional questionnaire measures
+        sub-.../ses-.../func/      # de-identified BIDS fMRI and matching files, including eye tracking
+        sub-.../ses-.../meg/       # de-identified BIDS MEG, including OPM-MEG, and matching files
+        sub-.../ses-.../ieeg/      # de-identified BIDS iEEG and matching files
+        stimuli/                  # files referenced by BIDS task events
         derivatives/fmriprep/     # processed fMRI and matching files
-        rawbids/                  # optional BIDS dataset; example folder name
-          dataset_description.json  # identifies the BIDS dataset root
-          participants.tsv        # recommended: one row per included participant
-          phenotype/              # optional questionnaire measures
-          sub-.../ses-.../func/    # fMRI and matching BIDS files, including eye tracking
-          sub-.../ses-.../meg/     # MEG, including OPM-MEG, and matching files
-          sub-.../ses-.../ieeg/    # iEEG and matching files
-          stimuli/                # files referenced by BIDS task events
-        extras/                   # optional companion files outside the BIDS dataset
+        extras/                   # optional non-BIDS companion files
           events/                 # event files when the matching BIDS recording stays on-site
           eyetracking/            # separate eye-tracking measurements
           physio/                 # pulse, breathing, or similar measurements
@@ -99,12 +97,12 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
     ```
 
 ??? note "Where to put task events and stimulus files"
-    - **Keep BIDS task events beside their matching recordings.** For fMRI, put `_events.tsv` files and their JSON descriptions in `func/` beside the matching BIDS scans. Remove any facial features before sharing scans, even if the scans haven't been preprocessed. Put stimulus files in `rawbids/stimuli/`. If the event table uses a `stim_file` column, its paths start inside `stimuli/`. See the [BIDS events specification](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html).
-    - **Use `extras/` for cleared companion files when the matching BIDS recording stays on-site.** In this upload layout, put event tables and JSON descriptions in `extras/events/` and any needed stimulus files in `extras/stimuli/`. This folder is outside the BIDS dataset and is not part of the BIDS standard. Keep the original BIDS event filenames. Explain how they match the processed runs and check that the references work from the upload copy.
+    - **Keep BIDS task events beside their matching recordings.** For fMRI, put `_events.tsv` files and their JSON descriptions in `func/` beside the matching BIDS scans. Remove any facial features before sharing scans, even if the scans haven't been preprocessed. Put stimulus files in `stimuli/` at the BIDS root. If the event table uses a `stim_file` column, its paths start inside `stimuli/`. See the [BIDS events specification](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html).
+    - **Use `extras/` for cleared companion files when the matching BIDS recording stays on-site.** In this upload layout, put event tables and JSON descriptions in `extras/events/` and any needed stimulus files in `extras/stimuli/`. This is a companion folder in the upload layout, not a standard BIDS folder. Keep the original BIDS event filenames. Explain how they match the processed runs and check that the references work from the upload copy.
 
 ??? note "Where to put the participant list and questionnaire data"
-    - **Include `participants.tsv` even if you upload only processed data.** For a processed-only upload, put the file beside the upload README. If you include BIDS recordings before preprocessing, put it at the BIDS dataset root beside `dataset_description.json` and the `sub-.../` folders. The example calls that folder `rawbids/`; BIDS does not require that name. BIDS [recommends `participants.tsv`](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/data-summary-files.html#participants-file) with one row per included participant and a `participant_id` column for study IDs. Include de-identified fields such as `handedness` (e.g., `sub-db01`, `left`) when available and appropriate to share. Describe any extra columns in a `participants.json` file next to the table.
-    - **Put any questionnaire measures you share in a separate BIDS assessment table.** The [Recruitment and Screening SOP](../recruitment.md#demographic-information) says what to collect, not what to upload. Use a [BIDS `phenotype/` table](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/phenotypic-and-assessment-data.html) with the same `participant_id` values. For example, put [game familiarity](../recruitment.md#video-game-familiarity-assessment) in `rawbids/phenotype/game_familiarity.tsv` with a matching JSON file describing questions and units. Keep original forms and survey tokens on-site.
+    - **Include `participants.tsv` even if you upload only processed data.** Put it beside the upload README. If you include BIDS recordings before preprocessing, this is also the BIDS root, beside `dataset_description.json` and the `sub-.../` folders. BIDS [recommends `participants.tsv`](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/data-summary-files.html#participants-file) with one row per included participant and a `participant_id` column for study IDs. Include de-identified fields such as `handedness` (e.g., `sub-db01`, `left`) when available and appropriate to share. Describe any extra columns in a `participants.json` file next to the table.
+    - **Put any questionnaire measures you share in a separate BIDS assessment table.** The [Recruitment and Screening SOP](../recruitment.md#demographic-information) says what to collect, not what to upload. Use a [BIDS `phenotype/` table](https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/phenotypic-and-assessment-data.html) with the same `participant_id` values. For example, put [game familiarity](../recruitment.md#video-game-familiarity-assessment) in `phenotype/game_familiarity.tsv` at the upload root with a matching JSON file describing questions and units. Keep original forms and survey tokens on-site.
 
 ??? note "Where to put eye tracking, physiology, and gameplay video"
     - **Put eye-tracking measurements beside the matching BIDS run.** For fMRI, use `func/` with a `_physio.tsv.gz` table and matching `_physio.json`. See [BIDS eye tracking](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking). If the matching BIDS run stays on-site, use `extras/eyetracking/` and describe the matching run and timing in the README.
@@ -126,5 +124,5 @@ BIDS is the standard way DBP names and organizes recordings, task events, and th
 ??? note "Technical checks and transfer details"
     - **Check that the automated jobs ran for the session.** DataLad tracks files and processing history; `faire` and GitLab CI start jobs on the site's own runners. See [setup](setup.md) and [indexing](data-indexing.md). Before preprocessing, BIDS checks cover metadata, full files, and stream completeness. The `forbids` protocol check runs once the pilot configuration is in place. MRIQC is a preview for human review. The manual merge into `rawbids` `dev` triggers the configured derivatives, which have their own review.
     - **Verify run identity, timing, and the preprocessing results.** Follow [DBP naming](naming.md) and the [event format guide](data-format.md). Check field-map links, clock offsets and drift, dummy volumes, and, for games, episode times, button labels, and stimulus alignment. Use the pinned [fMRIPrep settings](preprocessing.md). Confirm the anatomical reference and output spaces; check volume counts, TR, confound rows, masks, registration, and surfaces. Record input versions, tools, settings, and output spaces.
-    - **Check metadata and references in the actual upload copy.** Review headers, file timestamps, sidecars, reports, and embedded media. A BIDS pass is not an anonymization check. Keep brain-masked images in the derivative dataset, preserve derivative metadata, and validate each BIDS dataset folder separately. Export real files, not DataLad pointers or links to local storage.
+    - **Check metadata and references in the actual upload copy.** Review headers, file timestamps, sidecars, reports, and embedded media. A BIDS pass is not an anonymization check. Keep brain-masked images in the derivative dataset and preserve derivative metadata. Validate each BIDS dataset separately, excluding upload-only files such as `manifest.tsv`, `extras/`, and `qc/` from BIDS validation. Export real files, not DataLad pointers or links to local storage.
     - **Preview the bulk transfer and verify the uploaded files.** Use [`hf buckets sync --dry-run`](https://huggingface.co/docs/hub/en/storage-buckets#syncing-directories) on the clean export, review the planned paths, then sync without `--delete`. Put relative paths, byte sizes, and SHA-256 checksums in `manifest.tsv`. Check paths and sizes for the full upload and verify downloaded checksums for the pilot and a representative sample of a larger submission.
