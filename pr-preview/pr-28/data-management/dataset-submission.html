@@ -1046,6 +1046,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#process-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-save-and-check-each-session" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1193,6 +1204,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#process-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-save-and-check-each-session" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1315,141 +1337,142 @@
 
 
 <h1 id="dataset-submission">Preparing and submitting your site's data<a class="headerlink" href="#dataset-submission" title="Permanent link">&para;</a></h1>
-<p>This guide is for your site's <strong>Data Champion</strong>. It walks you through checking each recording session, formatting and processing the data, and uploading approved, anonymized files to the Digital Brain Project. It explains what to check at each step, which files can leave your site, and how to verify the upload.</p>
-<p><strong>Process</strong></p>
+<p>This guide is for your site's <strong>Data Champion</strong>. It walks you through checking each recording session, formatting and processing the data, and uploading approved, anonymized files to the Digital Brain Project. Use the bold instructions as a checklist, and open the extra details when you need them.</p>
+<h2 id="process-at-a-glance">Process at a glance<a class="headerlink" href="#process-at-a-glance" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Save each session and run quality checks as you go, not just at the end.</li>
-<li>Confirm that <code>faire</code> triggered BIDS conversion and the automated checks. Review anything flagged with your QC reviewer, using DBP's <a href="data-format.html">event formatting</a> and <a href="naming.html">naming conventions</a> as guides.</li>
-<li>For fMRI, confirm that fMRIPrep starts automatically after the first usable session is approved and merged and its reference anatomy scan is ready. Review the results as they come in.</li>
-<li>Check that the upload folder contains all expected files and that each file is deidentified and cleared to share.</li>
-<li>Upload to your site's Hugging Face bucket and verify the transfer.</li>
+<li><strong>Save and check each session as you go.</strong></li>
+<li><strong>Review the BIDS conversion and flag any problems.</strong></li>
+<li><strong>Confirm that fMRIPrep starts early for fMRI.</strong></li>
+<li><strong>Check that every file is safe and cleared to share.</strong></li>
+<li><strong>Put the approved files in a separate upload folder.</strong></li>
+<li><strong>Upload to your site's Hugging Face bucket and verify the transfer.</strong></li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">A private bucket is still an external transfer</p>
-<p>Treat every upload to Hugging Face, including a pilot during the <a href="#embargo">embargo</a>, as a transfer outside your institution. <strong>Only fully anonymized files may be uploaded.</strong> The embargo limits who can see the data; it does not change requirements for external transfers.</p>
+<p><strong>Upload only fully anonymized files that your site has cleared for external transfer.</strong> This applies to every upload, including a pilot during the <a href="#embargo">embargo</a>. The embargo limits who can see the data; it does not change the transfer requirements.</p>
 </div>
 <h2 id="1-save-and-check-each-session">1. Save and check each session<a class="headerlink" href="#1-save-and-check-each-session" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Keep your original recordings and instrument exports in your site's restricted storage. Keep the list linking DBP study IDs to participants separate. Neither goes into Hugging Face.</li>
-<li>At scan time, enter the DBP participant study ID, session, task, and run directly on the scanner console wherever it supports those fields. Follow the <a href="naming.html">DBP naming conventions</a> and use the study ID, not the participant's name, in DBP labels. Recording these labels at the source makes BIDS conversion much easier and reduces the chance of matching a scan to the wrong task log.</li>
-<li>After each session, check that the expected scans or recordings, task logs, and timing signals are present and can open. Check that they belong to the right participant study ID, session, task, and run. Record anything missing, repeated, or unusable; don't reuse a failed session's ID.</li>
-<li><strong>Confirm the session appears on your site's DBP GitLab review page.</strong> If it doesn't appear or the checks haven't started, ask your technical contact to confirm that all expected files arrived and that <code>faire</code> indexed them.</li>
+<li><strong>Keep the original recordings and instrument exports on-site.</strong> Store them in your site's restricted storage, separately from the list linking DBP study IDs to participants. Neither goes to Hugging Face.</li>
+<li><strong>Enter the study ID, session, task, and run on the scanner console whenever possible.</strong> Follow the <a href="naming.html">DBP naming conventions</a> and use the study ID, not the participant's name, in DBP labels. Recording these labels at the source makes BIDS conversion easier and reduces the chance of matching a scan to the wrong task log.</li>
+<li><strong>Check that the files for each session are complete and readable.</strong> Look for scans or recordings, task logs, and timing signals. Verify the study ID, session, task, and run. Record anything missing, repeated, or unusable; don't reuse a failed session's ID.</li>
+<li><strong>Confirm that the session appears on your site's DBP GitLab review page.</strong> If it doesn't appear or the checks haven't started, ask your technical contact to confirm that the files arrived and that <code>faire</code> indexed them.</li>
 </ul>
-<div class="admonition info">
-<p class="admonition-title">What is faire?</p>
-<p><code>faire</code> is the tool DBP uses to match incoming files to the right study ID and session. This step is called <a href="data-indexing.html">indexing</a>. It opens or updates a review page in <a href="https://dbp.fedr8.org">DBP GitLab</a> and starts conversion and quality checks on your site's computers. At some sites this happens automatically when the equipment finishes sending the files; otherwise, your technical contact starts it manually.</p>
+<details class="info">
+<summary>What is faire?</summary>
+<p><code>faire</code> matches incoming files to the right study ID and session. This step is called <a href="data-indexing.html">indexing</a>. It opens or updates a review page in <a href="https://dbp.fedr8.org">DBP GitLab</a> and starts conversion and quality checks on your site's computers. At some sites this happens automatically when the equipment finishes sending the files; otherwise, your technical contact starts it manually.</p>
 <p>GitLab is where you see the checks and review the session. The recordings stay on-site. Uploading approved files to Hugging Face is a separate step. For setup details, see the <a href="setup.html">Data Management Setup SOP</a>.</p>
-</div>
+</details>
 <h3 id="start-with-one-session-per-stream">Start with one session per stream<a class="headerlink" href="#start-with-one-session-per-stream" title="Permanent link">&para;</a></h3>
-<p>A stream is one kind of data your site collects, such as fMRI, MEG, task logs and toolbox outputs, physiological measurements, or OBS screen recordings. Ask your technical contact to index one representative session for each configured stream, where collected. Use the same session for streams recorded together, and check that the files can be matched by study ID, session, task, and run.</p>
 <ul>
-<li><strong>Index first, then check the conversion.</strong> The on-site indexing step does not wait for BIDS validation. The GitLab checks run afterward. Keep the collected originals on-site; ask your technical contact to track corrections to filenames, folder structure, or conversion in Git so they can be reviewed and repeated.</li>
-<li><strong>Scale up the streams that work.</strong> Once a pilot stream converts correctly and passes review, process the rest of its sessions. If a stream fails, fix and rerun it on the pilot session before processing the rest. Start indexing task logs in parallel; their converters do not have to be finished first.</li>
+<li><strong>Index one representative session for each kind of data your site collects.</strong> A stream is a kind of data, such as fMRI, MEG, task logs or toolbox outputs, physiological measurements, or OBS screen recordings. Use the same session for streams recorded together. Check that the files match by study ID, session, task, and run.</li>
+<li><strong>Check the conversion after indexing.</strong> On-site indexing does not wait for BIDS validation; the GitLab checks run afterward. Index task logs in parallel even if their converters still need work. Ask your technical contact to track any corrections to filenames, folders, or conversion in Git so they can be reviewed and repeated.</li>
+<li><strong>Process the remaining sessions once a stream passes review.</strong> If a stream fails, fix and rerun the pilot session before processing the rest of that stream.</li>
 </ul>
 <h2 id="2-review-the-standard-format-files">2. Review the standard-format files<a class="headerlink" href="#2-review-the-standard-format-files" title="Permanent link">&para;</a></h2>
-<p><strong>BIDS</strong> is the standard way DBP names and organizes recordings, task events, and the files that describe them.</p>
-<table>
-<thead>
-<tr>
-<th>What happens automatically at a configured site</th>
-<th>What needs a person</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Once <code>faire</code> indexes the session, GitLab starts automated jobs on your site's computers. These jobs convert the recordings to BIDS, deface anatomical scans, check the file format, and look for missing recordings. For MRI, the jobs generate an image-quality report called <strong>MRIQC</strong> and, if configured, check that the scans match the expected scanner settings.</td>
-<td>Open the session's review page with your QC reviewer. Confirm the checks passed or warnings were explained. Inspect the reports for motion, artifacts, missing brain coverage, or a face still visible. Confirm that the right tasks and events are paired with the right recordings and that their timing matches.</td>
-</tr>
-<tr>
-<td>After a reviewer approves and finalizes the session (the <strong>Merge</strong> step on the review page), the site system starts the configured processing jobs, including <strong>fMRIPrep</strong> for fMRI.</td>
-<td>Don't treat a green check or a finished job as sign-off. Have the reviewer approve only after resolving problems or documenting what must be excluded. If the checks or processing job don't appear, ask your technical contact to investigate.</td>
-</tr>
-</tbody>
-</table>
-<p>See the <a href="data-curation.html">session review instructions</a> and <a href="qa-qc.html">QC checklist</a>. Your technical contact can use the <a href="data-format.html">event format guide</a> to turn toolbox outputs into task events and check that the labels and timing match the recording. For MEG, don't use fMRI volume numbers from Multi-task Battery (MTB) logs as event times. Use verified triggers in the MEG recording (for example, in the <code>.fif</code> file), where available, to align the task events. If the timing can't be verified, flag it for review.</p>
-<h2 id="3-confirm-fmriprep-starts-early-and-review-the-results">3. Confirm fMRIPrep starts early and review the results<a class="headerlink" href="#3-confirm-fmriprep-starts-early-and-review-the-results" title="Permanent link">&para;</a></h2>
-<p><strong>For fMRI, review the first usable session as soon as its reference anatomy scan is ready.</strong> Once the initial checks pass and the reviewer approves and merges the session, the <code>faire</code> workflow starts fMRIPrep automatically. Check in GitLab that the job has started; if it hasn't, ask your technical contact. You don't need to wait for the rest of the participants, the upload, or NeuralReport.</p>
+<p>BIDS is the standard way DBP names and organizes recordings, task events, and the files that describe them.</p>
 <ul>
-<li><strong>Review the results as they come in.</strong> Ask the QC reviewer to check that each expected run is present, the brain mask didn't cut away brain tissue, the scans line up correctly, and the scan and event timing still match. Record runs that need to be reprocessed or left out. Non-fMRI sessions follow their own <a href="preprocessing.html">processing instructions</a>; they don't wait for fMRIPrep.</li>
-<li><strong>Run a small <a href="neuralreport.html">NeuralReport</a> early.</strong> Ask your site or the DBP validation team to run it once a representative session is ready. It checks whether the recordings and events can be read and analyzed together. For games, start with button presses and rendered video where available, plus game events where logged. Use the full report for submission review. If DBP needs the uploaded files to run it, label the package <strong>pending central validation</strong>. NeuralReport does not replace site QC or transfer approval.</li>
+<li><strong>Review the automated checks in GitLab with your QC reviewer.</strong> Confirm the checks passed or the warnings were explained. Check the MRIQC report for motion, artifacts, and missing brain coverage, and check that defacing removed facial features without damaging the brain. A green check is not a human sign-off.</li>
+<li><strong>Check that tasks and events match the right recordings.</strong> Ask your technical contact to use the <a href="data-format.html">event formatting guide</a> to convert toolbox outputs and check event labels and timing.</li>
+<li><strong>Approve and merge the session only after reviewing flagged issues.</strong> Resolve problems or document what must be excluded. Ask your technical contact to investigate missing checks or jobs. See the <a href="data-curation.html">session review instructions</a> and <a href="qa-qc.html">QC checklist</a>.</li>
 </ul>
+<details class="info">
+<summary>What GitLab does automatically</summary>
+<ul>
+<li><strong>Look for BIDS conversion and QC after indexing.</strong> Once <code>faire</code> indexes a session, GitLab starts jobs on your site's computers to convert the recordings to BIDS, deface anatomical scans, check the file format, and look for missing recordings. For MRI, the jobs generate an image-quality report called <strong>MRIQC</strong> and, if configured, check the scanner settings against the protocol.</li>
+<li><strong>Look for preprocessing jobs after the reviewer merges the session.</strong> The reviewer uses the <strong>Merge</strong> step on the review page. The site workflow then starts the configured jobs, including fMRIPrep for fMRI.</li>
+</ul>
+</details>
+<details class="note">
+<summary>How to check Multi-task Battery timing for MEG</summary>
+<p><strong>Align MEG task events to verified timing signals in the MEG recording.</strong> Use verified triggers in the <code>.fif</code> file where available, not fMRI volume numbers from Multi-task Battery (MTB) logs. Flag timing you can't verify.</p>
+</details>
+<h2 id="3-confirm-fmriprep-starts-early-and-review-the-results">3. Confirm fMRIPrep starts early and review the results<a class="headerlink" href="#3-confirm-fmriprep-starts-early-and-review-the-results" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Confirm that fMRIPrep starts after the first usable fMRI session is approved and merged.</strong> Review that session as soon as its reference anatomy scan is ready. The <code>faire</code> workflow starts fMRIPrep automatically; check GitLab and ask your technical contact if the job doesn't start. Don't wait for the remaining participants, the upload, or NeuralReport.</li>
+<li><strong>Review the fMRIPrep results as they come in.</strong> Ask the QC reviewer to check for missing runs, brain tissue cut away by the mask, poor scan alignment, or timing mismatches. Record anything that needs reprocessing or exclusion. Non-fMRI sessions follow their own <a href="preprocessing.html">processing instructions</a>; they don't wait for fMRIPrep.</li>
+<li><strong>Ask for a small NeuralReport once a representative session is ready.</strong> Your site or the DBP validation team can run it. The report checks whether recordings and events can be read and analyzed together; it doesn't replace site QC or transfer approval.</li>
+</ul>
+<details class="note">
+<summary>When to run more NeuralReport checks</summary>
+<p><strong>Use the full report for submission review when it is available.</strong> For games, start with button presses and rendered video where available, plus game events where logged. If DBP needs the uploaded files to run the report, label the package <strong>pending central validation</strong>. See the <a href="neuralreport.html">NeuralReport SOP</a>.</p>
+</details>
 <h2 id="external-transfer-checklist">4. Check the exact files you'll upload<a class="headerlink" href="#external-transfer-checklist" title="Permanent link">&para;</a></h2>
-<p>The Data Champion and QC reviewer should check the <strong>separate upload folder</strong>, not just the on-site dataset. If you can't confirm a file meets these rules, <strong>leave it out</strong> and note what was withheld.</p>
-<table>
-<thead>
-<tr>
-<th>Check</th>
-<th>What to allow in the upload</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Defaced MRI</strong></td>
-<td>Before sharing MRI, confirm that facial features have been removed from anatomical scans and any other images that show them. Check that defacing removed the face without cutting into the brain. Check surfaces and pictures in reports for visible facial features too. Defacing does not replace approval for external transfer. Keep original DICOMs and undefaced images on-site.</td>
-</tr>
-<tr>
-<td><strong>No participant dates or identities</strong></td>
-<td>Use DBP study IDs only. Remove participant dates and absolute recording times; <strong>do not date-shift them</strong>. Check file names, hidden file information, logs, reports, and media. Keep timing needed for analysis, such as seconds from the start of the recording and the interval between MRI volumes (TR). Don't include names, identifying notes, or the participant link list.</td>
-</tr>
-<tr>
-<td><strong>No identifying participant media</strong></td>
-<td>Keep participant voice recordings and images or video of the participant, including eye-camera footage, on-site. A gameplay or task video must be <strong>silent</strong> unless you verify that its entire audio track contains <strong>only the sound played to the participant</strong> during the task or game. Never use room or microphone audio, even if mixed with the game sound. If unsure, remove all audio tracks and check that the exported video has none. Check separately stored audio and media embedded in other files too.</td>
-</tr>
-<tr>
-<td><strong>Eye-tracking measurements</strong></td>
-<td>You may include cleared measurements such as gaze coordinates, pupil size, and blink times, with timing relative to the recording and no identifying metadata. Check that the export contains no eye images or video, including footage embedded in the eye-tracker file.</td>
-</tr>
-<tr>
-<td><strong>Only files needed for review and reuse</strong></td>
-<td>Include approved processed data, matching task events and their descriptions, and cleaned QC reports. Include unprocessed BIDS recordings only if your site has cleared them for this transfer and they meet the checks above. Unprocessed BIDS means the recordings have not been preprocessed; it does not mean the original instrument exports, which stay on-site. Leave out working folders, caches, and unreviewed logs.</td>
-</tr>
-</tbody>
-</table>
+<p><strong>Review the separate upload folder with your QC reviewer.</strong> Don't rely on checks on the on-site dataset alone. If you can't confirm that a file meets these rules, leave it out and note what was withheld.</p>
+<ul>
+<li><strong>Confirm that MRI images have been defaced.</strong> Check that facial features are removed from anatomical scans and any other images that show them, without cutting into the brain. Check surfaces and report images too. Defacing does not replace external-transfer approval. Keep original DICOMs and undefaced images on-site.</li>
+<li><strong>Remove participant identifiers, dates, and absolute recording times.</strong> Use DBP study IDs only and don't date-shift participant dates for this transfer. Check filenames, hidden file information, logs, reports, and media. Keep scientific timing, such as seconds from the start of the recording and the interval between MRI volumes (TR). Leave out names, identifying notes, and the participant link list.</li>
+<li><strong>Keep participant voice recordings and images off the upload.</strong> This includes eye-camera images and video. Check separately stored audio and media embedded in other files as well.</li>
+<li><strong>Keep task and gameplay videos silent unless the audio is stimulus-only.</strong> Keep audio only if you can verify that the entire track contains only sound played to the participant during the task or game. Never include room or microphone audio, even if mixed with game sound. If unsure, remove all audio tracks and verify the export has none.</li>
+<li><strong>Share only cleared eye-tracking measurements, not eye-camera footage.</strong> Gaze coordinates, pupil size, and blink times can be included if cleared, with timing relative to the recording and no identifying metadata. Check the export for embedded eye images or video.</li>
+<li><strong>Include only the files needed for review and reuse.</strong> Include approved processed data, matching task events and their descriptions, and cleaned QC reports. Include unprocessed BIDS recordings only if your site has cleared them for this transfer. These are recordings in BIDS format, not original instrument exports. Leave out working folders, caches, and unreviewed logs.</li>
+</ul>
 <h2 id="folder-layout">5. Put the files in the right folders<a class="headerlink" href="#folder-layout" title="Permanent link">&para;</a></h2>
-<p>Ask your technical contact to make a <strong>new upload folder</strong>. Never copy the whole scanner export, local data store, or processing folder to the bucket. Use your site's assigned bucket, not a new one.</p>
+<ul>
+<li><strong>Ask your technical contact to create a clean upload folder.</strong> Use your site's assigned bucket. Never copy the whole scanner export, local data store, or processing folder. Use only the folders that apply; a pilot can use the same layout with fewer files.</li>
+<li><strong>Write a README that explains what's in the upload.</strong> List the included sessions by study ID, what stayed on-site, and whether any streams or reviews are pending. Explain how companion files match the recordings. Don't include participant dates.</li>
+</ul>
+<details class="example">
+<summary>Example upload folder layout</summary>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;your site's assigned bucket&gt;/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  pilots/&lt;batch-id&gt;/          # early sample, if needed
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  submissions/v001/           # first group of reviewed sessions; use v002 for a correction
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  submissions/v001/           # first reviewed batch; use v002 for a correction
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    README.md                 # what's included, what's missing, and how to use it
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    manifest.tsv              # file list used to verify the upload
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    derivatives/fmriprep/     # approved processed fMRI and matching files
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    rawbids/                  # optional: unprocessed BIDS cleared for transfer
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>      participants.tsv        # recommended: one row per included participant, using DBP study IDs
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>      participants.tsv        # recommended: one row per included participant
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>      phenotype/              # optional: cleared questionnaire measures
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>      sub-.../ses-.../func/    # fMRI and any matching BIDS eye-tracking files
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>      stimuli/                # optional: approved files referenced by BIDS task events
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>      sub-.../ses-.../func/    # fMRI and matching BIDS files, including eye tracking
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>      stimuli/                # approved files referenced by BIDS task events
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    extras/                   # optional companion files outside the BIDS dataset
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>      events/                 # event files when the raw recording stays on-site
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>      eyetracking/            # cleared eye-tracking measurements shared outside raw BIDS
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>      physio/                 # cleared pulse, breathing, or similar measurements shared separately
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>      eyetracking/            # cleared eye-tracking measurements shared separately
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>      physio/                 # cleared pulse, breathing, or similar measurements
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>      stimuli/                # approved gameplay frames.h5 or other stimulus-only video
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    qc/                       # cleaned quality checks, exceptions, and report status
 </span></code></pre></div>
-<p>A pilot can use the same layout with fewer files. Use only folders that apply.</p>
+</details>
+<details class="note">
+<summary>Where to put task events and stimulus files</summary>
 <ul>
-<li><strong>Participant list:</strong> BIDS recommends a <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/data-summary-files.html#participants-file"><code>participants.tsv</code> file</a> at the top level of <code>rawbids/</code>. Include one row per participant in that dataset, using the matching <code>sub-...</code> study ID in the <code>participant_id</code> column. An ID-only file is fine. If cleared for transfer, <code>handedness</code> can go in <code>participants.tsv</code> (for example, <code>participant_id</code> = <code>sub-db01</code>, <code>handedness</code> = <code>left</code>). Describe any extra columns in <code>participants.json</code>. If you're sharing only processed data, a separate participant list is optional.</li>
-<li><strong>Screening and questionnaire data:</strong> The <a href="../recruitment.html#demographic-information">Recruitment and Screening SOP</a> describes what sites collect, including dominant hand and <a href="../recruitment.html#video-game-familiarity-assessment">video game familiarity</a>. That is a collection checklist, not a list of fields to upload. If questionnaire measures are cleared for transfer with raw BIDS, put them in a separate <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/phenotypic-and-assessment-data.html">BIDS <code>phenotype/</code> table</a> keyed by the same <code>participant_id</code>. For example, <code>rawbids/phenotype/game_familiarity.tsv</code> could contain cleared gameplay experience measures, with a matching JSON file that explains the questions and units. This filename is illustrative. Keep original screening forms, survey tokens, and the list that links study IDs to people's identities on-site.</li>
-<li><strong>If you include raw BIDS:</strong> Keep task event tables (<code>_events.tsv</code>) and the JSON files that describe them in their normal BIDS locations, usually beside the matching recording (for fMRI, in <code>func/</code>). Put approved files that were shown or played during the task in <code>rawbids/stimuli/</code>. If the event table uses the <code>stim_file</code> column, its paths start inside <code>stimuli/</code>. See the <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html">BIDS events specification</a>.</li>
-<li><strong>If the matching raw recording stays on-site:</strong> Send the approved processed data and any cleared event tables and JSON descriptions needed to use it. For the upload layout shown here, put the event files in <code>extras/events/</code> and any approved stimulus files they need in <code>extras/stimuli/</code>. The <code>extras/</code> folder is outside the BIDS dataset; it is not part of the BIDS standard. Keep the original BIDS event filenames and explain in the README which processed runs the events match and how to find the stimulus files. Check that the files and references work from the upload copy.</li>
-<li><strong>Eye tracking:</strong> If you're sharing the matching raw BIDS run, ask your technical contact to put the cleared measurements beside it (for fMRI, in <code>func/</code>) as a compressed <code>_physio.tsv.gz</code> table with a matching <code>_physio.json</code> description. See <a href="https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking">BIDS eye tracking</a>. If you're sending the measurements separately, use <code>extras/eyetracking/</code> and note the matching run and timing in the README. Do not include eye-camera images or video.</li>
-<li><strong>Other physiological measurements:</strong> If cleared for transfer with the matching BIDS run, put continuous measurements such as pulse and breathing beside that run in the <a href="https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html">BIDS physiological recording format</a>. If the matching raw run stays on-site and the measurements are cleared to share separately, put them in <code>extras/physio/</code>. In either case, keep the timing information needed to align the measurements to the run. Do not upload original device exports.</li>
-<li><strong>Gameplay video (<code>frames.h5</code>) and OBS screen recordings:</strong> Keep rendered gameplay in <code>frames.h5</code>, separate from the event table, as described in the <a href="data-format.html#games-gameplay">DBP event formatting SOP</a>. Keep the original OBS capture on-site. If the site clears a copy that contains only the screen content shown to the participant, with no identifying overlays, camera footage, or microphone audio, it can go alongside <code>frames.h5</code> under <code>extras/stimuli/</code>. Put each file in a folder named for the matching subject, session, task, and run. In the README, explain how the video timing lines up with the recording. Keep only audio played to the participant; if unsure, send silent video.</li>
+<li><strong>Keep BIDS task events beside their matching raw recordings.</strong> Keep <code>_events.tsv</code> files and their JSON descriptions in their normal BIDS locations, usually beside the recording (in <code>func/</code> for fMRI). Put approved stimulus files in <code>rawbids/stimuli/</code>. If the event table uses a <code>stim_file</code> column, its paths start inside <code>stimuli/</code>. See the <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html">BIDS events specification</a>.</li>
+<li><strong>Use <code>extras/</code> for cleared companion files when the raw recording stays on-site.</strong> In this upload layout, put event tables and JSON descriptions in <code>extras/events/</code> and any needed stimulus files in <code>extras/stimuli/</code>. This folder is outside the BIDS dataset and is not part of the BIDS standard. Keep the original BIDS event filenames. Explain how they match the processed runs and check that the references work from the upload copy.</li>
 </ul>
-<p>In the README, say which sessions are included, what stayed on-site, and whether NeuralReport or other reviews are pending. Don't include participant dates in the notes.</p>
+</details>
+<details class="note">
+<summary>Where to put the participant list and questionnaire data</summary>
+<ul>
+<li><strong>List participants by study ID in <code>rawbids/participants.tsv</code>.</strong> BIDS <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/data-summary-files.html#participants-file">recommends this file</a> with one row per included participant and a <code>participant_id</code> column. An ID-only file is fine. If cleared for transfer, add fields such as <code>handedness</code> (e.g., <code>sub-db01</code>, <code>left</code>) and describe any extra columns in <code>participants.json</code>. A separate participant list is optional for processed-only uploads.</li>
+<li><strong>Keep cleared questionnaire measures in a separate BIDS assessment table.</strong> The <a href="../recruitment.html#demographic-information">Recruitment and Screening SOP</a> describes what sites collect, including dominant hand and <a href="../recruitment.html#video-game-familiarity-assessment">video game familiarity</a>; it doesn't require uploading those fields. If cleared, put questionnaire measures in a <a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/phenotypic-and-assessment-data.html">BIDS <code>phenotype/</code> table</a>, using the same <code>participant_id</code> values. For example, <code>rawbids/phenotype/game_familiarity.tsv</code> could have a matching JSON file explaining the questions and units. This filename is illustrative. Keep original forms, survey tokens, and the participant link list on-site.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Where to put eye tracking, physiology, and gameplay video</summary>
+<ul>
+<li><strong>Put cleared eye-tracking measurements beside the matching BIDS run when sharing it.</strong> For fMRI, use <code>func/</code> with a <code>_physio.tsv.gz</code> table and matching <code>_physio.json</code>. See <a href="https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking">BIDS eye tracking</a>. If the run stays on-site, use <code>extras/eyetracking/</code> and describe the matching run and timing in the README. Don't include eye-camera images or video.</li>
+<li><strong>Put cleared pulse and breathing measurements beside the matching BIDS run when sharing it.</strong> Use the <a href="https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html">BIDS physiological recording format</a>. If the raw run stays on-site, use <code>extras/physio/</code> for separately cleared measurements. Preserve the timing needed to align them to the run. Don't upload original device exports.</li>
+<li><strong>Put approved gameplay or screen recordings in <code>extras/stimuli/</code>.</strong> Keep rendered gameplay in <code>frames.h5</code>, separate from the event table, as described in the <a href="data-format.html#games-gameplay">event formatting SOP</a>. Keep the original OBS capture on-site. If your site clears a copy showing only the task or game as presented to the participant, with no identifying overlays, camera footage, or microphone audio, include that copy. Name each folder for the matching subject, session, task, and run, and explain the video timing in the README. Keep only audio played to the participant; if unsure, send silent video.</li>
+</ul>
+</details>
 <h2 id="6-upload-verify-and-tell-dbp">6. Upload, verify, and tell DBP<a class="headerlink" href="#6-upload-verify-and-tell-dbp" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>When to upload:</strong> Prioritize getting fMRI and MEG through conversion, anonymization, and review, along with the task events needed to use them. If DBP needs an early check, send a cleared pilot rather than waiting for every session. For fMRI, prefer reviewed fMRIPrep outputs with matching events. A stream that still needs work, such as OBS video, need not delay a cleared batch. List anything missing or pending in the README and send it in a new version once it is ready. The on-site indexing process is not a shortcut around <a href="#external-transfer-checklist">checking the exact files you'll upload</a>: review and clear every file before transfer, including pilot files.</li>
-<li><strong>Where to upload:</strong> The Data Champion confirms the site's private bucket in the <a href="https://huggingface.co/buckets/digital-brain-project">DBP Hugging Face bucket directory</a> and checks that only authorized recipients have access. Upload only the signed-off folder. Ask your technical contact to help with a large transfer.</li>
-<li><strong>What to verify:</strong> Have your technical contact compare the uploaded files with the file list and download and open a representative run, its events, and its processed files. Then tell the DBP intake team the exact bucket folder, version, and what's still pending. Don't announce an incomplete upload as ready. For corrections, use a new version and note which one it replaces.</li>
+<li><strong>Prioritize cleared fMRI and MEG with their matching task events.</strong> If DBP needs an early check, send a cleared pilot rather than waiting for every session. For fMRI, prefer reviewed fMRIPrep outputs with matching events. Streams that still need work, such as OBS video, need not delay a cleared batch. List anything pending in the README and send it in a new version once ready.</li>
+<li><strong>Upload only the reviewed folder to your site's assigned private bucket.</strong> Find it in the <a href="https://huggingface.co/buckets/digital-brain-project">DBP Hugging Face bucket directory</a> and confirm that only authorized recipients have access. Complete the <a href="#external-transfer-checklist">external-transfer checklist</a> for every file, including pilot files. On-site indexing does not replace this check. Ask your technical contact to help with a large transfer.</li>
+<li><strong>Verify the upload before telling DBP it is ready.</strong> Have your technical contact compare the uploaded files with the file list and download and open a representative run, its events, and its processed files. Send the DBP intake team the exact bucket folder, version, and anything still pending. For corrections, use a new version and note which one it replaces.</li>
 </ol>
 <h2 id="embargo">Embargo period and public release<a class="headerlink" href="#embargo" title="Permanent link">&para;</a></h2>
-<p>During the embargo, only authorized DBP recipients may review the data in the private bucket. Don't change the bucket's visibility, share the data beyond those recipients, or publish it independently. The embargo ends on the public release date DBP sets <strong>after the initial paper</strong>. June is tentative. An upload for private review is not approval to publish.</p>
+<p><strong>Keep the upload private until DBP coordinates public release.</strong> During the embargo, only authorized DBP recipients may review data in the private bucket. Don't change the bucket's visibility, share the data beyond those recipients, or publish it independently. The embargo ends on the public release date DBP sets after the initial paper. June is tentative. An upload for private review is not approval to publish.</p>
 <h2 id="notes-for-the-technical-contact">Notes for the technical contact<a class="headerlink" href="#notes-for-the-technical-contact" title="Permanent link">&para;</a></h2>
+<details class="note">
+<summary>Technical checks and transfer details</summary>
 <ul>
-<li><strong>What triggers QC:</strong> DataLad tracks files and processing history; <code>faire</code> and GitLab CI start jobs on the site's own runners. See <a href="setup.html">setup</a> and <a href="data-indexing.html">indexing</a>. The raw BIDS session runs the metadata and full-payload BIDS validators, stream completeness, and <code>forbids</code> when the pilot configuration is in place. MRIQC is a preview for human review. The manual merge into <code>rawbids</code> <code>dev</code> triggers the configured derivatives; their session outputs have their own review.</li>
-<li><strong>Checks to keep:</strong> Follow <a href="naming.html">DBP naming</a> and the <a href="data-format.html">event format guide</a>. Check field-map links, run identity, event clock offsets and drift, dummy volumes, and, for games, episode times, button labels, and stimulus alignment. Use the pinned <a href="preprocessing.html">fMRIPrep settings</a>, confirm the anatomical reference and output spaces, then check volume counts, TR, confound rows, masks, registration, and surfaces. Record the input version, tools, settings, and output spaces. Check the exact exported headers, file timestamps, sidecars, reports, and embedded media again; a BIDS validation pass is not an anonymization check.</li>
-<li><strong>Packaging and transfer:</strong> Keep brain-masked images in the derivative dataset; never relabel them as raw scans. Preserve derivative metadata and check that task and stimulus references resolve in the upload copy. Export real files, not DataLad pointers or links back to local storage. Validate each BIDS dataset folder separately. For bulk transfer, use <a href="https://huggingface.co/docs/hub/en/storage-buckets#syncing-directories"><code>hf buckets sync --dry-run</code></a> on the clean export, review the planned paths, then sync without <code>--delete</code>. Put relative paths, byte sizes, and SHA-256 checksums in <code>manifest.tsv</code>; check paths and sizes for the full upload, and verify downloaded checksums for the pilot and at least a representative sample of a larger submission.</li>
+<li><strong>Check that the automated jobs ran for the session.</strong> DataLad tracks files and processing history; <code>faire</code> and GitLab CI start jobs on the site's own runners. See <a href="setup.html">setup</a> and <a href="data-indexing.html">indexing</a>. Raw BIDS checks cover metadata, full files, stream completeness, and <code>forbids</code> when the pilot configuration is in place. MRIQC is a preview for human review. The manual merge into <code>rawbids</code> <code>dev</code> triggers the configured derivatives, which have their own review.</li>
+<li><strong>Verify run identity, timing, and the preprocessing results.</strong> Follow <a href="naming.html">DBP naming</a> and the <a href="data-format.html">event format guide</a>. Check field-map links, clock offsets and drift, dummy volumes, and, for games, episode times, button labels, and stimulus alignment. Use the pinned <a href="preprocessing.html">fMRIPrep settings</a>. Confirm the anatomical reference and output spaces; check volume counts, TR, confound rows, masks, registration, and surfaces. Record input versions, tools, settings, and output spaces.</li>
+<li><strong>Check metadata and references in the actual upload copy.</strong> Review headers, file timestamps, sidecars, reports, and embedded media. A BIDS pass is not an anonymization check. Keep brain-masked images in the derivative dataset, preserve derivative metadata, and validate each BIDS dataset folder separately. Export real files, not DataLad pointers or links to local storage.</li>
+<li><strong>Preview the bulk transfer and verify the uploaded files.</strong> Use <a href="https://huggingface.co/docs/hub/en/storage-buckets#syncing-directories"><code>hf buckets sync --dry-run</code></a> on the clean export, review the planned paths, then sync without <code>--delete</code>. Put relative paths, byte sizes, and SHA-256 checksums in <code>manifest.tsv</code>. Check paths and sizes for the full upload and verify downloaded checksums for the pilot and a representative sample of a larger submission.</li>
 </ul>
+</details>
 
 
 
